@@ -1,0 +1,31 @@
+# Instalar: make setup   (o: uv run pre-commit install)
+# Actualizar versiones: uv run pre-commit autoupdate
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(asm|build|extern)/
+      - id: end-of-file-fixer
+        exclude: ^(asm|build|extern)/
+      - id: mixed-line-ending
+        args: [--fix=lf]
+      - id: check-yaml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: [--maxkb=1024]
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.8.6
+    hooks:
+      - id: ruff
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      - id: no-game-binaries
+        name: bloquear binarios y datos del juego
+        entry: python3 tools/guard_no_binaries.py
+        language: system
+        pass_filenames: true

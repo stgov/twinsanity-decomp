@@ -1,21 +1,22 @@
-# name: Your game name here!
+# name: Crash Twinsanity (NTSC-U) - SLUS_209.09
 sha1: 87610adfac9955e5987c611083e4db4a7d0a9738
 options:
   basename: SLUS_209.09
-  target_path: SLUS_209.09.rom
+  base_path: ..
+  target_path: extern/SLUS_209.09.rom
   elf_path: build/SLUS_209.09.elf
-  base_path: .
   platform: ps2
   compiler: EEGCC
 
   gp_value: 0x003114F0
   ld_gp_expression: cod_SDATA_START + 0x7FF0
 
-  # asm_path: asm
-  # src_path: src
-  # build_path: build
+  asm_path: asm
+  src_path: src
+  build_path: build
+  asset_path: assets
 
-  ld_script_path: SLUS_209.09.ld
+  ld_script_path: build/SLUS_209.09.ld
   ld_dependencies: True
   ld_wildcard_sections: True
   ld_bss_contains_common: True
@@ -27,14 +28,14 @@ options:
   o_as_suffix: True
 
   symbol_addrs_path:
-    - symbol_addrs.txt
+    - config/symbol_addrs.txt
   reloc_addrs_path:
-    - reloc_addrs.txt
+    - config/reloc_addrs.txt
 
-  # undefined_funcs_auto_path: undefined_funcs_auto.txt
-  # undefined_syms_auto_path: undefined_syms_auto.txt
+  undefined_funcs_auto_path: build/undefined_funcs_auto.txt
+  undefined_syms_auto_path: build/undefined_syms_auto.txt
 
-  extensions_path: tools/splat_ext
+  # extensions_path: tools/splat_ext   # activar cuando exista la carpeta
 
   string_encoding: ASCII
   data_string_encoding: ASCII

@@ -1,0 +1,87 @@
+# AGENTS.md — Guía para agentes de código
+
+Este archivo es la fuente de verdad para cualquier agente (Antigravity, Claude Code,
+opencode, aider, etc.). Léelo completo antes de tocar nada. El plan de trabajo está en
+`docs/PLAN.md`; las notas y hallazgos, en `docs/NOTES.md`.
+
+## Proyecto
+
+Decompilación de **Crash Twinsanity (PS2, NTSC-U, `SLUS_209.09`)**. Meta: código C que,
+compilado con el compilador original (GCC de la Emotion Engine, `EEGCC` en splat),
+reproduzca el binario **byte a byte**. Primero un build que reensambla el binario solo con
+asm (checkpoint verde); luego se convierte función por función a C.
+
+## Entorno
+
+- Todo corre dentro del devcontainer (Ubuntu 24.04, usuario `dev`, repo en `/workspace`).
+  No instales nada en el host.
+- Python con **uv**: `uv sync`, `uv run <cmd>`. Nunca `pip install` suelto.
+- Binutils MIPS little-endian: prefijo **`mipsel-linux-gnu-`** (`as`, `ld`, `objcopy`,
+  `objdump`, `readelf`). La EE es little-endian y `-march=r5900`.
+- splat 0.50.1. Config: `config/SLUS_209.09.yaml`. Símbolos: `config/symbol_addrs.txt`.
+- Ghidra y PCSX2 son herramientas del humano, no del agente.
+
+## Reglas inviolables
+
+1. **Nunca commitear contenido del juego**: `extern/`, `*.rom`, `*.elf`, `*.iso`, `*.bin`,
+   `*.o`, `assets/`. `asm/` y `build/` son generados y tampoco se commitean.
+2. **`extern/` es solo lectura.** No lo modifiques, muevas ni borres.
+3. **No edites `asm/` ni `build/` a mano**: se regeneran con `make split`.
+4. **No imprimas archivos enormes.** `asm/cod/000000.s` pesa decenas de MB. Usa
+   `grep -n`, `sed -n 'A,Bp'`, `head`, `wc -l`. Nunca `cat` sobre `asm/`.
+5. **No uses `splat create_config`**: sobrescribiría la configuración actual.
+6. **Nada de `--no-verify`**, ni desactivar hooks, ni `git push --force`.
+7. **Una función "matched" solo si un script lo verifica** (`make verify` o el diff por
+   función). Jamás por inspección visual.
+8. **No inventes**: si no conoces una dirección, un nombre o una versión de compilador,
+   anótalo como hipótesis en `docs/NOTES.md` y sigue con otra tarea.
+
+## Comandos
+
+| Comando        | Qué hace                                                          |
+|----------------|-------------------------------------------------------------------|
+| `make setup`   | `uv sync` e instala los git hooks                                 |
+| `make split`   | Ejecuta splat con `config/SLUS_209.09.yaml`                       |
+| `make lint`    | ruff check + ruff format --check                                  |
+| `make fmt`     | Corrige formato y lint                                            |
+| `make hooks`   | Corre pre-commit sobre todos los archivos                         |
+| `make check`   | `lint` + `hooks` (obligatorio antes de cada commit)               |
+| `make info`    | Inspecciona el ELF (`tools/elf_info.sh`)                          |
+| `make build`   | (Fase 1) Reconstruye el binario. Aún no implementado              |
+| `make verify`  | (Fase 1) Compara el SHA1 del resultado con el de la config        |
+
+## Flujo de trabajo por tarea
+
+1. Abre `docs/PLAN.md`, ve a la fase activa y toma la primera tarea sin marcar.
+2. Crea una rama: `git switch -c agent/<fase>-<tarea-corta>`.
+3. Implementa el cambio mínimo que cumpla el criterio de aceptación de la tarea.
+4. Ejecuta `make check` (y `make verify` cuando exista). Deben pasar.
+5. Commit pequeño y atómico. Formato: `tipo(ámbito): resumen` con tipos
+   `feat`, `fix`, `build`, `docs`, `chore`, `match` (función convertida a C).
+6. Marca la casilla en `docs/PLAN.md` y registra hallazgos en `docs/NOTES.md`.
+7. No encadenes tareas de distintas fases en una misma rama.
+
+## Convenciones de código
+
+- **C**: dialecto C89 compatible con GCC 2.9x. Declaraciones al inicio del bloque,
+  comentarios `/* */`, sin features modernas. No uses `clangd` para "arreglar" el código.
+- **Funciones no matcheadas**: se mantienen con `INCLUDE_ASM` (ver `include/include_asm.h`).
+- **Nombres**: `func_XXXXXXXX` (dirección) hasta que haya evidencia del nombre real.
+  Los símbolos conocidos se agregan en `config/symbol_addrs.txt` (formato de splat).
+- **Python**: ruff (config en `ruff.toml`), tipado simple, sin dependencias nuevas sin
+  justificar en el commit.
+- **Shell**: `set -euo pipefail`.
+
+## Protocolo cuando te atascas
+
+- Máximo **5 ciclos** de compilar → diff → ajustar por función. Luego márcala `stuck`
+  con una nota de qué probaste y pasa a otra.
+- Si un build deja de coincidir tras tu cambio, **revierte** (`git restore` / `git revert`)
+  antes de seguir. Nunca dejes el build en rojo en la rama principal.
+- Ante un error de herramienta que no entiendes, copia el mensaje completo en
+  `docs/NOTES.md` y detente en esa tarea en lugar de improvisar.
+
+## Qué debe quedar al final de cada sesión
+
+- Rama limpia, `make check` en verde, `docs/PLAN.md` y `docs/NOTES.md` actualizados.
+- Ningún archivo del juego en `git status`.
