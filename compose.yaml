@@ -1,0 +1,27 @@
+services:
+  dev:
+    build:
+      context: .
+      args:
+        UID: ${UID:-1000}
+        GID: ${GID:-1000}
+    image: twinsanity-decomp-dev
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+    # Mantiene el contenedor vivo para entrar con `docker compose exec dev bash`
+    # o para que VS Code (Dev Containers) se conecte.
+    command: sleep infinity
+    tty: true
+    stdin_open: true
+
+  # Más adelante, para los agentes:
+  # db:
+  #   image: postgres:16
+  #   environment:
+  #     POSTGRES_PASSWORD: decomp
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+#
+# volumes:
+#   pgdata:

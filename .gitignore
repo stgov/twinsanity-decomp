@@ -1,0 +1,21 @@
+# Nunca subir el binario original ni derivados
+extern/*
+!extern/.gitkeep
+*.iso
+*.bin
+*.elf
+
+# Generado
+asm/
+build/
+*.o
+*.map
+
+# Python
+__pycache__/
+.venv/
+.ruff_cache/
+
+# Herramientas clonadas aparte
+tools/decomp-permuter/
+tools/compilers/*.rom

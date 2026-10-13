@@ -1,0 +1,42 @@
+{
+  "name": "twinsanity-decomp",
+  "dockerComposeFile": ["../compose.yaml"],
+  "service": "dev",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "dev",
+  "shutdownAction": "stopCompose",
+
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-vscode.cpptools",
+        "ms-python.python",
+        "charliermarsh.ruff",
+        "kdarkhan.mips",
+        "ms-vscode.hexeditor",
+        "eamodio.gitlens",
+        "ninja-build.ninja"
+      ],
+      "settings": {
+        "python.defaultInterpreterPath": "/opt/venv/bin/python",
+        "files.associations": {
+          "*.s": "mips",
+          "*.inc": "mips",
+          "*.ninja": "ninja"
+        },
+        "C_Cpp.default.cStandard": "c89",
+        "C_Cpp.errorSquiggles": "disabled",
+        "files.exclude": {
+          "**/__pycache__": true
+        },
+        "search.exclude": {
+          "build/": true,
+          "asm/": true,
+          "extern/": true
+        }
+      }
+    }
+  },
+
+  "postCreateCommand": "if [ -f pyproject.toml ]; then uv sync; fi"
+}
