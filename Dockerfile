@@ -53,6 +53,9 @@ ENV LANG=C.UTF-8 \
 RUN mkdir -p /opt/venv && chown dev:dev /opt/venv
 
 USER dev
+ENV PATH="/home/dev/.local/bin:${PATH}"
+RUN curl -fsSL https://claude.ai/install.sh | bash
+
 WORKDIR /workspace
 
 CMD ["bash"]

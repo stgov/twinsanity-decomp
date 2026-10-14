@@ -63,7 +63,7 @@ entorno (devcontainer, uv, pre-commit, ruff en `pyproject.toml`, `.vscode/settin
 
 Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 
-- [ ] 1.1 Inspeccionar qué espera el linker y cómo se referencian los datos binarios:
+- [x] 1.1 Inspeccionar qué espera el linker y cómo se referencian los datos binarios:
   - `head -40 build/SLUS_209.09.ld` y `grep -n "\.o" build/SLUS_209.09.ld | head -30`
     (nombres exactos de los objetos que debe producir `ninja`; `o_as_suffix: True`
     afecta cómo se nombran).

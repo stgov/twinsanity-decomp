@@ -20,6 +20,7 @@ options:
   ld_dependencies: True
   ld_wildcard_sections: True
   ld_bss_contains_common: True
+  ld_align_section_vram_end: False
 
   create_asm_dependencies: True
 
