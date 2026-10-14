@@ -1,8 +1,9 @@
 # AGENTS.md — Guía para agentes de código
 
-Este archivo es la fuente de verdad para cualquier agente (Antigravity, Claude Code,
-opencode, aider, etc.). Léelo completo antes de tocar nada. El plan de trabajo está en
+Este archivo es la fuente de verdad para cualquier agente (Antigravity, opencode,
+aider, etc.). Léelo completo antes de tocar nada. El plan de trabajo está en
 `docs/PLAN.md`; las notas y hallazgos, en `docs/NOTES.md`.
+
 
 ## Proyecto
 

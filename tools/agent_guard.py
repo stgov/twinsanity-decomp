@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hook PreToolUse para agentes (formato Claude Code: JSON por stdin, exit 2 = bloquear).
+"""Hook PreToolUse para agentes (JSON por stdin, exit 2 = bloquear).
 
 Bloquea ediciones en extern/, asm/, build/ y comandos peligrosos o ruidosos.
 Para otros agentes, la defensa portable son AGENTS.md y los git hooks (pre-commit).

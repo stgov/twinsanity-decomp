@@ -8,8 +8,8 @@
     "**/.DS_Store": true
     // Descomenta para ocultar también del explorador:
     // "**/.python-version": true,
-    // "**/.claude": true,
     // "**/assets": true
+
   },
 
   // Sigue visible en el explorador, pero no entra en búsquedas (asm/ pesa ~32 MB)
