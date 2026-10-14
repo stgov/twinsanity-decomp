@@ -21,3 +21,7 @@ __pycache__/
 # Herramientas clonadas aparte
 tools/decomp-permuter/
 tools/compilers/
+
+# Sesión local de Claude Code
+.claude_session_id
+.ninja_log
