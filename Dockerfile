@@ -39,6 +39,11 @@ RUN (userdel -r ubuntu 2>/dev/null || true) \
     && groupadd -g ${GID} dev \
     && useradd -m -u ${UID} -g ${GID} -s /bin/bash dev
 
+# Git: identidad de los commits de agentes y repos montados desde el host (UID distinto)
+RUN git config --system user.name "twinsanity-agent" \
+    && git config --system user.email "agent@localhost" \
+    && git config --system --add safe.directory '*'
+
 # El entorno virtual vive fuera del repo montado, para no mezclarlo con tus archivos
 ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_LINK_MODE=copy \

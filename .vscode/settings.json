@@ -1,0 +1,62 @@
+{
+  // Se oculta del explorador, de la búsqueda y de Ctrl+P
+  "files.exclude": {
+    "**/.venv": true,
+    "**/.ruff_cache": true,
+    "**/.pytest_cache": true,
+    "**/__pycache__": true,
+    "**/.DS_Store": true
+    // Descomenta para ocultar también del explorador:
+    // "**/.python-version": true,
+    // "**/.claude": true,
+    // "**/assets": true
+  },
+
+  // Sigue visible en el explorador, pero no entra en búsquedas (asm/ pesa ~32 MB)
+  "search.exclude": {
+    "**/.venv": true,
+    "asm": true,
+    "build": true,
+    "assets": true,
+    "extern": true,
+    "uv.lock": true
+  },
+
+  // Evita que VS Code vigile carpetas enormes o que cambian en cada split
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/.venv/**": true,
+    "**/.ruff_cache/**": true,
+    "**/asm/**": true,
+    "**/build/**": true,
+    "**/assets/**": true,
+    "**/extern/**": true
+  },
+
+  // Que Python no analice lo generado
+  "python.analysis.exclude": ["asm", "build", "assets", "extern", ".venv"],
+
+  // Git: no recorrer carpetas ignoradas en el panel de cambios
+  "git.autorefresh": true,
+  "git.ignoreLimitWarning": true,
+
+  // Archivos grandes (los .s de asm/)
+  "editor.largeFileOptimizations": true,
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimTrailingWhitespace": true,
+
+  // Formato al guardar solo para Python
+  "[python]": {
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
+    "editor.codeActionsOnSave": {
+      "source.fixAll.ruff": "explicit",
+      "source.organizeImports.ruff": "explicit"
+    }
+  },
+  "[makefile]": {
+    "editor.insertSpaces": false
+  }
+}

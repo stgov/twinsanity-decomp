@@ -53,13 +53,27 @@ asm (checkpoint verde); luego se convierte función por función a C.
 ## Flujo de trabajo por tarea
 
 1. Abre `docs/PLAN.md`, ve a la fase activa y toma la primera tarea sin marcar.
-2. Crea una rama: `git switch -c agent/<fase>-<tarea-corta>`.
+2. Inicia la tarea con `tools/agent_start.sh <fase-tarea-corta>` (crea `agent/<slug>` y su
+   bitácora `docs/agent-log/<slug>.md`). Nunca commitees en `main`.
 3. Implementa el cambio mínimo que cumpla el criterio de aceptación de la tarea.
 4. Ejecuta `make check` (y `make verify` cuando exista). Deben pasar.
 5. Commit pequeño y atómico. Formato: `tipo(ámbito): resumen` con tipos
    `feat`, `fix`, `build`, `docs`, `chore`, `match` (función convertida a C).
 6. Marca la casilla en `docs/PLAN.md` y registra hallazgos en `docs/NOTES.md`.
-7. No encadenes tareas de distintas fases en una misma rama.
+7. Registra en `docs/agent-log/<slug>.md` lo que probaste y descartaste (incluye intentos
+   fallidos). Esa bitácora vive solo en la rama del agente.
+8. Sube con `tools/agent_push.sh` (solo empuja `agent/*` al remote `agent`).
+9. No encadenes tareas de distintas fases en una misma rama.
+
+### Repo de servicio y promoción
+
+- Hay dos remotes: el repo real (este clon, `main`, limpio) y `agent`
+  (`../git-auxiliares/twinsanity-agent.git`, bare; en el contenedor `/git-auxiliares`).
+- Los agentes **solo** commitean en `agent/*` y solo hacen push a `agent`. Un hook
+  `commit-msg` bloquea commits en `main` y valida el formato del mensaje.
+- Solo un humano promueve a `main` con `tools/promote.sh <rama> -m "..."`: squash,
+  `make check` + `make verify`, trailers `Agent-*`, tag `archive/<slug>`.
+- Detalles en `docs/WORKFLOW.md`.
 
 ## Convenciones de código
 
@@ -68,7 +82,7 @@ asm (checkpoint verde); luego se convierte función por función a C.
 - **Funciones no matcheadas**: se mantienen con `INCLUDE_ASM` (ver `include/include_asm.h`).
 - **Nombres**: `func_XXXXXXXX` (dirección) hasta que haya evidencia del nombre real.
   Los símbolos conocidos se agregan en `config/symbol_addrs.txt` (formato de splat).
-- **Python**: ruff (config en `ruff.toml`), tipado simple, sin dependencias nuevas sin
+- **Python**: ruff (config en `[tool.ruff]` de `pyproject.toml`), tipado simple, sin dependencias nuevas sin
   justificar en el commit.
 - **Shell**: `set -euo pipefail`.
 

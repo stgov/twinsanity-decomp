@@ -9,6 +9,8 @@ services:
     working_dir: /workspace
     volumes:
       - .:/workspace
+      # Repo git de servicio para agentes (remote 'agent', URL relativa ../git-auxiliares/...)
+      - ../git-auxiliares:/git-auxiliares
     # Mantiene el contenedor vivo para entrar con `docker compose exec dev bash`
     # o para que VS Code (Dev Containers) se conecte.
     command: sleep infinity

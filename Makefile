@@ -3,7 +3,7 @@ YAML := config/SLUS_209.09.yaml
 
 setup:
 	uv sync
-	uv run pre-commit install
+	uv run pre-commit install --hook-type pre-commit --hook-type commit-msg
 
 split:
 	uv run python -m splat split $(YAML)
