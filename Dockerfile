@@ -45,7 +45,9 @@ RUN git config --system user.name "twinsanity-agent" \
     && git config --system --add safe.directory '*'
 
 # El entorno virtual vive fuera del repo montado, para no mezclarlo con tus archivos
-ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_LINK_MODE=copy \
     PATH="/opt/venv/bin:${PATH}"
 RUN mkdir -p /opt/venv && chown dev:dev /opt/venv

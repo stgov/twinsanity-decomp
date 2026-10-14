@@ -34,28 +34,30 @@ entorno (devcontainer, uv, pre-commit, ruff en `pyproject.toml`, `.vscode/settin
 
 ## Fase 0 — Higiene del repo y andamiaje para agentes
 
-- [ ] 0.0 **Verificar hashes.** Ejecutar:
+- [x] 0.0 **Verificar hashes.** Ejecutar:
   `sha1sum extern/SLUS_209.09.rom`, `grep sha1 config/SLUS_209.09.yaml`,
   `cat config/SLUS_209.09.sha1`. Anotar el resultado en `docs/NOTES.md`.
   CA: queda documentado qué archivo corresponde a cada hash.
 - [x] 0.1 pre-commit y ruff instalados (config de ruff en `[tool.ruff]` de `pyproject.toml`).
-- [ ] 0.2 `.gitignore` contiene: `*.rom`, `assets/`, `tools/compilers/`, `tools/decomp-permuter/`.
+- [x] 0.2 `.gitignore` contiene: `*.rom`, `assets/`, `tools/compilers/`, `tools/decomp-permuter/`.
   CA: `git check-ignore -v extern/SLUS_209.09.rom assets build asm` muestra una regla en cada ruta.
-- [ ] 0.3 Auto-files de splat en `build/` (el YAML ya apunta ahí): `make clean && make split`.
+- [x] 0.3 Auto-files de splat en `build/` (el YAML ya apunta ahí): `make clean && make split`.
   CA: `ls build/` incluye `undefined_funcs_auto.txt` y `undefined_syms_auto.txt`, y no hay
   archivos `undefined_*` en la raíz.
-- [ ] 0.4 Borrar `src/twinsanity_decomp/` (resto de `uv init`).
+- [x] 0.4 Borrar `src/twinsanity_decomp/` (resto de `uv init`).
   CA: `src/` solo contiene `.gitkeep`.
 - [x] 0.5 Nombres correctos de los archivos de configuración: `.gitattributes`,
   `.pre-commit-config.yaml`, `AGENTS.md`.
-- [ ] 0.6 Devcontainer: `postCreateCommand` ejecuta `uv sync` y `uv run pre-commit install`;
+- [x] 0.6 Devcontainer: `postCreateCommand` ejecuta `uv sync` y `uv run pre-commit install`;
   `Dockerfile` define `ENV LANG=C.UTF-8 LC_ALL=C.UTF-8` (elimina el warning de locale).
-- [ ] 0.7 Mover `linker_script_extra.ld` a `config/` si sigue en la raíz, comprobando antes
+- [x] 0.7 Mover `linker_script_extra.ld` a `config/` si sigue en la raíz, comprobando antes
   `grep -rn linker_script_extra . --exclude-dir=.venv --exclude-dir=asm`.
   CA: ninguna referencia queda rota.
-- [ ] 0.8 Primer commit.
+- [x] 0.8 Primer commit.
   CA: `make hooks` en verde, `git status` limpio y sin binarios en el historial
   (`git log --stat | grep -Ei 'rom|elf|iso|\.bin'` vacío).
+- [x] 0.9 Flujo de repo de servicio para agentes (`agent`, `promote.sh`, hook `commit-msg`).
+  CA: ver `docs/WORKFLOW.md`; `agent/f0-workflow` promovida a `main`.
 
 ## Fase 1 — Build reproducible desde asm (HITO CRÍTICO)
 

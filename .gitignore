@@ -1,9 +1,11 @@
 # Nunca subir el binario original ni derivados
 extern/*
 !extern/.gitkeep
+*.rom
 *.iso
 *.bin
 *.elf
+assets/
 
 # Generado
 asm/
@@ -18,4 +20,4 @@ __pycache__/
 
 # Herramientas clonadas aparte
 tools/decomp-permuter/
-tools/compilers/*.rom
+tools/compilers/

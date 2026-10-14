@@ -38,5 +38,5 @@
     }
   },
 
-  "postCreateCommand": "if [ -f pyproject.toml ]; then uv sync; fi"
+  "postCreateCommand": "uv sync && uv run pre-commit install --hook-type pre-commit --hook-type commit-msg"
 }
