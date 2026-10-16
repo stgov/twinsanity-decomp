@@ -26,10 +26,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Los compiladores EE antiguos (GCC 2.9x) suelen ser binarios de 32 bits.
-# Descomenta esto cuando llegues a ese paso:
-# RUN dpkg --add-architecture i386 && apt-get update \
-#     && apt-get install -y --no-install-recommends libc6:i386 libstdc++6:i386 \
-#     && rm -rf /var/lib/apt/lists/*
+RUN dpkg --add-architecture i386 && apt-get update \
+    && apt-get install -y --no-install-recommends libc6:i386 libstdc++6:i386 \
+    && rm -rf /var/lib/apt/lists/*
 
 # uv (gestor de dependencias de Python)
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/

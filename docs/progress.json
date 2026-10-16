@@ -2,9 +2,9 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 16,
+    "completed_tasks": 20,
     "total_tasks": 42,
-    "percent": 38.1,
+    "percent": 47.62,
     "phases": [
       {
         "name": "Fase 0 — Higiene del repo y andamiaje para agentes",
@@ -20,9 +20,9 @@
       },
       {
         "name": "Fase 2 — Identificar el compilador",
-        "completed": 0,
+        "completed": 4,
         "total": 4,
-        "next_pending": "2.1"
+        "next_pending": null
       },
       {
         "name": "Fase 3 — Herramientas de matching",

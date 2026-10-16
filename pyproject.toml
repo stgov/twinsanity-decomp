@@ -20,6 +20,9 @@ dev = [
 [tool.uv]
 package = false
 
+[tool.uv.sources]
+m2c = { git = "https://github.com/matt-kempster/mips_to_c.git" }
+
 [tool.ruff]
 line-length = 100
 target-version = "py312"

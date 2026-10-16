@@ -16,5 +16,9 @@ echo "=== Segmentos de programa (PHDR) ==="
 mipsel-linux-gnu-readelf -l "${elf}"
 
 echo ""
+echo "=== Librerías Sony SCE identificadas (PsIIlib*) ==="
+strings -n 4 "${elf}" | grep -E '^PsIIlib' || true
+
+echo ""
 echo "=== Strings de compilador / librerías SCE / rutas fuente ==="
-strings -n 4 "${elf}" | grep -E '(GCC:|Sony|SCE|lib|[A-Za-z]:\\|/src/|\.c\b|\.cpp\b|\.h\b)' | head -n 120 || true
+strings -n 4 "${elf}" | grep -E '(GCC:|Sony|SCE|libpad|libmc|libkernl|libdma|[A-Za-z]:\\|Crash6|Vivendi)' | head -n 60 || true

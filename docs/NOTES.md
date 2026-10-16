@@ -53,6 +53,31 @@ Formato: fecha — tema — hallazgo/hipótesis — evidencia. Mantener corto.
   - `include/macro.inc` define la macro `dlabel`. Añadiendo `.balign 128` condicional para `D_0030A100` y `D_0030A980`
     dentro de `dlabel`, el ensamblador asigna alineación 128 a `.sbss` y `.bss`, haciendo que `ld` coloque
     `.cod_bss` exactamente en `0x0030A100` y `.bss` en `0x0030A980`.
-  - Para evitar que `splat split` sobrescriba `include/macro.inc` con su plantilla por defecto, se configuró
-    `generate_asm_macros_files: False` bajo `options:` en `config/SLUS_209.09.yaml`. Esto garantiza que
-    `make clean && make split && make build && make verify` sea 100% reproducible e idempotente.
+- 2026-10-16 — Inspección ELF y strings del compilador / librerías SCE (tarea 2.1) —
+  - `make info` ejecuta `tools/elf_info.sh extern/SLUS_209.09`.
+  - Flags ELF: `0x20924001` (`noreorder, 5900, eabi64, mips3`). Arquitectura: MIPS R3000 / R5900 little-endian.
+  - Entry point: `0x100008` (rutina `_start` en `asm/cod/000000.s`, que inicializa BSS hasta `0x003DAE80` y llama a `SetupThread` en syscall `0x3C` con `gp=0x003114F0`, `sp=0x70004000`).
+  - Librerías SCE identificadas por cabeceras embebidas `PsIIlib*`:
+    - `PsIIlibipu  3000`, `PsIIlibgraph3000`, `PsIIlibdma  3000`, `PsIIlibcdvd 3000`
+    - `PsIIlibsdr  3000`, `PsIIlibscf  3000`, `PsIIlibkernl3000`
+    - `PsIIlibpad  3010`, `PsIIlibmc   3010`
+    Esto confirma el uso de **Sony SCE SDK 3.0.x** (probablemente 3.0.0 o 3.0.2, año 2003–2004).
+  - Cadenas de compilador: el ELF fue enlazado sin sección `.comment` ni `.mdebug` (versión final de lanzamiento en disco comercial, con `NDEBUG` activo ya que no hay asserts con rutas `.c`).
+  - Hipótesis de compilador para Fase 2:
+    - En SCE SDK 3.0.x, el compilador oficial estándar de Sony fue **EE GCC 2.9-991111-01** (con flags `-O2 -G8` o `-G0`).
+    - Candidatos a descargar en tarea 2.2 desde `decompme/compilers`: `ee-gcc2.9-991111-01` y `ee-gcc2.9-991111`.
+- 2026-10-16 — Candidatos de compilador EEGCC y soporte i386 (tarea 2.2) —
+  - Se habilitó la arquitectura `i386` en `Dockerfile` instalando `libc6:i386` y `libstdc++6:i386`.
+  - Se descargaron 4 candidatos oficiales de EEGCC desde `github.com/decompme/compilers/releases` en `tools/compilers/`:
+    1. `tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc`: versión `2.9-ee-991111-01` (Sony SCE SDK 3.0.x estándar).
+    2. `tools/compilers/ee-gcc2.9-991111/bin/ee-gcc`: versión `2.9-ee-991111` (revisión base de 1999).
+    3. `tools/compilers/ee-gcc3.2-040921/bin/ee-gcc`: versión `3.2-ee-040921` (GCC 3.2 de septiembre 2004).
+    4. `tools/compilers/ee-gcc2.96/bin/ee-gcc`: versión `2.96-ee-001003-1`.
+  - Los 4 ejecutables se probaron dentro del contenedor con `--version` y funcionan correctamente.
+- 2026-10-16 — Identificación definitiva del compilador y flags (tareas 2.3 y 2.4) —
+  - Se instaló la versión real de `m2c` (`mips_to_c` de `matt-kempster`) vía uv git dependency.
+  - Se evaluaron 5 funciones hoja (`func_00101538`, `func_00101558`, `func_001014B8`, `func_00101540`, `func_00101710`).
+  - Resultado: `ee-gcc2.9-991111-01` con banderas `-O2 -G8` coincide **5 de 5 (100% byte a byte)** contra los bytes del ROM original.
+  - `-O1` no programa adecuadamente los branch delay slots (solo 2/5).
+  - `-G8` es coherente con la presencia de `.sdata` y `.sbss` y las referencias `$gp_rel(...)` en el binario.
+  - Documentación detallada con el código C de las 5 funciones registrada en `docs/COMPILER.md`.

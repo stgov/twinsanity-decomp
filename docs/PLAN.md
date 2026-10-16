@@ -101,15 +101,15 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 
 ## Fase 2 — Identificar el compilador
 
-- [ ] 2.1 Implementar `tools/elf_info.sh` y ejecutar `make info`; revisar cabeceras ELF y strings
+- [x] 2.1 Implementar `tools/elf_info.sh` y ejecutar `make info`; revisar cabeceras ELF y strings
   (`GCC:`, versión, rutas de fuentes, nombres de librerías SCE). Anotar hallazgos en `docs/NOTES.md`.
-- [ ] 2.2 Conseguir candidatos de EEGCC (p. ej. los que ofrece decomp.me) en
+- [x] 2.2 Conseguir candidatos de EEGCC (p. ej. los que ofrece decomp.me) en
   `tools/compilers/` (gitignored). Activar soporte `i386` en `Dockerfile`. Documentar origen y versión.
   CA: al menos 2 candidatos ejecutables en el contenedor.
-- [ ] 2.3 Elegir 5 funciones hoja pequeñas, escribir C inicial con `m2c` y probar cada
+- [x] 2.3 Elegir 5 funciones hoja pequeñas, escribir C inicial con `m2c` y probar cada
   candidato y banco de flags (`-O2`, `-G0`, etc.) hasta igualar el asm.
   CA: ≥3 funciones coinciden con una única combinación compilador+flags.
-- [ ] 2.4 Registrar en `docs/COMPILER.md` versión, flags y evidencia.
+- [x] 2.4 Registrar en `docs/COMPILER.md` versión, flags y evidencia.
 
 ## Fase 3 — Herramientas de matching
 
