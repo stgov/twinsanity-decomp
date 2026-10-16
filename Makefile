@@ -1,4 +1,4 @@
-.PHONY: setup split lint fmt hooks check info build verify clean
+.PHONY: setup split lint fmt hooks check info build verify status clean
 YAML := config/SLUS_209.09.yaml
 
 setup:
@@ -22,13 +22,17 @@ hooks:
 check: lint hooks
 
 info:
-	tools/elf_info.sh extern/SLUS_209.09
+	bash tools/elf_info.sh extern/SLUS_209.09
 
 build:
-	@echo "Pendiente: Fase 1 (configure.py + ninja)"; exit 1
+	uv run python configure.py
+	ninja
 
 verify:
-	@echo "Pendiente: Fase 1 (tools/verify.py)"; exit 1
+	uv run python tools/verify.py
+
+status:
+	uv run python tools/status.py
 
 clean:
-	rm -rf build asm
+	rm -rf build asm build.ninja

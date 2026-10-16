@@ -1,0 +1,165 @@
+#!/usr/bin/env python3
+"""Genera build.ninja a partir de las salidas de splat (build/SLUS_209.09.d y asm/)."""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+import ninja_syntax
+
+ROOT = Path(__file__).parent.resolve()
+ASM_DIR = ROOT / "asm"
+BUILD_DIR = ROOT / "build"
+CONFIG_DIR = ROOT / "config"
+
+BASENAME = "SLUS_209.09"
+DEPFILE_PATH = BUILD_DIR / f"{BASENAME}.d"
+LD_SCRIPT = BUILD_DIR / f"{BASENAME}.ld"
+LD_EXTRA = CONFIG_DIR / "linker_script_extra.ld"
+UNDEF_FUNCS = BUILD_DIR / "undefined_funcs_auto.txt"
+UNDEF_SYMS = BUILD_DIR / "undefined_syms_auto.txt"
+ELF_PATH = BUILD_DIR / f"{BASENAME}.elf"
+ROM_PATH = BUILD_DIR / f"{BASENAME}.rom"
+MAP_PATH = BUILD_DIR / f"{BASENAME}.map"
+
+INCBIN_RE = re.compile(r'\.incbin\s+"([^"]+)"')
+
+
+def rel(path: Path) -> str:
+    return path.relative_to(ROOT).as_posix()
+
+
+def parse_splat_depfile(depfile: Path) -> list[Path]:
+    """Extrae la lista ordenada de objetos (.o) desde build/SLUS_209.09.d."""
+    if not depfile.is_file():
+        print(
+            f"Error: no existe {rel(depfile)}. Ejecuta 'make split' primero.",
+            file=sys.stderr,
+        )
+        sys.exit(1)
+
+    objects: list[Path] = []
+    in_elf_rule = False
+    for raw_line in depfile.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if line.startswith(f"build/{BASENAME}.elf:"):
+            in_elf_rule = True
+            line = line.split(":", 1)[1].strip()
+        if not in_elf_rule:
+            continue
+        cont = line.endswith("\\")
+        if cont:
+            line = line[:-1].strip()
+        for token in line.split():
+            if token.endswith(".o"):
+                objects.append(ROOT / token)
+        if not cont:
+            break
+    return objects
+
+
+def find_incbins(asm_file: Path) -> list[str]:
+    """Detecta rutas referenciadas con .incbin para declararlas como implícitas en ninja."""
+    incbins: list[str] = []
+    with asm_file.open(encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if ".incbin" in line:
+                match = INCBIN_RE.search(line)
+                if match:
+                    incbins.append(match.group(1))
+    return incbins
+
+
+def main() -> int:
+    objects = parse_splat_depfile(DEPFILE_PATH)
+    if not objects:
+        print(f"Error: no se encontraron objetos en {rel(DEPFILE_PATH)}.", file=sys.stderr)
+        return 1
+
+    ninja_path = ROOT / "build.ninja"
+    with ninja_path.open("w", encoding="utf-8", newline="\n") as fh:
+        writer = ninja_syntax.Writer(fh)
+        writer.comment("Generado por configure.py — no editar a mano.")
+        writer.newline()
+
+        writer.variable("as", "mipsel-linux-gnu-as")
+        writer.variable(
+            "asflags",
+            "-march=r5900 -EL -G0 -Iinclude -mabi=eabi -no-pad-sections",
+        )
+        writer.variable("ld", "mipsel-linux-gnu-ld")
+        writer.variable(
+            "ldflags",
+            f"-EL -T {rel(LD_EXTRA)} -T {rel(LD_SCRIPT)} "
+            f"-T {rel(UNDEF_FUNCS)} -T {rel(UNDEF_SYMS)} "
+            f"-Map {rel(MAP_PATH)}",
+        )
+        writer.variable("objcopy", "mipsel-linux-gnu-objcopy")
+        writer.newline()
+
+        writer.rule(
+            "as",
+            command="$as $asflags -MD $out.d -o $out $in",
+            description="AS $in",
+            depfile="$out.d",
+            deps="gcc",
+        )
+        writer.rule(
+            "ld",
+            command="$ld $ldflags -o $out $in",
+            description="LD $out",
+        )
+        writer.rule(
+            "objcopy",
+            command="$objcopy -O binary $in $out",
+            description="OBJCOPY $out",
+        )
+        writer.newline()
+
+        obj_rel_paths: list[str] = []
+        for obj_path in objects:
+            rel_from_build = obj_path.relative_to(BUILD_DIR)
+            src_path = (ROOT / rel_from_build).with_suffix(".s")
+            if not src_path.is_file():
+                print(f"Error: no existe fuente {rel(src_path)}.", file=sys.stderr)
+                return 1
+
+            implicit_deps = ["include/macro.inc", *find_incbins(src_path)]
+            obj_str = rel(obj_path)
+            obj_rel_paths.append(obj_str)
+            writer.build(
+                outputs=obj_str,
+                rule="as",
+                inputs=rel(src_path),
+                implicit=implicit_deps,
+            )
+
+        writer.newline()
+        ld_implicits = [
+            rel(LD_EXTRA),
+            rel(LD_SCRIPT),
+            rel(UNDEF_FUNCS),
+            rel(UNDEF_SYMS),
+        ]
+        writer.build(
+            outputs=rel(ELF_PATH),
+            rule="ld",
+            inputs=obj_rel_paths,
+            implicit=ld_implicits,
+        )
+        writer.build(
+            outputs=rel(ROM_PATH),
+            rule="objcopy",
+            inputs=rel(ELF_PATH),
+        )
+        writer.newline()
+        writer.default(rel(ROM_PATH))
+
+    print(f"Generado {rel(ninja_path)} ({len(obj_rel_paths)} objetos).")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

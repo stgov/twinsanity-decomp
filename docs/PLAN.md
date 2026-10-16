@@ -18,17 +18,15 @@ entorno (devcontainer, uv, pre-commit, ruff en `pyproject.toml`, `.vscode/settin
   (`bss_size 0xD0D58`), fin del archivo `0x20A0B8`. `gp_value 0x003114F0`.
 - Compilador declarado en splat: `EEGCC` (versión exacta **sin identificar**).
 - pre-commit funciona en el contenedor (los hooks corrieron y corrigieron archivos).
+- Hashes verificados (ver `docs/NOTES.md`):
+  - `extern/SLUS_209.09.rom` → `87610adfac9955e5987c611083e4db4a7d0a9738` (campo `sha1` del YAML).
+  - `extern/SLUS_209.09` (ELF original) → `9637769b520f137a2225eb1a24b35d602ca2c79d` (`config/SLUS_209.09.sha1`).
+- `config/linker_script_extra.ld` contiene `ENTRY(_start);` y se pasa explícitamente con `-T` al linker.
+- `assets/cod/` contiene `1D9A10.textbin.bin` y `1EBFA8.databin.bin`, incluidos vía `.incbin` por `splat`.
 
 **Por verificar** (no se ha comprobado; no asumir):
 
-- Que `sha1sum extern/SLUS_209.09.rom` coincida con el `sha1` del YAML
-  (`87610adfac9955e5987c611083e4db4a7d0a9738`). Se dedujo del flujo de `create_config`,
-  nunca se corrió. Si el hash del YAML fuese del ELF original y no del `.rom`, la Fase 1
-  compararía contra el valor equivocado.
-- Contenido y significado de `config/SLUS_209.09.sha1`.
-- Dónde está `linker_script_extra.ld` hoy y si el `.ld` de splat lo referencia.
-- Qué contiene `assets/` y cómo referencia splat los `.bin` de `textbin`/`databin`.
-- Que existan símbolos o rutas fuente en el ELF (`make info`).
+- Que existan símbolos, cadenas `GCC:` o rutas fuente en el ELF (`make info` en Fase 2).
 
 ---
 
@@ -71,38 +69,43 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
   - `head -20 asm/data/cod/1D9A10.s` y `ls assets/` (cómo se incluyen `textbin`/`databin`).
   - Si el `.ld` referencia `linker_script_extra.ld` y para qué sirve.
   CA: nota en `docs/NOTES.md` con la lista de objetos esperados y el origen de los `.bin`.
-- [ ] 1.2 Escribir `configure.py` (usa `ninja_syntax`) que genere `build.ninja` con reglas:
-  - `as`: `mipsel-linux-gnu-as -march=r5900 -EL ...` (flags exactos por determinar:
-    consultar la documentación de splat para PS2 y proyectos públicos de decomp PS2).
-  - `ld`: `mipsel-linux-gnu-ld -T build/SLUS_209.09.ld` con los scripts de símbolos
-    (`build/undefined_funcs_auto.txt`, `build/undefined_syms_auto.txt`) y
-    `config/linker_script_extra.ld` si aplica, más `-Map build/SLUS_209.09.map`.
+- [x] 1.2 Escribir `configure.py` (usa `ninja_syntax`) que genere `build.ninja` con reglas:
+  - `as`: `mipsel-linux-gnu-as -march=r5900 -EL -G0 -Iinclude -mabi=eabi -no-pad-sections -MD $out.d`.
+  - `ld`: `mipsel-linux-gnu-ld -EL -T config/linker_script_extra.ld -T build/SLUS_209.09.ld`
+    con los scripts de símbolos (`build/undefined_funcs_auto.txt`, `build/undefined_syms_auto.txt`),
+    más `-Map build/SLUS_209.09.map`.
   - `objcopy -O binary`: de `build/SLUS_209.09.elf` a `build/SLUS_209.09.rom`.
-  - Usar el depfile de splat (`.d`) donde corresponda.
+  - Usar depfiles (`.d`) donde corresponda.
   CA: `ninja` termina sin errores de ensamblado ni de link.
-- [ ] 1.3 `tools/verify.py`: lee el `sha1` de `config/SLUS_209.09.yaml`, calcula el de
+- [x] 1.3 `tools/verify.py`: lee el `sha1` de `config/SLUS_209.09.yaml`, calcula el de
   `build/SLUS_209.09.rom`, imprime `OK` o `FAIL` con ambos hashes y código de salida.
   Debe usar el archivo correcto según lo determinado en 0.0.
   CA: probado con un archivo alterado (debe dar FAIL).
-- [ ] 1.4 Si el hash no coincide, depurar en este orden:
+- [x] 1.4 Si el hash no coincide, depurar en este orden:
   1. Tamaño: `stat -c %s` del `.rom` generado frente al original (`0x20A0B8` bytes).
   2. Primer byte distinto: `cmp -l build/SLUS_209.09.rom extern/SLUS_209.09.rom | head`.
   3. Secciones y direcciones: `mipsel-linux-gnu-readelf -SW` y el `.map` frente a los del original.
   4. Flags del ensamblador (`-EL`, `-march=r5900`, `-G0`, `-mabi`), `gp_value`, orden
      de secciones, relocaciones en `.sdata`/`.sbss`, alineaciones y padding entre segmentos.
-  CA: SHA1 idéntico.
-- [ ] 1.5 Reemplazar los placeholders `build` y `verify` del Makefile por los reales.
+  CA: SHA1 idéntico (`87610adfac9955e5987c611083e4db4a7d0a9738`).
+- [x] 1.5 Reemplazar los placeholders `build` y `verify` del Makefile por los reales.
+- [x] 1.6 Seguimiento de progreso del proyecto (`tools/status.py` y `make status`):
+  - Reporta en consola y guarda en `docs/progress.json` (sin datos propietarios del binario):
+    1. Progreso de fases y tareas de `docs/PLAN.md` (`completed/total` y porcentaje por fase).
+    2. Estado de verificación del binario (`OK`/`FAIL`/`MISSING`).
+    3. Métricas de decompilación: total de funciones y bytes en `.text`, funciones convertidas a C
+       (`matched` vs `nonmatching`), segmentos divididos.
+  CA: `make status` muestra el resumen y actualiza `docs/progress.json`; `make check` en verde.
 
 **HITO F1:** `make build && make verify` imprime `OK`. Etiquetar el commit `checkpoint-green`.
 
 ## Fase 2 — Identificar el compilador
 
-- [ ] 2.1 `make info`; revisar strings (`GCC:`, versión, rutas de fuentes, nombres de
-  librerías SCE). Anotar hallazgos en `docs/NOTES.md`.
+- [ ] 2.1 Implementar `tools/elf_info.sh` y ejecutar `make info`; revisar cabeceras ELF y strings
+  (`GCC:`, versión, rutas de fuentes, nombres de librerías SCE). Anotar hallazgos en `docs/NOTES.md`.
 - [ ] 2.2 Conseguir candidatos de EEGCC (p. ej. los que ofrece decomp.me) en
-  `tools/compilers/` (gitignored). Documentar origen y versión.
-  CA: al menos 2 candidatos ejecutables en el contenedor (revisar libs de 32 bits: el bloque
-  comentado del Dockerfile).
+  `tools/compilers/` (gitignored). Activar soporte `i386` en `Dockerfile`. Documentar origen y versión.
+  CA: al menos 2 candidatos ejecutables en el contenedor.
 - [ ] 2.3 Elegir 5 funciones hoja pequeñas, escribir C inicial con `m2c` y probar cada
   candidato y banco de flags (`-O2`, `-G0`, etc.) hasta igualar el asm.
   CA: ≥3 funciones coinciden con una única combinación compilador+flags.
@@ -137,8 +140,8 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 - [ ] 5.2 Subcomandos: `init`, `import` (parsea los `glabel`/`func_` y tamaños desde `asm/`),
   `next` (menor tamaño pendiente), `claim`, `release`, `done`, `stuck`, `stats`.
   Claim atómico con expiración (p. ej. 30 min).
-- [ ] 5.3 `docs/progress.json` autogenerado con totales (se commitea; sin datos del binario).
-  CA: `fn_db.py stats` muestra pendientes/matched/stuck y porcentaje por bytes.
+- [ ] 5.3 Conectar `fn_db.py stats` con `tools/status.py` y `docs/progress.json`.
+  CA: `fn_db.py stats` y `make status` muestran pendientes/matched/stuck y porcentaje por bytes.
 
 ## Fase 6 — Bucle de agente por función
 
@@ -147,8 +150,8 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
   `permute_fn`, `mark_done`, `mark_stuck`. Salida corta y determinista.
 - [ ] 6.3 Presupuesto: tope de intentos por función (5) y de tokens; modelo barato para
   funciones pequeñas, modelo fuerte para las difíciles.
-- [ ] 6.4 Ejecución paralela: un `git worktree` por worker, una rama por función,
-  merge solo si `make verify` da `OK` y `make check` pasa.
+- [ ] 6.4 Ejecución paralela: un clon separado por worker (ver `docs/WORKFLOW.md`), una rama
+  `agent/*` por función/lote, promoción solo si `make verify` da `OK` y `make check` pasa.
   CA: 10 funciones pequeñas convertidas de forma autónoma con 0 regresiones.
 
 ## Fase 7 — Calidad y automatización

@@ -21,4 +21,6 @@ __pycache__/
 # Herramientas clonadas aparte
 tools/decomp-permuter/
 tools/compilers/
+build.ninja
+.ninja_deps
 .ninja_log

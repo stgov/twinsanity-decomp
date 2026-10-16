@@ -23,6 +23,7 @@ options:
   ld_align_section_vram_end: False
 
   create_asm_dependencies: True
+  generate_asm_macros_files: False
 
   find_file_boundaries: False
 
@@ -49,7 +50,7 @@ options:
     - .text
     # - .vutext
     - .data
-    # - .vudata
+    - .vudata
     - .rodata
     - .sdata
     - .sbss
@@ -74,7 +75,7 @@ segments:
       - [0x000000, asm, cod/000000] # .text
       - [0x1D9A10, textbin, cod/1D9A10] # .vutext
       - [0x1E6B80, data, cod/1E6B80] # .data
-      - [0x1EBFA8, databin, cod/1EBFA8] # .vudata
+      - { start: 0x1EBFA8, type: databin, name: cod/1EBFA8, linker_section: .vudata } # .vudata
       - [0x1EC080, rodata, cod/1EC080] # .rodata
       - [0x209500, sdata, cod/209500] # .sdata
       - { type: sbss, vram: 0x0030A100, name: cod/0030A100 } # .sbss

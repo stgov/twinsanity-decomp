@@ -44,6 +44,12 @@
 
 # A data symbol.
 .macro dlabel label, visibility=global
+    .ifc "\label", "D_0030A100"
+        .balign 128
+    .endif
+    .ifc "\label", "D_0030A980"
+        .balign 128
+    .endif
     .\visibility "\label"
     .type "\label", @object
     "\label":
