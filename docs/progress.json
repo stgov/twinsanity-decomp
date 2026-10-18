@@ -2,9 +2,9 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 28,
+    "completed_tasks": 35,
     "total_tasks": 42,
-    "percent": 66.67,
+    "percent": 83.33,
     "phases": [
       {
         "name": "Fase 0 — Higiene del repo y andamiaje para agentes",
@@ -38,15 +38,15 @@
       },
       {
         "name": "Fase 5 — Base de datos de funciones",
-        "completed": 0,
+        "completed": 3,
         "total": 3,
-        "next_pending": "5.1"
+        "next_pending": null
       },
       {
         "name": "Fase 6 — Bucle de agente por función",
-        "completed": 0,
+        "completed": 4,
         "total": 4,
-        "next_pending": "6.1"
+        "next_pending": null
       },
       {
         "name": "Fase 7 — Calidad y automatización",
@@ -65,24 +65,28 @@
   "decompilation": {
     "text_total_bytes": 1939984,
     "total_functions": 9193,
-    "matched_functions": 7,
-    "nonmatching_functions": 9186,
-    "matched_functions_percent": 0.0761,
-    "matched_bytes": 124,
-    "nonmatching_bytes": 1922392,
-    "matched_bytes_percent": 0.0064,
+    "matched_functions": 18,
+    "nonmatching_functions": 9175,
+    "matched_functions_percent": 0.1958,
+    "matched_bytes": 504,
+    "nonmatching_bytes": 1922012,
+    "matched_bytes_percent": 0.026,
     "code_subsegments": 31,
     "c_subsegments": 5,
     "asm_subsegments": 26,
     "c_source_files": 5,
     "fn_db": {
       "matched": {
-        "count": 7,
-        "bytes": 124
+        "count": 18,
+        "bytes": 504
       },
       "pending": {
-        "count": 9186,
-        "bytes": 1922392
+        "count": 9173,
+        "bytes": 1922004
+      },
+      "stuck": {
+        "count": 2,
+        "bytes": 8
       }
     }
   }

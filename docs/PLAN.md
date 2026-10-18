@@ -145,12 +145,12 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 
 ## Fase 6 — Bucle de agente por función
 
-- [ ] 6.1 `docs/AGENT_LOOP.md`: prompt base del agente matcher (ver abajo).
-- [ ] 6.2 Herramientas expuestas como scripts: `next_function`, `m2c_fn`, `diff_fn`,
+- [x] 6.1 `docs/AGENT_LOOP.md`: prompt base del agente matcher (ver abajo).
+- [x] 6.2 Herramientas expuestas como scripts: `next_function`, `m2c_fn`, `diff_fn`,
   `permute_fn`, `mark_done`, `mark_stuck`. Salida corta y determinista.
-- [ ] 6.3 Presupuesto: tope de intentos por función (5) y de tokens; modelo barato para
+- [x] 6.3 Presupuesto: tope de intentos por función (5) y de tokens; modelo barato para
   funciones pequeñas, modelo fuerte para las difíciles.
-- [ ] 6.4 Ejecución paralela: un clon separado por worker (ver `docs/WORKFLOW.md`), una rama
+- [x] 6.4 Ejecución paralela: un clon separado por worker (ver `docs/WORKFLOW.md`), una rama
   `agent/*` por función/lote, promoción solo si `make verify` da `OK` y `make check` pasa.
   CA: 10 funciones pequeñas convertidas de forma autónoma con 0 regresiones.
 

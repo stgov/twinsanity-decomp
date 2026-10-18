@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -287,15 +288,27 @@ def cmd_next(args: argparse.Namespace) -> int:
     """
     params: list[Any] = [cutoff_iso]
 
-    if args.min_size is not None:
+    claim_by = args.claim_by
+    if not claim_by and not args.no_claim:
+        claim_by = os.environ.get("AGENT_NAME") or os.environ.get("USER") or "agent"
+
+    min_size = args.min_size
+    if min_size is None and not args.all_sizes:
+        min_size = 8
+
+    file_filter = args.file
+    if file_filter is None and not args.all_files:
+        file_filter = "src/"
+
+    if min_size is not None:
         query += " AND size >= ?"
-        params.append(args.min_size)
+        params.append(min_size)
     if args.max_size is not None:
         query += " AND size <= ?"
         params.append(args.max_size)
-    if args.file is not None:
+    if file_filter is not None:
         query += " AND file LIKE ?"
-        params.append(f"%{args.file}%")
+        params.append(f"%{file_filter}%")
 
     query += " ORDER BY size ASC, addr ASC LIMIT 1;"
 
@@ -308,7 +321,7 @@ def cmd_next(args: argparse.Namespace) -> int:
                 print("No hay funciones pendientes que cumplan los criterios.")
             return 0
 
-        if args.claim_by:
+        if claim_by:
             now_str = now_utc_iso()
             conn.execute(
                 """
@@ -316,7 +329,7 @@ def cmd_next(args: argparse.Namespace) -> int:
                 SET status = 'claimed', claimed_by = ?, claimed_at = ?
                 WHERE addr = ?
                 """,
-                (args.claim_by, now_str, row["addr"]),
+                (claim_by, now_str, row["addr"]),
             )
             row = conn.execute("SELECT * FROM functions WHERE addr = ?", (row["addr"],)).fetchone()
 
@@ -521,6 +534,11 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_TIMEOUT_MINUTES,
         help="Minutos de expiración para claims (defecto: 30)",
     )
+    p_next.add_argument("--all-sizes", action="store_true", help="Incluir funciones < 8 bytes")
+    p_next.add_argument(
+        "--all-files", action="store_true", help="Buscar en todos los archivos (no solo src/)"
+    )
+    p_next.add_argument("--no-claim", action="store_true", help="Solo consultar sin reclamar")
     p_next.add_argument("--json", action="store_true", help="Salida en formato JSON")
     p_next.set_defaults(_handler=cmd_next)
 

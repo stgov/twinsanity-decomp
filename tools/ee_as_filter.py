@@ -83,12 +83,26 @@ def transform_included_asm(path: Path, seen_externs: set[str]) -> list[str]:
 
 def process_s_file(s_path: Path) -> None:
     lines = s_path.read_text(encoding="utf-8").splitlines(keepends=True)
-    if not any(".include" in line for line in lines):
+    has_inc = any(".include" in line for line in lines)
+    has_nop = any(line.strip() == "#nop" for line in lines)
+    if not has_inc and not has_nop:
         return
 
     out: list[str] = []
     seen_externs: set[str] = set()
+    prev_instr = ""
     for line in lines:
+        stripped = line.strip()
+        if stripped == "#nop":
+            if any(k in prev_instr for k in ("mtc1", "mfc1", "li.s", "l.s", "lwc1")):
+                out.append("\tnop\n")
+            else:
+                out.append(line)
+            continue
+
+        if stripped and not stripped.startswith("#") and not stripped.startswith("."):
+            prev_instr = stripped
+
         m_inc = INCLUDE_RE.match(line)
         if m_inc:
             inc_path = Path(m_inc.group(1))

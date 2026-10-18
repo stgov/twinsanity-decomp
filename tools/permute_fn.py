@@ -48,10 +48,11 @@ def prepare_permuter_dir(func_name: str, out_dir: Path | None = None) -> Path:
         raise RuntimeError(f"Fallo al ensamblar target.s:\n{res_as.stderr}")
 
     # 2. Generar compile.sh (decomp-permuter invoca: ./compile.sh input.c -o output.o)
+    include_dir = Path("include").resolve()
     compile_sh = out_dir / "compile.sh"
     compile_script_content = f"""#!/usr/bin/env bash
 set -euo pipefail
-bash "{COMPILER_BIN}" -c -O2 -G8 "$1" -o "$3"
+bash "{COMPILER_BIN}" -c -O2 -G8 -I"{include_dir}" "$1" -o "$3"
 """
     compile_sh.write_text(compile_script_content, encoding="utf-8")
     st = os.stat(compile_sh)
@@ -78,9 +79,24 @@ bash "{COMPILER_BIN}" -c -O2 -G8 "$1" -o "$3"
         res_m2c = subprocess.run(cmd_m2c, capture_output=True, text=True)
         c_code = res_m2c.stdout if res_m2c.returncode == 0 else ""
         if not c_code or "Decompilation failure" in c_code:
-            c_code = (
-                f"/* m2c no pudo generar C inicial para {func_name} */\nvoid {func_name}() {{\n}}\n"
-            )
+            c_code = f"void {func_name}() {{\n}}\n"
+        else:
+            # Reemplazar retorno desconocido "?" de m2c por void
+            c_code = c_code.replace("? ", "void ")
+
+        typedefs = (
+            "typedef unsigned char u8;\n"
+            "typedef unsigned short u16;\n"
+            "typedef unsigned int u32;\n"
+            "typedef unsigned long long u64;\n"
+            "typedef signed char s8;\n"
+            "typedef short s16;\n"
+            "typedef int s32;\n"
+            "typedef long long s64;\n"
+            "typedef float f32;\n"
+            "typedef double f64;\n\n"
+        )
+        c_code = typedefs + c_code
         base_c.write_text(c_code, encoding="utf-8")
 
     return out_dir
