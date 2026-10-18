@@ -113,12 +113,12 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 
 ## Fase 3 — Herramientas de matching
 
-- [ ] 3.1 Integrar un comparador (objdiff o asm-differ). CA: `tools/diff_fn.py <func>`
+- [x] 3.1 Integrar un comparador (objdiff o asm-differ). CA: `tools/diff_fn.py <func>`
   muestra el diff de una función.
-- [ ] 3.2 Clonar `decomp-permuter` en `tools/decomp-permuter/` y escribir
+- [x] 3.2 Clonar `decomp-permuter` en `tools/decomp-permuter/` y escribir
   `tools/permute_fn.sh <func>` que prepare el directorio base con el C y el asm objetivo.
-- [ ] 3.3 `tools/m2c_fn.sh <func>`: genera C inicial con `m2c` para una función.
-- [ ] 3.4 Integrar compilación de `src/*.c` en `configure.py`, reemplazando el asm de cada
+- [x] 3.3 `tools/m2c_fn.sh <func>`: genera C inicial con `m2c` para una función.
+- [x] 3.4 Integrar compilación de `src/*.c` en `configure.py`, reemplazando el asm de cada
   función convertida y manteniendo `INCLUDE_ASM` para las demás.
   CA: convertir una función trivial a C mantiene `make verify` en `OK`.
 

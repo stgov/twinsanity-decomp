@@ -23,11 +23,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
         python3-dev \
         wget \
         xz-utils \
-    && rm -rf /var/lib/apt/lists/*
+    && rm -rf /var/lib/apt/lists/* \
+    && ln -s /usr/bin/mipsel-linux-gnu-objdump /usr/local/bin/mips-linux-gnu-objdump
 
 # Los compiladores EE antiguos (GCC 2.9x) suelen ser binarios de 32 bits.
 RUN dpkg --add-architecture i386 && apt-get update \
-    && apt-get install -y --no-install-recommends libc6:i386 libstdc++6:i386 \
+    && apt-get install -y --no-install-recommends libc6:i386 libstdc++6:i386 gcc-multilib \
     && rm -rf /var/lib/apt/lists/*
 
 # uv (gestor de dependencias de Python)

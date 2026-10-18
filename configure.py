@@ -25,6 +25,7 @@ ROM_PATH = BUILD_DIR / f"{BASENAME}.rom"
 MAP_PATH = BUILD_DIR / f"{BASENAME}.map"
 
 INCBIN_RE = re.compile(r'\.incbin\s+"([^"]+)"')
+INCLUDE_ASM_RE = re.compile(r'INCLUDE_ASM\s*\(\s*"([^"]+)"\s*,\s*([a-zA-Z0-9_]+)\s*\)')
 
 
 def rel(path: Path) -> str:
@@ -72,6 +73,19 @@ def find_incbins(asm_file: Path) -> list[str]:
     return incbins
 
 
+def find_included_asms(c_file: Path) -> list[str]:
+    """Detecta archivos asm referenciados por INCLUDE_ASM en fuentes C."""
+    asms: list[str] = []
+    with c_file.open(encoding="utf-8", errors="replace") as fh:
+        for line in fh:
+            if "INCLUDE_ASM" in line:
+                match = INCLUDE_ASM_RE.search(line)
+                if match:
+                    folder, name = match.group(1), match.group(2)
+                    asms.append(f"{folder}/{name}.s")
+    return asms
+
+
 def main() -> int:
     objects = parse_splat_depfile(DEPFILE_PATH)
     if not objects:
@@ -84,6 +98,8 @@ def main() -> int:
         writer.comment("Generado por configure.py — no editar a mano.")
         writer.newline()
 
+        writer.variable("cc", "bash tools/ee-gcc")
+        writer.variable("cflags", "-O2 -G8 -Iinclude")
         writer.variable("as", "mipsel-linux-gnu-as")
         writer.variable(
             "asflags",
@@ -99,6 +115,11 @@ def main() -> int:
         writer.variable("objcopy", "mipsel-linux-gnu-objcopy")
         writer.newline()
 
+        writer.rule(
+            "cc",
+            command="$cc -c $cflags -o $out $in",
+            description="CC $in",
+        )
         writer.rule(
             "as",
             command="$as $asflags -MD $out.d -o $out $in",
@@ -121,17 +142,31 @@ def main() -> int:
         obj_rel_paths: list[str] = []
         for obj_path in objects:
             rel_from_build = obj_path.relative_to(BUILD_DIR)
-            src_path = (ROOT / rel_from_build).with_suffix(".s")
-            if not src_path.is_file():
-                print(f"Error: no existe fuente {rel(src_path)}.", file=sys.stderr)
+            c_src = (ROOT / rel_from_build).with_suffix(".c")
+            s_src = (ROOT / rel_from_build).with_suffix(".s")
+
+            if c_src.is_file():
+                src_path = c_src
+                rule = "cc"
+                implicit_deps = [
+                    "include/common.h",
+                    "include/include_asm.h",
+                    "include/macro.inc",
+                    *find_included_asms(c_src),
+                ]
+            elif s_src.is_file():
+                src_path = s_src
+                rule = "as"
+                implicit_deps = ["include/macro.inc", *find_incbins(s_src)]
+            else:
+                print(f"Error: no existe fuente para {rel(obj_path)}.", file=sys.stderr)
                 return 1
 
-            implicit_deps = ["include/macro.inc", *find_incbins(src_path)]
             obj_str = rel(obj_path)
             obj_rel_paths.append(obj_str)
             writer.build(
                 outputs=obj_str,
-                rule="as",
+                rule=rule,
                 inputs=rel(src_path),
                 implicit=implicit_deps,
             )

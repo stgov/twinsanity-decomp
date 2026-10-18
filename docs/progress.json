@@ -2,9 +2,9 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 20,
+    "completed_tasks": 24,
     "total_tasks": 42,
-    "percent": 47.62,
+    "percent": 57.14,
     "phases": [
       {
         "name": "Fase 0 — Higiene del repo y andamiaje para agentes",
@@ -26,9 +26,9 @@
       },
       {
         "name": "Fase 3 — Herramientas de matching",
-        "completed": 0,
+        "completed": 4,
         "total": 4,
-        "next_pending": "3.1"
+        "next_pending": null
       },
       {
         "name": "Fase 4 — Segmentar `.text` en archivos fuente",
@@ -71,9 +71,9 @@
     "matched_bytes": 18032,
     "nonmatching_bytes": 1921952,
     "matched_bytes_percent": 0.9295,
-    "code_subsegments": 1,
-    "c_subsegments": 0,
-    "asm_subsegments": 1,
-    "c_source_files": 0
+    "code_subsegments": 3,
+    "c_subsegments": 1,
+    "asm_subsegments": 2,
+    "c_source_files": 1
   }
 }

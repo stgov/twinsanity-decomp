@@ -73,6 +73,8 @@ segments:
     subalign: null
     subsegments:
       - [0x000000, asm, cod/000000] # .text
+      - [0x001538, c, cod/1538] # func_00101538
+      - [0x001540, asm, cod/1540]
       - [0x1D9A10, textbin, cod/1D9A10] # .vutext
       - [0x1E6B80, data, cod/1E6B80] # .data
       - { start: 0x1EBFA8, type: databin, name: cod/1EBFA8, linker_section: .vudata } # .vudata
