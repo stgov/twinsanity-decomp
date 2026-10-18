@@ -74,6 +74,16 @@
     "code_subsegments": 31,
     "c_subsegments": 5,
     "asm_subsegments": 26,
-    "c_source_files": 5
+    "c_source_files": 5,
+    "fn_db": {
+      "matched": {
+        "count": 7,
+        "bytes": 124
+      },
+      "pending": {
+        "count": 9186,
+        "bytes": 1922392
+      }
+    }
   }
 }

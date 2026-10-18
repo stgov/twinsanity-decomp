@@ -134,13 +134,13 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 
 ## Fase 5 — Base de datos de funciones
 
-- [ ] 5.1 `tools/fn_db.py` con SQLite (`build/functions.db`, no se commitea):
+- [x] 5.1 `tools/fn_db.py` con SQLite (`build/functions.db`, no se commitea):
   `functions(addr, name, size, file, status, attempts, best_score, claimed_by, claimed_at, notes)`
   con `status ∈ {pending, claimed, matched, stuck, skipped}`.
-- [ ] 5.2 Subcomandos: `init`, `import` (parsea los `glabel`/`func_` y tamaños desde `asm/`),
+- [x] 5.2 Subcomandos: `init`, `import` (parsea los `glabel`/`func_` y tamaños desde `asm/`),
   `next` (menor tamaño pendiente), `claim`, `release`, `done`, `stuck`, `stats`.
   Claim atómico con expiración (p. ej. 30 min).
-- [ ] 5.3 Conectar `fn_db.py stats` con `tools/status.py` y `docs/progress.json`.
+- [x] 5.3 Conectar `fn_db.py stats` con `tools/status.py` y `docs/progress.json`.
   CA: `fn_db.py stats` y `make status` muestran pendientes/matched/stuck y porcentaje por bytes.
 
 ## Fase 6 — Bucle de agente por función

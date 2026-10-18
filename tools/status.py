@@ -220,6 +220,19 @@ def print_report(data: dict[str, Any]) -> None:
         f"(archivos src/*.c: {decomp['c_source_files']})"
     )
 
+    if "fn_db" in decomp:
+        print("\n--- Base de datos de funciones (build/functions.db) ---")
+        db_stats = decomp["fn_db"]
+        tot_f = sum(v["count"] for v in db_stats.values())
+        tot_b = sum(v["bytes"] for v in db_stats.values())
+        for st in ("matched", "pending", "claimed", "stuck", "skipped"):
+            if st in db_stats:
+                c = db_stats[st]["count"]
+                b = db_stats[st]["bytes"]
+                c_pct = (c / tot_f * 100) if tot_f else 0.0
+                b_pct = (b / tot_b * 100) if tot_b else 0.0
+                print(f"  {st:<10}: {c:5d} funciones ({c_pct:5.2f}%) | {b:8,d} B ({b_pct:5.2f}%)")
+
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)

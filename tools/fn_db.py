@@ -1,0 +1,580 @@
+#!/usr/bin/env python3
+"""Gestión de la base de datos de funciones para decompilación (Fase 5).
+
+Mantiene build/functions.db con el estado de cada función:
+pending, claimed, matched, stuck, skipped.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sqlite3
+import subprocess
+import sys
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parent.parent
+CONFIG_PATH = ROOT / "config" / "SLUS_209.09.yaml"
+ELF_PATH = ROOT / "build" / "SLUS_209.09.elf"
+ASM_DIR = ROOT / "asm"
+SRC_DIR = ROOT / "src"
+DEFAULT_DB_PATH = ROOT / "build" / "functions.db"
+DEFAULT_TIMEOUT_MINUTES = 30
+
+VALID_STATUSES = ("pending", "claimed", "matched", "stuck", "skipped")
+
+
+def get_db(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
+    db_path.parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
+def init_db(conn: sqlite3.Connection) -> None:
+    with conn:
+        conn.execute(
+            """
+            CREATE TABLE IF NOT EXISTS functions (
+                addr INTEGER PRIMARY KEY,
+                name TEXT NOT NULL,
+                size INTEGER NOT NULL,
+                file TEXT NOT NULL,
+                status TEXT NOT NULL
+                    CHECK(status IN ('pending', 'claimed', 'matched', 'stuck', 'skipped')),
+                attempts INTEGER NOT NULL DEFAULT 0,
+                best_score INTEGER,
+                claimed_by TEXT,
+                claimed_at TEXT,
+                notes TEXT
+            );
+            """
+        )
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_functions_status ON functions(status);")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_functions_name ON functions(name);")
+        conn.execute("CREATE INDEX IF NOT EXISTS idx_functions_size ON functions(size);")
+
+
+def get_subsegment_file_map() -> list[tuple[int, int, str]]:
+    """Devuelve rangos [vram_start, vram_end, file_path] desde SLUS_209.09.yaml."""
+    if not CONFIG_PATH.is_file():
+        return []
+    import yaml
+
+    cfg = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
+    segments = cfg.get("segments", [])
+    ranges: list[tuple[int, int, str]] = []
+
+    for seg in segments:
+        if isinstance(seg, dict) and seg.get("name") == "cod":
+            subsegs = seg.get("subsegments", [])
+            for i, sub in enumerate(subsegs):
+                if isinstance(sub, list) and len(sub) >= 3:
+                    start_rom = sub[0]
+                    stype = sub[1]
+                    name = sub[2]
+                    if stype not in ("asm", "c"):
+                        continue
+                    vram_start = 0x00100000 + start_rom
+                    # Calcular fin según el siguiente subsegmento
+                    next_rom = 0x1D9A10
+                    for j in range(i + 1, len(subsegs)):
+                        next_sub = subsegs[j]
+                        if isinstance(next_sub, list) and len(next_sub) >= 1:
+                            next_rom = next_sub[0]
+                            break
+                        elif isinstance(next_sub, dict) and "start" in next_sub:
+                            next_rom = next_sub["start"]
+                            break
+                    vram_end = 0x00100000 + next_rom
+                    file_ext = ".c" if stype == "c" else ".s"
+                    dir_prefix = "src" if stype == "c" else "asm"
+                    file_path = f"{dir_prefix}/{name}{file_ext}"
+                    ranges.append((vram_start, vram_end, file_path))
+    return ranges
+
+
+def lookup_file_for_addr(ranges: list[tuple[int, int, str]], addr: int) -> str:
+    for v_start, v_end, path in ranges:
+        if v_start <= addr < v_end:
+            return path
+    return "unknown"
+
+
+def import_functions(conn: sqlite3.Connection, clean: bool = False) -> int:
+    init_db(conn)
+    ranges = get_subsegment_file_map()
+
+    records: list[dict[str, Any]] = []
+
+    if ELF_PATH.is_file():
+        out = subprocess.check_output(
+            ["mipsel-linux-gnu-nm", "-S", str(ELF_PATH)],
+            text=True,
+        )
+        nm_re = re.compile(r"^([0-9a-fA-F]+)\s+([0-9a-fA-F]+)\s+T\s+(\S+)$")
+        rows = [m.groups() for line in out.splitlines() if (m := nm_re.match(line))]
+        nm_set = {name[:-13] for _, _, name in rows if name.endswith(".NON_MATCHING")}
+
+        for addr_s, size_s, name in rows:
+            if name.endswith(".NON_MATCHING"):
+                continue
+            addr = int(addr_s, 16)
+            size = int(size_s, 16)
+            if 0x00100000 <= addr < 0x002D9A10:
+                is_matched = name not in nm_set
+                status = "matched" if is_matched else "pending"
+                fpath = lookup_file_for_addr(ranges, addr)
+                records.append(
+                    {
+                        "addr": addr,
+                        "name": name,
+                        "size": size,
+                        "file": fpath,
+                        "status": status,
+                    }
+                )
+    else:
+        # Fallback a parseo de asm/ y src/
+        active_nonmatchings: set[str] = set()
+        inc_re = re.compile(r'INCLUDE_ASM\s*\(\s*"([^"]+)"\s*,\s*([a-zA-Z0-9_]+)\s*\)')
+        if SRC_DIR.is_dir():
+            for c_file in SRC_DIR.rglob("*.c"):
+                for line in c_file.read_text(encoding="utf-8", errors="replace").splitlines():
+                    m = inc_re.search(line)
+                    if m:
+                        active_nonmatchings.add(f"{m.group(1)}/{m.group(2)}.s")
+
+        nm_fn_re = re.compile(r"^nonmatching\s+(\S+),\s*0x([0-9A-Fa-f]+)")
+        insn_re = re.compile(r"/\*\s*[0-9A-Fa-f]+\s+([0-9A-Fa-f]{8})\s+")
+
+        for s_file in sorted(ASM_DIR.rglob("*.s")):
+            if "data" in s_file.parts:
+                continue
+            rel_s = s_file.relative_to(ROOT).as_posix()
+            pending_size = 0
+            cur_name = None
+            cur_addr = None
+
+            with s_file.open(encoding="utf-8", errors="replace") as fh:
+                for line in fh:
+                    m_nm = nm_fn_re.match(line.strip())
+                    if m_nm:
+                        pending_size = int(m_nm.group(2), 16)
+                        continue
+                    if line.startswith("glabel ") or line.startswith("dlabel func_"):
+                        cur_name = line.split()[1]
+                        continue
+                    if cur_name and cur_addr is None:
+                        m_ins = insn_re.search(line)
+                        if m_ins:
+                            cur_addr = int(m_ins.group(1), 16)
+                            status = "pending"
+                            if "nonmatchings" in s_file.parts:
+                                if rel_s not in active_nonmatchings:
+                                    status = "matched"
+                            fpath = lookup_file_for_addr(ranges, cur_addr)
+                            records.append(
+                                {
+                                    "addr": cur_addr,
+                                    "name": cur_name,
+                                    "size": pending_size,
+                                    "file": fpath,
+                                    "status": status,
+                                }
+                            )
+                            cur_name = None
+                            cur_addr = None
+                            pending_size = 0
+
+    with conn:
+        if clean:
+            conn.execute("DELETE FROM functions;")
+
+        for r in records:
+            conn.execute(
+                """
+                INSERT INTO functions (addr, name, size, file, status)
+                VALUES (:addr, :name, :size, :file, :status)
+                ON CONFLICT(addr) DO UPDATE SET
+                    name = excluded.name,
+                    size = excluded.size,
+                    file = excluded.file,
+                    status = CASE
+                        WHEN functions.status = 'matched' THEN 'matched'
+                        WHEN excluded.status = 'matched' THEN 'matched'
+                        ELSE functions.status
+                    END;
+                """,
+                r,
+            )
+
+    return len(records)
+
+
+def resolve_func(conn: sqlite3.Connection, query: str) -> sqlite3.Row:
+    """Busca una función por nombre o por dirección hex."""
+    query = query.strip()
+    row = None
+    if query.startswith("0x") or query.startswith("0X"):
+        try:
+            addr = int(query, 16)
+            row = conn.execute("SELECT * FROM functions WHERE addr = ?", (addr,)).fetchone()
+        except ValueError:
+            pass
+
+    if row is None:
+        row = conn.execute("SELECT * FROM functions WHERE name = ?", (query,)).fetchone()
+
+    if row is None:
+        try:
+            addr = int(query, 16)
+            row = conn.execute("SELECT * FROM functions WHERE addr = ?", (addr,)).fetchone()
+        except ValueError:
+            pass
+
+    if row is None:
+        print(f"Error: no se encontró función con identificador '{query}'.", file=sys.stderr)
+        sys.exit(1)
+
+    return row
+
+
+def now_utc_iso() -> str:
+    return datetime.now(UTC).isoformat()
+
+
+def is_claim_expired(claimed_at: str | None, timeout_minutes: int) -> bool:
+    if not claimed_at:
+        return True
+    try:
+        t = datetime.fromisoformat(claimed_at)
+        diff = (datetime.now(UTC) - t).total_seconds()
+        return diff > (timeout_minutes * 60)
+    except Exception:
+        return True
+
+
+def cmd_init(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    init_db(conn)
+    print(f"Base de datos inicializada en {args.db}")
+    return 0
+
+
+def cmd_import(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    count = import_functions(conn, clean=args.clean)
+    print(f"Importadas/actualizadas {count} funciones en {args.db}")
+    return 0
+
+
+def cmd_next(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    init_db(conn)
+
+    # Limpiar claims expirados antes de buscar
+    cutoff = datetime.now(UTC).timestamp() - (args.timeout * 60)
+    cutoff_iso = datetime.fromtimestamp(cutoff, UTC).isoformat()
+
+    query = """
+        SELECT * FROM functions
+        WHERE (status = 'pending' OR (status = 'claimed' AND claimed_at < ?))
+    """
+    params: list[Any] = [cutoff_iso]
+
+    if args.min_size is not None:
+        query += " AND size >= ?"
+        params.append(args.min_size)
+    if args.max_size is not None:
+        query += " AND size <= ?"
+        params.append(args.max_size)
+    if args.file is not None:
+        query += " AND file LIKE ?"
+        params.append(f"%{args.file}%")
+
+    query += " ORDER BY size ASC, addr ASC LIMIT 1;"
+
+    with conn:
+        row = conn.execute(query, params).fetchone()
+        if not row:
+            if args.json:
+                print(json.dumps(None))
+            else:
+                print("No hay funciones pendientes que cumplan los criterios.")
+            return 0
+
+        if args.claim_by:
+            now_str = now_utc_iso()
+            conn.execute(
+                """
+                UPDATE functions
+                SET status = 'claimed', claimed_by = ?, claimed_at = ?
+                WHERE addr = ?
+                """,
+                (args.claim_by, now_str, row["addr"]),
+            )
+            row = conn.execute("SELECT * FROM functions WHERE addr = ?", (row["addr"],)).fetchone()
+
+    if args.json:
+        data = {k: row[k] for k in row.keys()}
+        print(json.dumps(data, indent=2))
+    else:
+        claimed_str = f" [claimed by {row['claimed_by']}]" if row["status"] == "claimed" else ""
+        print(
+            f"0x{row['addr']:08X} {row['name']} "
+            f"(size: {row['size']} B, file: {row['file']}){claimed_str}"
+        )
+    return 0
+
+
+def cmd_claim(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    init_db(conn)
+    row = resolve_func(conn, args.func)
+
+    with conn:
+        if row["status"] == "claimed":
+            if row["claimed_by"] != args.by and not is_claim_expired(
+                row["claimed_at"], args.timeout
+            ):
+                print(
+                    f"Error: {row['name']} ya está reclamada por '{row['claimed_by']}' "
+                    f"desde {row['claimed_at']}.",
+                    file=sys.stderr,
+                )
+                return 1
+
+        conn.execute(
+            """
+            UPDATE functions
+            SET status = 'claimed', claimed_by = ?, claimed_at = ?
+            WHERE addr = ?
+            """,
+            (args.by, now_utc_iso(), row["addr"]),
+        )
+    print(f"Reclamada {row['name']} (0x{row['addr']:08X}) por '{args.by}'.")
+    return 0
+
+
+def cmd_release(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    init_db(conn)
+    row = resolve_func(conn, args.func)
+
+    with conn:
+        conn.execute(
+            """
+            UPDATE functions
+            SET status = 'pending', claimed_by = NULL, claimed_at = NULL
+            WHERE addr = ?
+            """,
+            (row["addr"],),
+        )
+    print(f"Liberada {row['name']} (0x{row['addr']:08X}) a estado pending.")
+    return 0
+
+
+def cmd_done(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    init_db(conn)
+    row = resolve_func(conn, args.func)
+
+    with conn:
+        conn.execute(
+            """
+            UPDATE functions
+            SET status = 'matched',
+                claimed_by = NULL,
+                claimed_at = NULL,
+                attempts = attempts + 1,
+                notes = COALESCE(?, notes)
+            WHERE addr = ?
+            """,
+            (args.notes, row["addr"]),
+        )
+    print(f"Marcada como matched: {row['name']} (0x{row['addr']:08X}).")
+    return 0
+
+
+def cmd_stuck(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    init_db(conn)
+    row = resolve_func(conn, args.func)
+
+    with conn:
+        conn.execute(
+            """
+            UPDATE functions
+            SET status = 'stuck',
+                claimed_by = NULL,
+                claimed_at = NULL,
+                attempts = attempts + 1,
+                best_score = COALESCE(?, best_score),
+                notes = COALESCE(?, notes)
+            WHERE addr = ?
+            """,
+            (args.score, args.notes, row["addr"]),
+        )
+    print(f"Marcada como stuck: {row['name']} (0x{row['addr']:08X}).")
+    return 0
+
+
+def cmd_skip(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    init_db(conn)
+    row = resolve_func(conn, args.func)
+
+    with conn:
+        conn.execute(
+            """
+            UPDATE functions
+            SET status = 'skipped',
+                claimed_by = NULL,
+                claimed_at = NULL,
+                notes = COALESCE(?, notes)
+            WHERE addr = ?
+            """,
+            (args.notes, row["addr"]),
+        )
+    print(f"Marcada como skipped: {row['name']} (0x{row['addr']:08X}).")
+    return 0
+
+
+def cmd_stats(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    init_db(conn)
+
+    rows = conn.execute(
+        """
+        SELECT status, COUNT(*) AS count, COALESCE(SUM(size), 0) AS bytes
+        FROM functions
+        GROUP BY status
+        """
+    ).fetchall()
+
+    total_funcs = sum(r["count"] for r in rows)
+    total_bytes = sum(r["bytes"] for r in rows)
+
+    by_status = {r["status"]: {"count": r["count"], "bytes": r["bytes"]} for r in rows}
+
+    if args.json:
+        data = {
+            "total_functions": total_funcs,
+            "total_bytes": total_bytes,
+            "by_status": by_status,
+        }
+        print(json.dumps(data, indent=2))
+        return 0
+
+    print("=== Estadísticas de funciones (build/functions.db) ===")
+    print(f"Total funciones: {total_funcs:,} | Total bytes: {total_bytes:,} B\n")
+    print(f"  {'Estado':<10} | {'Funciones':>9} | {'% Funcs':>8} | {'Bytes':>10} | {'% Bytes':>8}")
+    print("  " + "-" * 54)
+
+    for st in VALID_STATUSES:
+        info = by_status.get(st, {"count": 0, "bytes": 0})
+        cnt = info["count"]
+        b = info["bytes"]
+        pct_f = (cnt / total_funcs * 100) if total_funcs else 0.0
+        pct_b = (b / total_bytes * 100) if total_bytes else 0.0
+        print(f"  {st:<10} | {cnt:9d} | {pct_f:7.2f}% | {b:10,d} | {pct_b:7.2f}%")
+
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--db",
+        type=Path,
+        default=DEFAULT_DB_PATH,
+        help="Ruta a la base de datos SQLite (defecto: build/functions.db)",
+    )
+
+    subparsers = parser.add_subparsers(dest="command", required=True)
+
+    # init
+    p_init = subparsers.add_parser("init", help="Crea la tabla functions si no existe")
+    p_init.set_defaults(_handler=cmd_init)
+
+    # import
+    p_import = subparsers.add_parser("import", help="Importa o actualiza funciones desde ELF/asm")
+    p_import.add_argument("--clean", action="store_true", help="Vacía la tabla antes de importar")
+    p_import.set_defaults(_handler=cmd_import)
+
+    # next
+    p_next = subparsers.add_parser("next", help="Devuelve la siguiente función de menor tamaño")
+    p_next.add_argument("--min-size", type=int, help="Tamaño mínimo en bytes")
+    p_next.add_argument("--max-size", type=int, help="Tamaño máximo en bytes")
+    p_next.add_argument("--file", type=str, help="Filtrar por archivo (substring)")
+    p_next.add_argument(
+        "--claim-by", type=str, help="Reclamar atómicamente para este usuario/agente"
+    )
+    p_next.add_argument(
+        "--timeout",
+        type=int,
+        default=DEFAULT_TIMEOUT_MINUTES,
+        help="Minutos de expiración para claims (defecto: 30)",
+    )
+    p_next.add_argument("--json", action="store_true", help="Salida en formato JSON")
+    p_next.set_defaults(_handler=cmd_next)
+
+    # claim
+    p_claim = subparsers.add_parser("claim", help="Reclama una función por nombre o dirección")
+    p_claim.add_argument("func", help="Nombre (func_XXXXXXXX) o dirección hex (0x00101538)")
+    p_claim.add_argument("--by", required=True, help="Identificador del agente o usuario")
+    p_claim.add_argument(
+        "--timeout",
+        type=int,
+        default=DEFAULT_TIMEOUT_MINUTES,
+        help="Minutos de expiración (defecto: 30)",
+    )
+    p_claim.set_defaults(_handler=cmd_claim)
+
+    # release
+    p_release = subparsers.add_parser("release", help="Libera el claim de una función")
+    p_release.add_argument("func", help="Nombre o dirección hex")
+    p_release.set_defaults(_handler=cmd_release)
+
+    # done
+    p_done = subparsers.add_parser("done", help="Marca una función como matched")
+    p_done.add_argument("func", help="Nombre o dirección hex")
+    p_done.add_argument("--notes", help="Notas adicionales")
+    p_done.set_defaults(_handler=cmd_done)
+
+    # stuck
+    p_stuck = subparsers.add_parser(
+        "stuck", help="Marca una función como stuck tras intentos fallidos"
+    )
+    p_stuck.add_argument("func", help="Nombre o dirección hex")
+    p_stuck.add_argument("--score", type=int, help="Mejor score obtenido (p. ej. de diff)")
+    p_stuck.add_argument("--notes", help="Descripción de lo probado")
+    p_stuck.set_defaults(_handler=cmd_stuck)
+
+    # skip
+    p_skip = subparsers.add_parser("skip", help="Marca una función como skipped")
+    p_skip.add_argument("func", help="Nombre o dirección hex")
+    p_skip.add_argument("--notes", help="Razón de omisión")
+    p_skip.set_defaults(_handler=cmd_skip)
+
+    # stats
+    p_stats = subparsers.add_parser("stats", help="Muestra estadísticas de funciones")
+    p_stats.add_argument("--json", action="store_true", help="Salida en formato JSON")
+    p_stats.set_defaults(_handler=cmd_stats)
+
+    return parser
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return args._handler(args)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
