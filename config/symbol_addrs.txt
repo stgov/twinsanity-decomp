@@ -1,2 +1,107 @@
 // Visit https://github.com/ethteck/splat/wiki/Adding-Symbols for documentation about this file
+
+// Entrypoint y runtime inicial (crt0.s)
 _start = 0x00100008; // type:func
+_exit = 0x001000E0; // type:func
+_root = 0x001000E8; // type:func
+main = 0x0017CE50; // type:func
+
+// Puntos de entrada referenciados por vtables en la primera TU (cod/000100)
+func_001014D8 = 0x001014D8; // type:func
+func_00101590 = 0x00101590; // type:func
+
+// Sony PS2 SDK: libpad
+scePadInit = 0x002C2428; // type:func
+scePadPortOpen = 0x002C27C0; // type:func
+
+// Sony PS2 SDK: libcdvd
+sceCdSearchFile = 0x002C3778; // type:func
+sceCdNCmdDiskReady = 0x002C3A98; // type:func
+sceCdSync = 0x002C3BF0; // type:func
+sceCdSyncS = 0x002C3C90; // type:func
+sceCdInit = 0x002C3E58; // type:func
+sceCdDiskReady = 0x002C4358; // type:func
+sceCdStRead = 0x002C4938; // type:func
+
+// Sony PS2 SDK: libsdr
+sceSdRemoteInit = 0x002C4C30; // type:func
+sceSdRemote = 0x002C4CF0; // type:func
+
+// Sony PS2 SDK: libmc
+sceMcInit = 0x002C5080; // type:func
+
+// Newlib libc / libm
+memset = 0x002C6E88; // type:func
+_dtoa_r = 0x002C8260; // type:func
+_vfprintf_r = 0x002C9B28; // type:func
+_svfprintf_r = 0x002CAE28; // type:func
+_malloc_r = 0x002CBF98; // type:func
+_free_r = 0x002CC6C8; // type:func
+setlocale = 0x002CDB18; // type:func
+
+// Sony PS2 SDK: libkernl syscall stubs (kcall.s, 0x002CEEC0..0x002CF750)
+ResetEE = 0x002CEED0; // type:func
+SetGsCrt = 0x002CEEE0; // type:func
+_Exit = 0x002CEF00; // type:func
+LoadExecPS2 = 0x002CEF20; // type:func
+ExecPS2 = 0x002CEF30; // type:func
+AddIntcHandler = 0x002CF000; // type:func
+RemoveIntcHandler = 0x002CF020; // type:func
+AddDmacHandler = 0x002CF040; // type:func
+RemoveDmacHandler = 0x002CF060; // type:func
+_EnableIntc = 0x002CF080; // type:func
+_DisableIntc = 0x002CF090; // type:func
+_EnableDmac = 0x002CF0A0; // type:func
+_DisableDmac = 0x002CF0B0; // type:func
+CreateThread = 0x002CF0E0; // type:func
+DeleteThread = 0x002CF0F0; // type:func
+StartThread = 0x002CF100; // type:func
+ExitThread = 0x002CF110; // type:func
+ExitDeleteThread = 0x002CF120; // type:func
+TerminateThread = 0x002CF130; // type:func
+ChangeThreadPriority = 0x002CF160; // type:func
+RotateThreadReadyQueue = 0x002CF180; // type:func
+ReleaseWaitThread = 0x002CF1A0; // type:func
+GetThreadId = 0x002CF1C0; // type:func
+ReferThreadStatus = 0x002CF1D0; // type:func
+SleepThread = 0x002CF200; // type:func
+WakeupThread = 0x002CF210; // type:func
+iWakeupThread = 0x002CF220; // type:func
+CancelWakeupThread = 0x002CF230; // type:func
+SuspendThread = 0x002CF250; // type:func
+ResumeThread = 0x002CF270; // type:func
+EndOfHeap = 0x002CF2C0; // type:func
+CreateSema = 0x002CF2E0; // type:func
+DeleteSema = 0x002CF2F0; // type:func
+SignalSema = 0x002CF300; // type:func
+iSignalSema = 0x002CF310; // type:func
+WaitSema = 0x002CF320; // type:func
+PollSema = 0x002CF330; // type:func
+ReferSemaStatus = 0x002CF350; // type:func
+FlushCache = 0x002CF560; // type:func
+GsGetIMR = 0x002CF570; // type:func
+GsPutIMR = 0x002CF580; // type:func
+SetVSyncFlag = 0x002CF5B0; // type:func
+SifStopDma = 0x002CF600; // type:func
+SifDmaStat = 0x002CF620; // type:func
+SifSetDma = 0x002CF650; // type:func
+SifSetDChain = 0x002CF680; // type:func
+SifSetReg = 0x002CF6A0; // type:func
+SifGetReg = 0x002CF6C0; // type:func
+
+// Sony PS2 SDK: libkernl runtime
+InitThread = 0x002CFEE0; // type:func
+DelayThread = 0x002D0070; // type:func
+scePrintf = 0x002D0AA0; // type:func
+sceSifBindRpc = 0x002D27C8; // type:func
+sceSifCallRpc = 0x002D29A8; // type:func
+sceFioInit = 0x002D35D0; // type:func
+sceOpen = 0x002D3980; // type:func
+sceClose = 0x002D3C10; // type:func
+sceLseek = 0x002D3D88; // type:func
+sceRead = 0x002D3FC8; // type:func
+sceWrite = 0x002D4238; // type:func
+sceSifRebootIop = 0x002D4CB0; // type:func
+_InitSys = 0x002D5030; // type:func
+Exit = 0x002D5240; // type:func
+_InitTLB = 0x002D6618; // type:func

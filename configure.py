@@ -122,7 +122,13 @@ def main() -> int:
         )
         writer.rule(
             "as",
-            command="$as $asflags -MD $out.d -o $out $in",
+            command=(
+                "$as $asflags -MD $out.d -o $out $in && "
+                "$objcopy --set-section-alignment .text=8 "
+                "--set-section-alignment .rodata=8 "
+                "--set-section-alignment .data=8 "
+                "--set-section-alignment .sdata=8 $out"
+            ),
             description="AS $in",
             depfile="$out.d",
             deps="gcc",
@@ -151,6 +157,7 @@ def main() -> int:
                 implicit_deps = [
                     "include/common.h",
                     "include/include_asm.h",
+                    "include/labels.inc",
                     "include/macro.inc",
                     *find_included_asms(c_src),
                 ]

@@ -72,14 +72,89 @@ segments:
     bss_size: 0xD0D58
     subalign: null
     subsegments:
-      - [0x000000, asm, cod/000000] # .text
-      - [0x001538, c, cod/1538] # func_00101538
-      - [0x001540, asm, cod/1540]
-      - [0x1D9A10, textbin, cod/1D9A10] # .vutext
-      - [0x1E6B80, data, cod/1E6B80] # .data
-      - { start: 0x1EBFA8, type: databin, name: cod/1EBFA8, linker_section: .vudata } # .vudata
-      - [0x1EC080, rodata, cod/1EC080] # .rodata
-      - [0x209500, sdata, cod/209500] # .sdata
-      - { type: sbss, vram: 0x0030A100, name: cod/0030A100 } # .sbss
-      - { type: bss, vram: 0x0030A980, name: cod/0030A980 } # .bss
+      # Entrypoint / startup (crt0)
+      - [0x000000, asm, crt0]
+
+      # Primeras unidades de traducción (TUs) del juego en C/C++
+      - [0x000100, c, cod/000100]
+      - [0x0017C8, c, cod/0017C8]
+      - [0x008E00, c, cod/008E00]
+      - [0x00A778, c, cod/00A778]
+      - [0x00CB68, c, cod/00CB68]
+
+      # Bloques de código del juego alineados a fronteras de TU (padding >= 2 nops)
+      - [0x011038, asm, cod/011038]
+      - [0x01F340, asm, cod/01F340]
+      - [0x03F890, asm, cod/03F890]
+      - [0x05DE60, asm, cod/05DE60]
+      - [0x07CE50, asm, cod/07CE50] # inicia en main (0x0017CE50)
+      - [0x081C50, asm, cod/081C50]
+      - [0x0A1328, asm, cod/0A1328]
+      - [0x0CAC90, asm, cod/0CAC90]
+      - [0x0E7A40, asm, cod/0E7A40]
+      - [0x104180, asm, cod/104180]
+      - [0x129480, asm, cod/129480]
+      - [0x151170, asm, cod/151170]
+      - [0x17C550, asm, cod/17C550]
+      - [0x1A2200, asm, cod/1A2200]
+
+      # Librerías del SDK de Sony PS2, Newlib libc/libm y runtime de C++
+      - [0x1AF280, asm, sdk/libipu]
+      - [0x1B0D30, asm, sdk/libmpeg]
+      - [0x1C2428, asm, sdk/libpad]
+      - [0x1C3520, asm, sdk/libcdvd]
+      - [0x1C4C30, asm, sdk/libsdr]
+      - [0x1C5080, asm, sdk/libmc]
+      - [0x1C5FF0, asm, sdk/libscf]
+      - [0x1C6878, asm, sdk/libc]
+      - [0x1CEEC0, asm, sdk/libkernl_kcall]
+      - [0x1CF760, asm, sdk/libkernl]
+      - [0x1D69A0, asm, sdk/libgcc]
+
+      # Sección .vutext
+      - [0x1D9A10, textbin, cod/1D9A10]
+
+      # Sección .data (juego vs SDK)
+      - [0x1E6B80, data, cod/1E6B80]
+      - [0x1E7F40, data, sdk/data_sdk]
+
+      # Sección .vudata
+      - { start: 0x1EBFA8, type: databin, name: cod/1EBFA8, linker_section: .vudata }
+
+      # Sección .rodata (emparejada con TUs del juego y librerías del SDK)
+      - [0x1EC080, rodata, cod/rodata_000100]
+      - [0x1EC1E0, rodata, cod/rodata_0017C8]
+      - [0x1ED660, rodata, cod/rodata_008E00]
+      - [0x1ED6C0, rodata, cod/rodata_00A778]
+      - [0x1ED730, rodata, cod/rodata_00CB68]
+      - [0x1ED8C0, rodata, cod/rodata_011038]
+      - [0x1EFF40, rodata, cod/rodata_01F340]
+      - [0x1F2AD0, rodata, cod/rodata_03F890]
+      - [0x1F35F0, rodata, cod/rodata_05DE60]
+      - [0x1F57E0, rodata, cod/rodata_081C50]
+      - [0x1F65F0, rodata, cod/rodata_0A1328]
+      - [0x1F9CF0, rodata, cod/rodata_0CAC90]
+      - [0x1FB290, rodata, cod/rodata_0E7A40]
+      - [0x1FC710, rodata, cod/rodata_104180]
+      - [0x200860, rodata, cod/rodata_129480]
+      - [0x2023E0, rodata, cod/rodata_151170]
+      - [0x204FE0, rodata, cod/rodata_17C550]
+      - [0x205E38, rodata, cod/rodata_1A2200]
+      - [0x205EB0, rodata, sdk/rodata_libipu]
+      - [0x206990, rodata, sdk/rodata_libmpeg]
+      - [0x207BC0, rodata, sdk/rodata_libpad]
+      - [0x207D30, rodata, sdk/rodata_libcdvd]
+      - [0x208068, rodata, sdk/rodata_libsdr]
+      - [0x2080D0, rodata, sdk/rodata_libmc]
+      - [0x208180, rodata, sdk/rodata_libscf]
+      - [0x2081A0, rodata, sdk/rodata_libc]
+      - [0x208A78, rodata, sdk/rodata_libkernl]
+
+      # Sección .sdata
+      - [0x209500, sdata, cod/sdata_000100]
+      - [0x209550, sdata, cod/209550]
+
+      # Secciones .sbss y .bss
+      - { type: sbss, vram: 0x0030A100, name: cod/0030A100 }
+      - { type: bss, vram: 0x0030A980, name: cod/0030A980 }
   - [0x20A0B8]

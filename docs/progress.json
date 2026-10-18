@@ -2,9 +2,9 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 24,
+    "completed_tasks": 28,
     "total_tasks": 42,
-    "percent": 57.14,
+    "percent": 66.67,
     "phases": [
       {
         "name": "Fase 0 — Higiene del repo y andamiaje para agentes",
@@ -32,9 +32,9 @@
       },
       {
         "name": "Fase 4 — Segmentar `.text` en archivos fuente",
-        "completed": 0,
+        "completed": 4,
         "total": 4,
-        "next_pending": "4.1"
+        "next_pending": null
       },
       {
         "name": "Fase 5 — Base de datos de funciones",
@@ -64,16 +64,16 @@
   },
   "decompilation": {
     "text_total_bytes": 1939984,
-    "total_functions": 9267,
-    "matched_functions": 0,
-    "nonmatching_functions": 9267,
-    "matched_functions_percent": 0.0,
-    "matched_bytes": 18032,
-    "nonmatching_bytes": 1921952,
-    "matched_bytes_percent": 0.9295,
-    "code_subsegments": 3,
-    "c_subsegments": 1,
-    "asm_subsegments": 2,
-    "c_source_files": 1
+    "total_functions": 9193,
+    "matched_functions": 7,
+    "nonmatching_functions": 9186,
+    "matched_functions_percent": 0.0761,
+    "matched_bytes": 124,
+    "nonmatching_bytes": 1922392,
+    "matched_bytes_percent": 0.0064,
+    "code_subsegments": 31,
+    "c_subsegments": 5,
+    "asm_subsegments": 26,
+    "c_source_files": 5
   }
 }

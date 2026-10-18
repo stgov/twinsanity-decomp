@@ -1,0 +1,112 @@
+#!/usr/bin/env python3
+"""Preprocesa archivos .s generados por ee-gcc -S antes de pasarlos a ee/bin/as.
+
+Expande directivas .include "asm/nonmatchings/..." generadas por INCLUDE_ASM:
+- Convierte expresiones %gp_rel(sym)($28) de spimdisasm a sintaxis compatible con
+  el ensamblador original de Sony (ee-gcc 2.9-ee-991111-01).
+- Emite instrucciones sin relocación en bloques INCLUDE_ASM como .word exactos
+  para evitar que ee/bin/as inserte NOPs adicionales por el workaround de loops
+  cortos del R5900 sobre código ya ensamblado (.set noreorder).
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+INCLUDE_RE = re.compile(r'^\s*\.include\s+"([^"]+)"\s*$')
+ADDIU_GPREL_RE = re.compile(
+    r"^(\s*(?:/\*.*?\*/\s*)?)addiu\s+(\$\w+),\s*\$28,\s*%gp_rel\(([^)]+)\)(.*)$"
+)
+MEM_GPREL_RE = re.compile(
+    r"^(\s*(?:/\*.*?\*/\s*)?)(\w+)\s+(\$\w+),\s*%gp_rel\(([^)]+)\)\(\$28\)(.*)$"
+)
+RAW_INSN_RE = re.compile(
+    r"^(\s*/\*\s*[0-9A-Fa-f]+\s+[0-9A-Fa-f]+\s+([0-9A-Fa-f]{8})\s*\*/)\s+([a-zA-Z0-9_.]+)\b(.*)$"
+)
+SYM_RE = re.compile(r"([A-Za-z_.$][A-Za-z0-9_.$]*)")
+
+
+def le_hex_to_word(le_hex: str) -> str:
+    b0 = le_hex[0:2]
+    b1 = le_hex[2:4]
+    b2 = le_hex[4:6]
+    b3 = le_hex[6:8]
+    return f"0x{b3}{b2}{b1}{b0}"
+
+
+def transform_included_asm(path: Path, seen_externs: set[str]) -> list[str]:
+    out: list[str] = []
+    for line in path.read_text(encoding="utf-8").splitlines(keepends=True):
+        m_add = ADDIU_GPREL_RE.match(line)
+        if m_add:
+            prefix, reg, expr, suffix = m_add.groups()
+            sym_m = SYM_RE.search(expr)
+            if sym_m:
+                sym = sym_m.group(1)
+                if sym not in seen_externs:
+                    out.append(f".extern {sym}, 1\n")
+                    seen_externs.add(sym)
+            out.append(f"{prefix}.set macro; la {reg}, {expr}; .set nomacro{suffix}\n")
+            continue
+
+        m_mem = MEM_GPREL_RE.match(line)
+        if m_mem:
+            prefix, op, reg, expr, suffix = m_mem.groups()
+            sym_m = SYM_RE.search(expr)
+            if sym_m:
+                sym = sym_m.group(1)
+                if sym not in seen_externs:
+                    out.append(f".extern {sym}, 1\n")
+                    seen_externs.add(sym)
+            out.append(f"{prefix}.set macro; {op} {reg}, {expr}; .set nomacro{suffix}\n")
+            continue
+
+        m_raw = RAW_INSN_RE.match(line)
+        if m_raw:
+            comment, le_hex, mnemonic, rest = m_raw.groups()
+            has_reloc = (
+                "%hi(" in rest
+                or "%lo(" in rest
+                or "%gp_rel(" in rest
+                or (mnemonic in ("jal", "j") and ".L" not in rest)
+            )
+            if not has_reloc:
+                word_val = le_hex_to_word(le_hex)
+                out.append(f"{comment}  .word      {word_val}\n")
+                continue
+
+        out.append(line)
+    return out
+
+
+def process_s_file(s_path: Path) -> None:
+    lines = s_path.read_text(encoding="utf-8").splitlines(keepends=True)
+    if not any(".include" in line for line in lines):
+        return
+
+    out: list[str] = []
+    seen_externs: set[str] = set()
+    for line in lines:
+        m_inc = INCLUDE_RE.match(line)
+        if m_inc:
+            inc_path = Path(m_inc.group(1))
+            if inc_path.is_file():
+                out.extend(transform_included_asm(inc_path, seen_externs))
+                continue
+        out.append(line)
+
+    s_path.write_text("".join(out), encoding="utf-8")
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("uso: ee_as_filter.py <archivo.s>", file=sys.stderr)
+        return 1
+    process_s_file(Path(sys.argv[1]))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

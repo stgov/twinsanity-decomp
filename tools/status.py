@@ -104,13 +104,40 @@ def collect_decomp_metrics(config_path: Path) -> dict[str, Any]:
                         else:
                             asm_subsegments += 1
 
+    c_files = sorted(p for p in SRC_DIR.rglob("*.c")) if SRC_DIR.is_dir() else []
+
     total_funcs = 0
+    matched_funcs = 0
     nonmatching_funcs = 0
+    matched_bytes = 0
     nonmatching_bytes = 0
 
-    if ASM_DIR.is_dir():
+    elf_path = ROOT / "build" / "SLUS_209.09.elf"
+    if elf_path.is_file():
+        import subprocess
+
+        nm_out = subprocess.check_output(
+            ["mipsel-linux-gnu-nm", "-S", str(elf_path)],
+            text=True,
+        )
+        nm_re = re.compile(r"^([0-9a-fA-F]+)\s+([0-9a-fA-F]+)\s+T\s+(\S+)$")
+        rows = [m.groups() for line in nm_out.splitlines() if (m := nm_re.match(line))]
+        nm_set = {name[:-13] for _, _, name in rows if name.endswith(".NON_MATCHING")}
+        for addr_s, size_s, name in rows:
+            if name.endswith(".NON_MATCHING"):
+                continue
+            addr = int(addr_s, 16)
+            size = int(size_s, 16)
+            if 0x00100000 <= addr < 0x002D9A10:
+                total_funcs += 1
+                if name in nm_set:
+                    nonmatching_funcs += 1
+                    nonmatching_bytes += size
+                else:
+                    matched_funcs += 1
+                    matched_bytes += size
+    elif ASM_DIR.is_dir():
         for s_file in sorted(ASM_DIR.rglob("*.s")):
-            # Ignorar secciones de datos
             if "data" in s_file.parts:
                 continue
             with s_file.open(encoding="utf-8", errors="replace") as fh:
@@ -122,11 +149,9 @@ def collect_decomp_metrics(config_path: Path) -> dict[str, Any]:
                         if m:
                             nonmatching_funcs += 1
                             nonmatching_bytes += int(m.group(2), 16)
+        matched_funcs = max(0, total_funcs - nonmatching_funcs)
+        matched_bytes = max(0, text_total_bytes - nonmatching_bytes) if total_funcs > 0 else 0
 
-    c_files = sorted(p for p in SRC_DIR.rglob("*.c")) if SRC_DIR.is_dir() else []
-
-    matched_funcs = max(0, total_funcs - nonmatching_funcs)
-    matched_bytes = max(0, text_total_bytes - nonmatching_bytes) if total_funcs > 0 else 0
     matched_fn_pct = round((matched_funcs / total_funcs) * 100, 4) if total_funcs else 0.0
     matched_bytes_pct = (
         round((matched_bytes / text_total_bytes) * 100, 4) if text_total_bytes else 0.0

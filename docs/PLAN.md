@@ -124,13 +124,13 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 
 ## Fase 4 — Segmentar `.text` en archivos fuente
 
-- [ ] 4.1 Detectar fronteras de archivo (hoy `find_file_boundaries: False`): rutas en
+- [x] 4.1 Detectar fronteras de archivo (hoy `find_file_boundaries: False`): rutas en
   strings, cambios de librería SCE, agrupación por grafo de llamadas, alineaciones.
-- [ ] 4.2 Dividir el segmento en subsegmentos `[addr, c, nombre]` en el YAML, de a pocos.
+- [x] 4.2 Dividir el segmento en subsegmentos `[addr, c, nombre]` en el YAML, de a pocos.
   CA: tras cada ampliación `make split && make build && make verify` da `OK`.
-- [ ] 4.3 Unir `.rodata`/`.data`/`.sdata` con su archivo (splat sugirió, p. ej.,
+- [x] 4.3 Unir `.rodata`/`.data`/`.sdata` con su archivo (splat sugirió, p. ej.,
   `cod/1EC080` ↔ `func_00100100`).
-- [ ] 4.4 Identificar funciones de librería (libc, SCE) y nombrarlas en `config/symbol_addrs.txt`.
+- [x] 4.4 Identificar funciones de librería (libc, SCE) y nombrarlas en `config/symbol_addrs.txt`.
 
 ## Fase 5 — Base de datos de funciones
 
