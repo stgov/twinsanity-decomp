@@ -2,9 +2,9 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 35,
+    "completed_tasks": 38,
     "total_tasks": 42,
-    "percent": 83.33,
+    "percent": 90.48,
     "phases": [
       {
         "name": "Fase 0 — Higiene del repo y andamiaje para agentes",
@@ -50,9 +50,9 @@
       },
       {
         "name": "Fase 7 — Calidad y automatización",
-        "completed": 0,
+        "completed": 3,
         "total": 3,
-        "next_pending": "7.1"
+        "next_pending": null
       },
       {
         "name": "Fase 8 — Después del matching",

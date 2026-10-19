@@ -18,6 +18,10 @@ build/
 __pycache__/
 .venv/
 .ruff_cache/
+.pytest_cache/
+yacctab.py
+lextab.py
+parser.out
 
 # Herramientas clonadas aparte
 tools/decomp-permuter/

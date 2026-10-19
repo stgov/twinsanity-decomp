@@ -156,11 +156,11 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 
 ## Fase 7 — Calidad y automatización
 
-- [ ] 7.1 CI (GitHub Actions) solo con lint y tests de las herramientas: **el CI no puede
+- [x] 7.1 CI (GitHub Actions) solo con lint y tests de las herramientas: **el CI no puede
   tener el binario del juego**, así que no verifica el hash.
-- [ ] 7.2 Tests de `tools/` con pytest (parser de `fn_db`, `verify.py`); ya existe el
+- [x] 7.2 Tests de `tools/` con pytest (parser de `fn_db`, `verify.py`); ya existe el
   grupo `dev` y `testpaths = ["tools/tests"]`.
-- [ ] 7.3 `README.md` con instrucciones para que un tercero aporte su propio ELF
+- [x] 7.3 `README.md` con instrucciones para que un tercero aporte su propio ELF
   (hash esperado, comandos).
 
 ## Fase 8 — Después del matching

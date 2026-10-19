@@ -1,4 +1,4 @@
-.PHONY: setup split lint fmt hooks check info build verify status clean
+.PHONY: setup split lint fmt hooks test check info build verify status clean
 YAML := config/SLUS_209.09.yaml
 
 setup:
@@ -19,7 +19,10 @@ fmt:
 hooks:
 	uv run pre-commit run --all-files
 
-check: lint hooks
+test:
+	uv run pytest
+
+check: lint hooks test
 
 info:
 	bash tools/elf_info.sh extern/SLUS_209.09

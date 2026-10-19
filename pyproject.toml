@@ -36,3 +36,5 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.pytest.ini_options]
 testpaths = ["tools/tests"]
+pythonpath = ["."]
+norecursedirs = ["tools/decomp-permuter", "extern", "build", "asm", ".venv"]
