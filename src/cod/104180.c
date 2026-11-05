@@ -397,7 +397,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002091B0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209210);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209238);
+void f(unsigned *a, int b) { *a = (*a & 6) | (b << 3); }
 
 void func_00209250(int *a, int b, int c) { *a = ((*a | 1) & 7) | (c << 3); }
 
@@ -1291,7 +1291,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00221038);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00221108);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00221188);
+void f(int a, int b, char *c) { *(int *)c |= 0x200; c[0x29] = c[0x28]; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002211A0);
 
@@ -1947,7 +1947,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223040);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223070);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223110);
+void f(char *a, int b, int *c) { *(char *)(*(int *)(c[1] + 0x124) + 0x43) = a[0xc]; }
 
 void func_00207C10();
 void func_00223128(void) {
