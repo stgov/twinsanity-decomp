@@ -170,7 +170,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00121668);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00121738);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00121768);
+extern char D_002EF4F8[];
+struct S1768 { int a; int b; char *c; int d; int e; char f, g; unsigned char h; };
+struct S1768 *func_00121768(struct S1768 *s) {
+    s->a = 0xFFFFFF;
+    s->c = D_002EF4F8;
+    s->h = 0xFF;
+    s->b = 0;
+    s->d = 0;
+    s->e = 0;
+    s->f = 0;
+    s->g = 0;
+    return s;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001217A8);
 
@@ -530,7 +542,10 @@ int func_00129348(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129350);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001293E0);
+void func_001293E0(char *self, int a, int *arg) {
+    char *vt = *(char **)(self + 8);
+    ((void (*)(char *, int))*(void **)(vt + 0x24))(self + *(short *)(vt + 0x20), arg[1]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129410);
 
@@ -538,7 +553,10 @@ int func_00129458(void) {
     return 36;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129460);
+void func_00129460(char *self, int a, int *arg) {
+    char *vt = *(char **)(self + 8);
+    ((void (*)(char *, int))*(void **)(vt + 0x24))(self + *(short *)(vt + 0x20), arg[1]);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129490);
 
@@ -550,7 +568,10 @@ void func_001295A8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001295C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001295D8);
+void func_001295D8(char *self, int a, int *arg) {
+    char *vt = *(char **)(self + 8);
+    ((void (*)(char *, int))*(void **)(vt + 0x24))(self + *(short *)(vt + 0x20), arg[1]);
+}
 
 void func_00207C10();
 void func_00129608(void) {
@@ -687,7 +708,10 @@ void func_00129D20(void) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129D40);
+void func_00129D40(char *self, int a, int *arg) {
+    char *vt = *(char **)(self + 8);
+    ((void (*)(char *, int))*(void **)(vt + 0x24))(self + *(short *)(vt + 0x20), arg[1]);
+}
 
 int func_00129D70(void) {
     return 16;
@@ -699,7 +723,10 @@ void func_00129D78(void) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129D98);
+void func_00129D98(char *self, int a, int *arg) {
+    char *vt = *(char **)(self + 8);
+    ((void (*)(char *, int))*(void **)(vt + 0x24))(self + *(short *)(vt + 0x20), arg[1]);
+}
 
 int func_00129DC8(void) {
     return 16;

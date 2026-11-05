@@ -105,7 +105,10 @@ void func_00140770(void) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140790);
+void func_00140790(char *self, float *src) {
+    *(float *)(self + 0x64) = src[1];
+    *(long *)(self + 0x60) = (*(long *)(self + 0x60) & ~0x1E0L) | 0x40;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001407B8);
 
