@@ -258,7 +258,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018B968);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018BA00);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018BA30);
+typedef int q __attribute__((mode(TI))); void func_0018BA30(q *d, q *a, q *b, q *c, q *e) { d[0] = *a; d[1] = *b; d[2] = *c; d[3] = *e; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018BA58);
 
@@ -619,7 +619,7 @@ void *func_00190CC8(int **self) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00190CE0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00190D90);
+int *func_00190D90(int *a, int b, int c, float f) { a[0] = b; a[1] = c; ((float *)a)[2] = f; ((float *)a)[3] = 1000.0f; a[4] = 0; return a; }
 
 void func_00190DB8(void *self, int flags) {
     if (flags & 1) {

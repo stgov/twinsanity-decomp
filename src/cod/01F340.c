@@ -21,13 +21,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F678);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F6D8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F6E8);
+extern char D_002EEBF8[]; int *func_0011F6E8(int *a) { a[0] = 0xFFFFFF; a[2] = (int)D_002EEBF8; a[1] = 0; a[3] = 0; return a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F710);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F798);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F810);
+extern char D_002EEBB8[]; int *func_0011F810(int *a) { a[0] = 0xFFFFFF; a[2] = (int)D_002EEBB8; a[1] = 0; a[3] = 0; return a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F838);
 

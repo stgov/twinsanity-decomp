@@ -786,7 +786,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC868);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC878);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC8F0);
+void func_001AC8F0(char *a, int i) { *(unsigned short *)(*(char **)(a+8) + i*2) = *(unsigned short *)(a+6); *(short *)(a+6) = i; *(short *)(a+4) = *(unsigned short *)(a+4) - 1; }
 
 void func_001AC918(int *ptr) {
     ptr[2]--;
@@ -1057,9 +1057,9 @@ void func_001B93F8(int a, int b, float *p) {
 
 void func_001B9430(int a, int b, float *c) { c[4] = -c[0]; c[6] = -c[2]; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B9450);
+void func_001B9450(int a, int b, float *c) { c[4] = c[0] * 4.0f; c[6] = c[2] * 4.0f; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B9478);
+void func_001B9478(int a, int b, float *c) { c[4] = c[0] * 16.0f; c[6] = c[2] * 16.0f; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B94A0);
 
