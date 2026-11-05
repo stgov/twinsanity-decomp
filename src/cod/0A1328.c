@@ -824,7 +824,7 @@ int *func_001AC9B0(int *dst, int *src) {
     return dst;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC9C8);
+int func_001AC9C8(short *a) { return a[3] == *(short *)(*(char **)(a+4) + 4); }
 
 struct S_func_001AC9E0 {
     int pad;
@@ -847,7 +847,7 @@ short func_001ACA08(char *self) {
     return *(short *)(*(char **)(self + 0x8) + 0x4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001ACA18);
+int func_001ACA18(short *a) { return a[3] == *(short *)(*(char **)(a+4) + 4); }
 
 struct S_func_001ACA30 {
     int pad;

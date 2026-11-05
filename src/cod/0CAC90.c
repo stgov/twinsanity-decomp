@@ -13,7 +13,7 @@ void func_001CAC90(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CACC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CACF8);
+void func_001CACF8(long *a) { *a &= -257; }
 
 void func_001CAD10(char *p) {
     p[0] = 4;
@@ -1928,9 +1928,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E5770);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E5818);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E58D8);
+extern int D_00309ACC; extern float D_00309AD0; void func_001E58D8() { D_00309ACC = 1; D_00309AD0 = 1.0f; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E58F0);
+extern int D_00309ACC; extern float D_00309AD0; void func_001E58F0() { D_00309ACC = 3; D_00309AD0 = 1.0f; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E5908);
 
@@ -1978,7 +1978,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E60A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E60F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E6118);
+extern float D_00309AC0, D_00309AC4; void func_001E6118(float f) { D_00309AC0 = f; D_00309AC4 = 1.0f; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E6130);
 
