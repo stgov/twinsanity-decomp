@@ -83,20 +83,20 @@ segments:
       - [0x00CB68, c, cod/00CB68]
 
       # Bloques de código del juego alineados a fronteras de TU (padding >= 2 nops)
-      - [0x011038, asm, cod/011038]
-      - [0x01F340, asm, cod/01F340]
-      - [0x03F890, asm, cod/03F890]
-      - [0x05DE60, asm, cod/05DE60]
-      - [0x07CE50, asm, cod/07CE50] # inicia en main (0x0017CE50)
-      - [0x081C50, asm, cod/081C50]
-      - [0x0A1328, asm, cod/0A1328]
-      - [0x0CAC90, asm, cod/0CAC90]
-      - [0x0E7A40, asm, cod/0E7A40]
-      - [0x104180, asm, cod/104180]
-      - [0x129480, asm, cod/129480]
-      - [0x151170, asm, cod/151170]
-      - [0x17C550, asm, cod/17C550]
-      - [0x1A2200, asm, cod/1A2200]
+      - [0x011038, c, cod/011038]
+      - [0x01F340, c, cod/01F340]
+      - [0x03F890, c, cod/03F890]
+      - [0x05DE60, c, cod/05DE60]
+      - [0x07CE50, c, cod/07CE50] # inicia en main (0x0017CE50)
+      - [0x081C50, c, cod/081C50]
+      - [0x0A1328, c, cod/0A1328]
+      - [0x0CAC90, c, cod/0CAC90]
+      - [0x0E7A40, c, cod/0E7A40]
+      - [0x104180, c, cod/104180]
+      - [0x129480, c, cod/129480]
+      - [0x151170, c, cod/151170]
+      - [0x17C550, c, cod/17C550]
+      - [0x1A2200, c, cod/1A2200]
 
       # Librerías del SDK de Sony PS2, Newlib libc/libm y runtime de C++
       - [0x1AF280, asm, sdk/libipu]

@@ -1,0 +1,1117 @@
+#include "common.h"
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111038);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001111D8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111388);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111520);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111738);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001118C8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111A90);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111B80);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111C68);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111D50);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00111EB0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00112060);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00112220);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00112300);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001124D0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001125D8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00112808);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00112A20);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00112B10);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00112BF0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00112DB0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00113088);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00113150);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00113338);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00113AA8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001140D8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001141B0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001142E8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00114500);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001147A0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001148D0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00114D38);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00115318);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001159B0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00115B20);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00115C88);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00115D88);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00115F30);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00116170);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00116448);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001167F0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00116B08);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00116D48);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00116E70);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00116F38);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00117070);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00117268);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00117488);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001178E8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00117AD8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001181D8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00118310);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001183D8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00118828);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00118958);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00118D78);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00118E48);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001194B0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001196A8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001197D8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_001199D8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00119C70);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00119E18);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00119F50);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011A188);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011A270);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011A328);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011A6B8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011A928);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011AB68);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011AD48);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011AE48);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011AF50);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B298);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B360);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B460);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B5E8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B700);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B830);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B910);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BC10);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BE48);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BF10);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BF30);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BF98);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BFA0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C008);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C030);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C098);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C0A8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C0B8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C118);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C258);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C268);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C278);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C2A8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C2E0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C370);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C380);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C430);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C440);
+
+int func_0011C488(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C490);
+
+int func_0011C4B0(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C4B8);
+
+int func_0011C4D8(void) {
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C4E0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C530);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C540);
+
+int func_0011C5A0(void) {
+    return 64;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C5A8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C610);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C620);
+
+int func_0011C640(void) {
+    return 24;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C648);
+
+int func_0011C668(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C670);
+
+int func_0011C690(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C698);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C6B8);
+
+int func_0011C6E8(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C6F0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C710);
+
+int func_0011C748(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C750);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C770);
+
+int func_0011C7A0(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C7A8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C7C8);
+
+int func_0011C800(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C808);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C828);
+
+int func_0011C860(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C868);
+
+int func_0011C888(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C890);
+
+int func_0011C8B0(short *p) {
+    p[7] = 0;
+    __asm__ volatile ("nop");
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C8C0);
+
+int func_0011C8E0(short *p) {
+    p[7] = 0;
+    __asm__ volatile ("nop");
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C8F0);
+
+int func_0011C910(char *p) {
+    p[13] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C920);
+
+int func_0011C940(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C948);
+
+int func_0011C968(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C970);
+
+int func_0011C990(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C9A0);
+
+int func_0011C9C0(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C9C8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C9E8);
+
+int func_0011C9F8(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CA00);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CA20);
+
+int func_0011CA30(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CA38);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CA58);
+
+int func_0011CA68(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CA70);
+
+int func_0011CA90(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CAA0);
+
+int func_0011CAC0(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CAD0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CAF0);
+
+int func_0011CB00(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CB08);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CB28);
+
+int func_0011CB38(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CB40);
+
+int func_0011CB60(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CB70);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CB90);
+
+int func_0011CBA0(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CBA8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CBC8);
+
+int func_0011CBD8(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CBE0);
+
+int func_0011CC00(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CC08);
+
+int func_0011CC28(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CC38);
+
+int func_0011CC58(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CC60);
+
+int func_0011CC80(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CC90);
+
+int func_0011CCB0(void) {
+    return 24;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CCB8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CCD8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CCE8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CD60);
+
+int func_0011CF28(void) {
+    return 80;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CF30);
+
+int func_0011CF50(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CF58);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CF78);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CF88);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CFD0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CFE0);
+
+int func_0011D028(void) {
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D030);
+
+int func_0011D050(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D058);
+
+int func_0011D078(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D080);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D0C8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D0D8);
+
+int func_0011D0F8(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D100);
+
+int func_0011D120(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D128);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D178);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D188);
+
+int func_0011D1A8(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D1B0);
+
+int func_0011D1D0(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D1D8);
+
+int func_0011D1F8(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D200);
+
+int func_0011D220(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D228);
+
+int func_0011D248(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D250);
+
+int func_0011D270(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D278);
+
+int func_0011D298(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D2A0);
+
+int func_0011D2C0(int *p) {
+    p[8] = 0;
+    __asm__ volatile ("nop");
+    return 36;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D2D0);
+
+int func_0011D2F0(void) {
+    return 40;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D2F8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D318);
+
+int func_0011D328(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D330);
+
+int func_0011D378(void) {
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D380);
+
+int func_0011D3A0(int *p) {
+    p[8] = 0;
+    __asm__ volatile ("nop");
+    return 36;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D3B0);
+
+int func_0011D3D0(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D3E0);
+
+int func_0011D400(void) {
+    return 64;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D408);
+
+int func_0011D428(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D430);
+
+int func_0011D450(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D458);
+
+int func_0011D478(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D480);
+
+int func_0011D4A0(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D4B0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D530);
+
+int func_0011D790(void) {
+    return 64;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D798);
+
+int func_0011D7B8(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D7C0);
+
+int func_0011D808(void) {
+    return 84;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D810);
+
+int func_0011D830(void) {
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D838);
+
+int func_0011D858(void) {
+    return 48;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D860);
+
+int func_0011D880(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D888);
+
+int func_0011D8A8(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D8B0);
+
+int func_0011D8D0(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D8D8);
+
+int func_0011D8F8(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D908);
+
+int func_0011D928(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D930);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D950);
+
+int func_0011D960(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D968);
+
+int func_0011D988(void) {
+    return 32;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D990);
+
+int func_0011D9B0(int *p) {
+    p[6] = 0;
+    __asm__ volatile ("nop");
+    return 28;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D9C0);
+
+int func_0011D9E0(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D9F0);
+
+int func_0011DA10(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DA20);
+
+int func_0011DA40(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DA50);
+
+int func_0011DA70(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DA80);
+
+int func_0011DAC8(void) {
+    return 24;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DAD0);
+
+int func_0011DAF0(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DAF8);
+
+int func_0011DB18(int *p) {
+    p[18] = 0;
+    __asm__ volatile ("nop");
+    return 84;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DB28);
+
+int func_0011DB48(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DB50);
+
+int func_0011DB70(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DB78);
+
+int func_0011DB98(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DBA8);
+
+int func_0011DBC8(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DBD8);
+
+int func_0011DBF8(int *p) {
+    p[14] = 0;
+    __asm__ volatile ("nop");
+    return 60;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DC08);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DC28);
+
+int func_0011DC38(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DC40);
+
+int func_0011DC60(void) {
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DC68);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DC88);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DC98);
+
+int func_0011DCB8(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DCC0);
+
+int func_0011DCE0(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DCE8);
+
+int func_0011DD08(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DD18);
+
+int func_0011DD38(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DD48);
+
+int func_0011DD68(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DD78);
+
+int func_0011DD98(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DDA8);
+
+int func_0011DDC8(void) {
+    return 20;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DDD0);
+
+int func_0011DDF0(int *p) {
+    p[5] = 0;
+    __asm__ volatile ("nop");
+    return 24;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DE00);
+
+int func_0011DE20(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DE30);
+
+int func_0011DE50(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DE60);
+
+int func_0011DE80(void) {
+    return 76;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DE88);
+
+int func_0011DEA8(void) {
+    return 16;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DEB0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DEE0);
+
+void func_0011DF48(void) {
+}
+
+void func_0011DF50(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DF58);
+
+void func_0011DF78(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DF80);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DFA0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DFB0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DFD0);
+
+int func_0011DFE0(void) {
+    return 12;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DFE8);
+
+int func_0011E008(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 40;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E018);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E0C0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E0F8);
+
+int func_0011E190(void) {
+    return 40;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E198);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E228);
+
+int func_0011E258(int *p) {
+    p[1] = 0;
+    __asm__ volatile ("nop");
+    return 104;
+}
+
+int func_0011E268(void) {
+    return 6151;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E270);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E2A0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E2B0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E2E0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E300);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E330);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E350);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E380);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E390);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E3C0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E3D0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E400);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E410);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E448);
+
+int func_0011E460(void) {
+    return 0;
+}
+
+int func_0011E468(void) {
+    return 0;
+}
+
+void func_0011E470(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E478);
+
+int func_0011E498(void) {
+    return 17;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E4A0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E540);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E600);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E648);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E690);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E6E8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E728);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E798);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E7E0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E838);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E8D8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E920);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EA58);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EAA8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EB00);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EB38);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EBA0);
+
+int func_0011EBB0(void) {
+    return 0;
+}
+
+int func_0011EBB8(void) {
+    return 0;
+}
+
+void func_0011EBC0(void) {
+}
+
+int func_0011EBC8(void) {
+    return 18;
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EBD0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EBE8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EC00);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011ED30);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011ED88);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EDC0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EE18);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EE68);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EE88);
+
+void func_0011EED0(void) {
+}
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EED8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EF28);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EF80);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EFB8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EFE0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011F048);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011F0F8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011F128);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011F1B8);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011F1E0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011F270);
