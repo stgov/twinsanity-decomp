@@ -654,7 +654,7 @@ void func_00129660(void) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129680);
+void func_00129680(int *self) { self[1] = 0; __asm__ volatile ("nop"); __asm__ volatile ("nop"); }
 
 int func_00129690(void) {
     return 12;
@@ -750,7 +750,7 @@ void func_00129BC0(void) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129BE0);
+void func_00129BE0(int *self) { self[1] = 0; __asm__ volatile ("nop"); __asm__ volatile ("nop"); }
 
 int func_00129BF0(void) {
     return 12;

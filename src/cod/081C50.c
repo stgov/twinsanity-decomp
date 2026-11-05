@@ -1033,7 +1033,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00197020);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00197048);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00197108);
+void func_00197108(int *self) { self[1] &= ~2; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00197120);
 
@@ -1601,7 +1601,7 @@ void func_001A0988(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A09B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A0A30);
+int func_001A0A30(short *self) { return self[3] == *(short *)(*(char **)(self+4) + 4); }
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A0A48);
 
