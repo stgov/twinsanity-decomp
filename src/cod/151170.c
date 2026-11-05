@@ -680,7 +680,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00253ED0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00253ED8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00253F30);
+void func_00253F30(int *a) { a[32] = 0; a[33] = 0; *(int *)(a[37] + 136) &= ~0x40; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00253F50);
 

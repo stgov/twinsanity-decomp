@@ -1872,7 +1872,7 @@ void func_001E4F80(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4FB0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E5028);
+char *func_001E5028(short *a) { return *(char **)(*(char **)(a+4) + 0xC) + a[2] * 28; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E5048);
 
@@ -1910,7 +1910,7 @@ void func_001E5378(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E53A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E5420);
+char *func_001E5420(short *a) { return *(char **)(*(char **)(a+4) + 0xC) + a[2] * 28; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E5440);
 

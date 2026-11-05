@@ -436,7 +436,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF8A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF8C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF928);
+int *func_001EF928(int *a) { a[1] = 0; a[2] = 0; a[3] = 0; a[36] = 0; a[0] = 0; return a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF948);
 
