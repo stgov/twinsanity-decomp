@@ -36,12 +36,14 @@ si lo dice un script, nunca por inspección visual.
   sentencias y de las variables temporales; el orden del C no es el del asm.
 - **Registros**: usar un temporal explícito (`char *a = self + 0xb0;`) cambia la asignación.
   El indexado `argv[i]` frente a incrementar el puntero cambia dónde cae un `addiu`.
-- ** frente a **:  (desplazamiento int) da ; con  da .
-- **Cabeceras con campos de 16 bits** ( y luego  con máscaras
+- **`sllv` frente a `dsllv`**: `*(long *)p |= 1 << n` (desplazamiento int) da `sllv`; con `1L`
+  da `dsllv`.
+- **Cabeceras con campos de 16 bits** (`sh $0,0($4)` y luego `lw/and/and/sw` con máscaras
   0xFFFEFFFF y 0xFFFDFFFF): struct
-  y asigna  en ese orden. Una familia entera de constructores sale de un solo hallazgo.
-- **Familias**: cuando una función coincide, busca sus gemelas por patrón () y
-  prueba la misma plantilla con permutaciones del orden de campos.
+  `{ unsigned short a; unsigned short f0:1; unsigned short f1:1; ... }` y asigna `a=0; f0=0; f1=0;`
+  en ese orden. Una familia entera de constructores sale de un solo hallazgo.
+- **Familias**: cuando una función coincide, busca sus gemelas por patrón
+  (`tools/asm_patterns.py`) y prueba la misma plantilla con permutaciones del orden de campos.
 - **Thunks C++** (`lw vt,8(this); lh adj,0x20(vt); lw fn,0x24(vt); jalr`): llamada virtual con
   ajuste de `this`: `((void(*)(char*,int))*(void**)(vt+0x24))(self+*(short*)(vt+0x20), arg[1])`.
 
