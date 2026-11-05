@@ -34,7 +34,10 @@ int func_0015DF98(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015DFA0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E000);
+void func_0015E000(int a, int *b, int *c) {
+    *b = 0;
+    *c = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E010);
 
@@ -192,7 +195,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F340);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F350);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F388);
+void func_0015F388(char *p, float f) {
+    *(float *)(p + 0x28) = f;
+    *(int *)(p + 0x2c) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F398);
 

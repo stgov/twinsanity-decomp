@@ -1247,9 +1247,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220770);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220810);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220868);
+void func_00220868(int a, char *b, char *c) {
+    *(int *)(c + 0x5c) = *(int *)(b + 4);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220878);
+void func_00220878(int a, int b, char *c) {
+    *(int *)(c + 0x5c) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220880);
 
@@ -2235,9 +2239,13 @@ void func_00223BD0(void *a0, void *a1, char *a2) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223BF0);
+void func_00223BF0(int a, int b, char *c) {
+    *(int *)(*(char **)(c + 4) + 0x118) = 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223C00);
+void func_00223C00(int a, int b, char *c) {
+    *(int *)(*(char **)(c + 4) + 0x11c) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223C10);
 

@@ -134,7 +134,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00120E50);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00120EE0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00120F18);
+extern int D_00309560;
+void func_00120F18(void) {
+    D_00309560 = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00120F28);
 

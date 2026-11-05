@@ -38,11 +38,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E8128);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E8150);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E8180);
+extern int D_00309B44;
+int func_001E8180(void) {
+    return D_00309B44;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E8188);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E8198);
+extern volatile int D_00309B00;
+int func_001E8198(void) {
+    return D_00309B00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E81A8);
 
@@ -50,7 +56,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E81D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E8230);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E8250);
+int func_001E8250(int a, int b) {
+    return (a * b) * 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E8260);
 
@@ -338,7 +346,9 @@ void func_001EEBA0(int *ptr, int val) {
     ptr[12] = val;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EEBA8);
+int func_001EEBA8(char *p) {
+    return *(unsigned int *)(p + 0x20) > 0;
+}
 
 int func_001EEBB8(void) {
     return 5650;
@@ -383,7 +393,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF278);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF2D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF350);
+void *func_001EF350(void *a) {
+    return a;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF358);
 
@@ -448,7 +460,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EFA40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EFAC8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EFBB8);
+int *func_001EFBB8(int *p) {
+    *p = 0;
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EFBC8);
 
@@ -1515,7 +1530,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001FFE50);
 
 extern int D_00309CA4, D_00309CB4, D_00309CA8, D_00309CAC, D_00309CB0; extern char D_00309CB8; void func_001FFF00() { D_00309CA4 = 0; D_00309CB8 = 1; D_00309CB4 = 0; D_00309CA8 = 0; D_00309CAC = 0; D_00309CB0 = 0; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001FFF20);
+extern char D_00309CB8;
+void func_001FFF20(void) {
+    D_00309CB8 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001FFF28);
 

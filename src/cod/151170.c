@@ -594,7 +594,9 @@ void func_002530B0(void *a0, void *a1, char *a2) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002530D0);
+void func_002530D0(int a, int b, char *c) {
+    *(char *)(*(char **)(c + 4) + 0x154) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002530E0);
 
@@ -1473,7 +1475,10 @@ int func_0025C1A0(int *p) {
     return p[3];
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025C1A8);
+int func_0025C1A8(int a, int b, char *c) {
+    *c = 0;
+    return 0;
+}
 
 int func_0025C1B8(void) {
     return 0;
