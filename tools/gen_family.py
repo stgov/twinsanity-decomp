@@ -193,6 +193,62 @@ def ctor_tail(name: str, ins: list[str]) -> str | None:
     )
 
 
+DTOR_ARR_REF = "func_001BFB58"
+_dtor_arr_template: list[str] | None = None
+
+
+def _dtor_arr_key(ins: list[str]) -> tuple[list[str], list[str]] | None:
+    """Sustituye vtables y destructor base por marcadores; devuelve (plantilla, nombres)."""
+    names: list[str] = []
+    out = []
+    jals = 0
+    for line in ins:
+        line = re.sub(r"\.L\w+", ".L", line)
+        if m := re.search(r"%hi\((D_[0-9A-F]+)\)|%lo\((D_[0-9A-F]+)\)", line):
+            names.append(m.group(1) or m.group(2))
+            line = line.replace(m.group(1) or m.group(2), "VT")
+        if m := re.match(r"jal (func_[0-9A-F]+)", line):
+            jals += 1
+            if jals == 2:
+                names.append(m.group(1))
+                line = "jal BASE"
+        out.append(line)
+    return out, names
+
+
+def dtor_arr(name: str, ins: list[str]) -> str | None:
+    """Destructor con subobjeto, vtable doble, delete[] de array de 8 B y delete condicional."""
+    global _dtor_arr_template
+    if _dtor_arr_template is None:
+        ref = glob.glob(f"asm/nonmatchings/cod/*/{DTOR_ARR_REF}.s")
+        if not ref:
+            return None
+        _dtor_arr_template = _dtor_arr_key(instructions(ref[0]))[0]
+    if len(ins) != len(_dtor_arr_template):
+        return None
+    tpl, names = _dtor_arr_key(ins)
+    if tpl != _dtor_arr_template or len(names) != 5:
+        return None
+    # names: hi A, lo A, hi B, lo B, base. Se exige coherencia hi/lo.
+    vt_a, lo_a, vt_b, lo_b, base = names
+    if vt_a != lo_a or vt_b != lo_b:
+        return None
+    return (
+        f"extern char {vt_a}[];\nextern char {vt_b}[];\n"
+        f"void func_00203BA8();\nvoid {base}();\nvoid func_001815F0();\nvoid func_00181590();\n"
+        f"void {name}(char *self, int flags) {{\n    char *p;\n"
+        f"    *(void **)(self + 0x14) = {vt_a};\n    func_00203BA8(self + 0x18);\n"
+        f"    *(void **)(self + 0x14) = {vt_b};\n    {base}(self);\n"
+        "    p = *(char **)self;\n    if (p) {\n        char *s;\n        char *e;\n"
+        '        __asm__("move %0,%1" : "=r"(s) : "r"(p));\n'
+        "        e = p + *(int *)(p - 0x10) * 8;\n        if (s != e) {\n"
+        "            do {\n                e -= 8;\n            } while (p != e);\n        }\n"
+        "        func_001815F0(s - 0x10);\n    }\n"
+        "    *(int *)self = 0;\n    *(short *)(self + 4) = 0;\n    *(short *)(self + 6) = 0;\n"
+        "    if (flags & 1) {\n        func_00181590(self);\n    }\n}"
+    )
+
+
 FAMILIES = {
     "dtor": dtor,
     "ctor": ctor,
@@ -201,6 +257,7 @@ FAMILIES = {
     "ctor2": ctor2,
     "vnull": vnull,
     "ctor_tail": ctor_tail,
+    "dtor_arr": dtor_arr,
 }
 
 
