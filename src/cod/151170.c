@@ -3828,7 +3828,7 @@ int func_0027B4E8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B4F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B5B8);
+typedef int q __attribute__((mode(TI))); void func_0027B5B8(q *a, q *b) { *b = *a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B5C8);
 

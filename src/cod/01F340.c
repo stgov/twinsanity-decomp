@@ -2260,9 +2260,9 @@ void func_0013E528(int *p) {
     p[1] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013E530);
+int func_0013E530(unsigned *a) { return !(a[1] < *(unsigned *)a[2]); }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013E548);
+int func_0013E548(int *a) { return (int)(&((int *)a[2])[a[1] + 1]); }
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013E560);
 
