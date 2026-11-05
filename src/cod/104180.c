@@ -26,7 +26,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002045E8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00204640);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00204708);
+int f(char *a) { return *(int *)(a + 0xc) & 0x7fffffff; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00204720);
 
@@ -238,7 +238,7 @@ int func_00207D70(int *ptr) {
     return ptr[1] == 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207D80);
+int f(char *a) { return *(int *)(a + 4) ? 2 : 1; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207D98);
 
@@ -252,9 +252,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207EF0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207FB8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207FC8);
+char *f(char *a) { return *(char **)(a + 8) + *(int *)(a + 0xc) * 8; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207FE0);
+int f(char *a) { return !(*(unsigned *)(a + 0xc) < *(unsigned *)(*(char **)(a + 4) + 4)); }
 
 void func_00207FF8(int *ptr) {
     ptr[3]++;
@@ -266,9 +266,9 @@ void func_00208068(int *p) {
     p[3] = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00208070);
+char *f(char *a) { return *(char **)(a + 8) + *(int *)(a + 0xc) * 8; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00208088);
+int f(char *a) { return !(*(unsigned *)(a + 0xc) < *(unsigned *)(*(char **)(a + 4) + 4)); }
 
 void func_002080A0(int *ptr) {
     ptr[3]++;
@@ -276,7 +276,7 @@ void func_002080A0(int *ptr) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002080B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002080D0);
+void f(char *a) { *(int *)(a + 8) |= 0x1000000; }
 
 int func_002080E8(void) {
     return 6146;
@@ -310,7 +310,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002083A0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002083C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00208408);
+void f(char *a) { *(int *)a = 0; *(unsigned short *)a = 0xffff; *(int *)(a + 4) = 0; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00208420);
 
