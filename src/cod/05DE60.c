@@ -2,7 +2,7 @@
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015DE60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015DE90);
+int *func_0015DE90(int *a, float f) { *a = (int)((float)*a * f); return a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015DEB0);
 
@@ -232,7 +232,7 @@ void func_0015F9F8(float *ptr, float val) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015FA00);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015FA18);
+float func_0015FA18(float *a) { return a[16] * 0.25f * 3.0f; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015FA38);
 

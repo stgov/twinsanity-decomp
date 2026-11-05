@@ -70,7 +70,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181620);
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_001816C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181748);
+extern int *D_002E6F40[]; int func_00181748(int i) { return *((unsigned char *)D_002E6F40[i] + 1) & 1; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181768);
 
