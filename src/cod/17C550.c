@@ -40,7 +40,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027CA40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027CAE8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027CAF0);
+extern char D_00304CF8[]; int *func_0027CAF0(int *a) { a[0] = 1; a[3] = (int)D_00304CF8; a[2] = 0; return a; }
 
 void func_0027CB10(void *self, int flags) {
     *(void **)((char *)self + 0xC) = D_00304D38;
@@ -56,7 +56,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027CBA0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027CC58);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027CCD8);
+extern char D_00304C78[]; int *func_0027CCD8(int *a) { a[0] = 1; a[3] = (int)D_00304C78; a[2] = 0; return a; }
 
 void func_0027CCF8(void *self, int flags) {
     *(void **)((char *)self + 0xC) = D_00304D38;

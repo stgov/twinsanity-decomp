@@ -81,7 +81,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E310);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E3C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E4B8);
+void func_0015E4B8(char *a) { char *p; a[0x140] = 1; p = a + 0x2F0; *(long *)(p + 0x40) |= 0x10000; }
 
 void func_0015E4D8(void) {
 }

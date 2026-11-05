@@ -1513,7 +1513,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001FFE00);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001FFE50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001FFF00);
+extern int D_00309CA4, D_00309CB4, D_00309CA8, D_00309CAC, D_00309CB0; extern char D_00309CB8; void func_001FFF00() { D_00309CA4 = 0; D_00309CB8 = 1; D_00309CB4 = 0; D_00309CA8 = 0; D_00309CAC = 0; D_00309CB0 = 0; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001FFF20);
 

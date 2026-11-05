@@ -1839,15 +1839,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262778);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262800);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262828);
+void func_00262828(int *a, int i, float f) { float *p = (float *)a[4]; p += i; *p = f; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262840);
+void func_00262840(int *a, int i, int v) { int *p = (int *)a[6]; p += i; *p = v; }
 
 int *func_00262858(int *a, int *b, int i) { int *t = (int *)b[2] + i; *a = *t; return a; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262878);
+float func_00262878(int *a, int i) { float *p = (float *)a[4]; p += i; return *p; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262890);
+int func_00262890(int *a, int i) { int *p = (int *)a[6]; p += i; return *p; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002628A8);
 
@@ -1868,7 +1868,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262A98);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262B38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262BB8);
+void func_00262BB8(char *a) { a[0x1B] = 0; a[0x18] = 0; a[0x19] = 0; __asm__ volatile (""); a[0x1A] = 0; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262BD0);
 
@@ -2237,7 +2237,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002688D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002688E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268958);
+extern char D_00303E10[]; int *func_00268958(int *a) { *a = (int)D_00303E10; return a; }
 
 extern char D_00303E10[];
 
@@ -3888,7 +3888,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027C040);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027C128);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027C1A8);
+void func_0027C1A8(long *a) { a[14] &= ~8; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027C1C0);
 

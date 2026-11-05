@@ -654,7 +654,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001ABB30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001ABBC8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001ABD20);
+extern char D_002F6B50[]; int *func_001ABD20(int *a) { a[0] = 0; a[3] = (int)D_002F6B50; a[1] = 0; *(char *)(a + 2) = 0; return a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001ABD40);
 
@@ -1400,7 +1400,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C1280);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C1330);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C13F0);
+int *func_001C13F0(int *a) { a[0] = 0; a[1] = 0; a[2] = 0; a[3] = 0; *(char *)(a + 4) = 0; return a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C1410);
 
