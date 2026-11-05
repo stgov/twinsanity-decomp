@@ -1,0 +1,180 @@
+#!/usr/bin/env python3
+"""Genera C para familias grandes de funciones C++ repetitivas (destructores, constructores con
+vtable, thunks de llamada virtual), parametrizando vtable, offsets y llamadas.
+
+Familias:
+  dtor   : *(void **)(self+OFF) = VT; if (flags & 1) DEL(self);
+  ctor   : *(void **)(self+OFF) = VT; BASE(self);        (el store cae en el delay slot del jal)
+  vthunk : llamada virtual con ajuste de this; args: (self, a, b) -> vcall(self+adj, b[1])
+  vbool  : igual con 1 argumento y resultado negado (xori 1, andi 0xFF)
+
+Uso: tools/gen_family.py <dir_min> <dir_max> [familia ...]
+Después: make build && make verify; si falla, bisecta por familia o por rango.
+"""
+
+import glob
+import re
+import sqlite3
+import sys
+from pathlib import Path
+
+HEX = r"(0x[0-9A-Fa-f]+|\d+)"
+EXCLUDE_CALLEES = {"func_00259F08"}
+DEFINED_WITH_PARAMS = r"^[A-Za-z_][\w\s\*]*\b(func_[0-9A-F]+)\((?!\)|void\))[^;{]*\)\s*\{"
+CALL_IN_BODY = r"^\s+(func_[0-9A-F]+)\("
+BARRIER = '    __asm__ volatile ("");\n'
+
+
+def instructions(path: str) -> list[str]:
+    out = []
+    for line in Path(path).read_text().splitlines():
+        if "/* " in line:
+            out.append(re.sub(r"\s+", " ", re.sub(r"/\*.*?\*/", "", line)).strip())
+    return out
+
+
+def num(text: str) -> int:
+    return int(text, 0)
+
+
+def dtor(name: str, ins: list[str]) -> str | None:
+    if len(ins) != 12 or ins[-1] != "addiu $29, $29, 0x10":
+        return None
+    text = "\n".join(ins)
+    vt = re.search(r"lui \$2, %hi\((D_[0-9A-F]+)\)", text)
+    off = re.search(r"sw \$2, " + HEX + r"\(\$4\)", text)
+    call = re.search(r"jal (func_[0-9A-F]+)", text)
+    shape = (
+        "andi $5, $5, 0x1" in text and "beqz $5" in text and "sd $31, 0x0($29)" in text
+    ) and "ld $31, 0x0($29)" in text
+    if not (vt and off and call and shape):
+        return None
+    sym, offset, callee = vt.group(1), num(off.group(1)), call.group(1)
+    if callee in EXCLUDE_CALLEES:
+        return None
+    store = f"    *(void **)(self + {offset:#x}) = {sym};\n"
+    return (
+        f"extern char {sym}[];\nvoid {callee}();\n"
+        f"void {name}(char *self, int flags) {{\n{store}"
+        f"    if (flags & 1) {{\n        {callee}(self);\n    }}\n{BARRIER}}}"
+    )
+
+
+def ctor(name: str, ins: list[str]) -> str | None:
+    text = "\n".join(ins)
+    if len(ins) != 10 or "daddu $3, $4, $0" not in text:
+        return None
+    vt = re.search(r"lui \$2, %hi\((D_[0-9A-F]+)\)", text)
+    off = re.search(r"sw \$2, " + HEX + r"\(\$3\)", text)
+    call = re.search(r"jal (func_[0-9A-F]+)", text)
+    if not (vt and off and call):
+        return None
+    sym, offset, callee = vt.group(1), num(off.group(1)), call.group(1)
+    if callee in EXCLUDE_CALLEES:
+        return None
+    return (
+        f"extern char {sym}[];\nvoid {callee}();\n"
+        f"void {name}(char *self) {{\n    *(void **)(self + {offset:#x}) = {sym};\n"
+        f"    {callee}(self);\n}}"
+    )
+
+
+VTHUNK = [
+    "addiu $29, $29, -0x10",
+    "sd $31, 0x0($29)",
+    "lw $2, 0x8($4)",
+    "lw $5, 0x4($6)",
+    "lh $3, 0x20($2)",
+    "lw $6, 0x24($2)",
+    "jalr $6",
+    "addu $4, $4, $3",
+    "ld $31, 0x0($29)",
+    "jr $31",
+    "addiu $29, $29, 0x10",
+]
+
+
+def vthunk(name: str, ins: list[str]) -> str | None:
+    if [i for i in ins if i != "nop"] != VTHUNK:
+        return None
+    return (
+        f"void {name}(char *self, int a, int *arg) {{\n"
+        "    char *vt = *(char **)(self + 8);\n"
+        "    ((void (*)(char *, int))*(void **)(vt + 0x24))"
+        "(self + *(short *)(vt + 0x20), arg[1]);\n}"
+    )
+
+
+def vbool(name: str, ins: list[str]) -> str | None:
+    text = "\n".join(i for i in ins if i != "nop")
+    m = re.fullmatch(
+        r"addiu \$29, \$29, -0x10\nsd \$31, 0x0\(\$29\)\nlw \$3, " + HEX + r"\(\$4\)\n"
+        r"lh \$6, " + HEX + r"\(\$3\)\nlw \$2, " + HEX + r"\(\$3\)\njalr \$2\n"
+        r"addu \$4, \$4, \$6\nxori \$2, \$2, 0x1\nld \$31, 0x0\(\$29\)\n"
+        r"andi \$2, \$2, 0xFF\njr \$31\naddiu \$29, \$29, 0x10",
+        text,
+    )
+    if not m:
+        return None
+    vt_off, adj_off, fn_off = (num(g) for g in m.groups())
+    return (
+        f"unsigned char {name}(char *self, int a) {{\n"
+        f"    char *vt = *(char **)(self + {vt_off:#x});\n"
+        f"    return (unsigned char)(((int (*)())*(void **)(vt + {fn_off:#x}))"
+        f"(self + *(short *)(vt + {adj_off:#x}), a) ^ 1);\n}}"
+    )
+
+
+FAMILIES = {"dtor": dtor, "ctor": ctor, "vthunk": vthunk, "vbool": vbool}
+
+
+def main() -> None:
+    lo, hi = int(sys.argv[1], 0), int(sys.argv[2], 0)
+    chosen = sys.argv[3:] or list(FAMILIES)
+    db = sqlite3.connect("build/functions.db")
+    rows = db.execute(
+        "select name from functions where addr>=? and addr<? and status='pending' order by addr",
+        (lo, hi),
+    ).fetchall()
+    files: dict[str, str] = {}
+    counts = dict.fromkeys(chosen, 0)
+    # Índice nombre -> ruta (un solo recorrido: glob por función es lentísimo en el montaje).
+    index = {Path(p).stem: p for p in glob.glob("asm/nonmatchings/cod/*/*.s")}
+    # Funciones que otro C ya invoca sin argumentos (wrappers): definirlas con parámetros rompe.
+    called_bare: set[str] = set()
+    for src in glob.glob("src/cod/*.c"):
+        text = Path(src).read_text()
+        called_bare.update(re.findall(CALL_IN_BODY, text, re.M))
+        # Callees ya definidos con parámetros: llamarlos con otra aridad no compila.
+        EXCLUDE_CALLEES.update(re.findall(DEFINED_WITH_PARAMS, text, re.M))
+    generated: dict[str, tuple[str, str, str]] = {}
+    for (name,) in rows:
+        found = index.get(name)
+        if not found or name in called_bare:
+            continue
+        seg = found.split("/")[-2]
+        ins = instructions(found)
+        for fam in chosen:
+            code = FAMILIES[fam](name, ins)
+            if code:
+                generated[name] = (seg, fam, code)
+                break
+    # Una función generada con parámetros no puede ser callee sin argumentos de otra generada.
+    for _, _, code in list(generated.values()):
+        called_bare.update(re.findall(CALL_IN_BODY, code, re.M))
+    for name, (seg, fam, code) in generated.items():
+        if name in called_bare:
+            continue
+        path = f"src/cod/{seg}.c"
+        text = files.get(path) or Path(path).read_text()
+        old = f'INCLUDE_ASM("asm/nonmatchings/cod/{seg}", {name});'
+        if old in text:
+            files[path] = text.replace(old, code)
+            counts[fam] += 1
+    for path, text in files.items():
+        Path(path).write_text(text)
+    print(counts)
+
+
+if __name__ == "__main__":
+    main()

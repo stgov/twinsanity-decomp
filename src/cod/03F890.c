@@ -150,7 +150,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140D30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140D78);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140DF0);
+extern char D_002F2C20[];
+void func_00261670();
+void func_00140DF0(char *self) {
+    *(void **)(self + 0x8) = D_002F2C20;
+    func_00261670(self);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140E18);
 
