@@ -836,7 +836,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00254730);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00254768);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00254798);
+void func_00254798(int a, int b, int *c) { int *p = *(int **)(c[1]); p[1] &= ~0x40; }
 
 void func_00207C10();
 void func_002547B8(void) {
@@ -1296,7 +1296,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025B460);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025B478);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025B490);
+int func_0025B490(int *a, int i, float *o) { a += i; *o = (float)a[5]; return 1; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025B4B0);
 
@@ -1648,7 +1648,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002615F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002615F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00261650);
+extern char D_003031B0[]; int *func_00261650(int *a) { a[0] = 0; a[2] = (int)D_003031B0; a[1] = 0; return a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00261670);
 
@@ -1843,7 +1843,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262828);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262840);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262858);
+int *func_00262858(int *a, int *b, int i) { int *t = (int *)b[2] + i; *a = *t; return a; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262878);
 
@@ -2461,7 +2461,7 @@ void func_00269F88(int *ptr) {
     ptr[2]++;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00269F98);
+char *func_00269F98(int *a) { return *(char **)a[1] + a[2] * 12; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00269FB8);
 
@@ -2938,7 +2938,7 @@ void func_0026B0F8(int **self) {
     ((int *)self)[2] = self[1][1] - 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026B110);
+char *func_0026B110(int *a) { return *(char **)a[1] + a[2] * 12; }
 
 int *func_0026B130(int *dst, int *src) {
     dst[1] = src[1];
@@ -3864,7 +3864,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027BD08);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027BD58);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027BD60);
+void func_0027BD60(long *a, int b) { a[8] = (a[8] & -257) | ((long)(b & 1) << 8); }
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027BD80);
 

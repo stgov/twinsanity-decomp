@@ -175,3 +175,7 @@ Formato: fecha — tema — hallazgo/hipótesis — evidencia. Mantener corto.
   - Otros agentes: deben hacer `git rebase` sobre el nuevo `main`, `rm -rf asm/nonmatchings` y `make split`. Los conflictos en `src/cod/*.c` serán líneas `INCLUDE_ASM(..., func_X)` donde la misma función aparece renombrada: quedarse con el nombre nuevo.
   - Las 367 `media` y 36 `baja` NO se renombran (más riesgo de falso positivo).
   - Ejemplos: `func_001017C8` ~ `BuildScriptCommand` (21.792 B, mismo tamaño exacto), `func_0010EC68`/`func_0010EE60` ~ `Cmd617_HitInstancesInBoxes_ParseTokens`/`_Execute`. Sin binario PAL no se pueden verificar por instrucciones; las de confianza `baja` son solo por tamaño.
+
+## Aviso: fn_try no detecta relleno de alineacion
+
+- func_00263238 (6 instrucciones + 2 nop finales, tamano 0x20) daba MATCH en fn_try pero rompia el SHA1: el C mide 0x18 y el siguiente INCLUDE_ASM no recupera el relleno. Se dejo con INCLUDE_ASM. Un __asm__(".align 4") no cambio nada. Verificar siempre con make verify (sin tuberia a tail: oculta el codigo de salida).
