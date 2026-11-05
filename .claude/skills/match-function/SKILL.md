@@ -36,6 +36,12 @@ si lo dice un script, nunca por inspección visual.
   sentencias y de las variables temporales; el orden del C no es el del asm.
 - **Registros**: usar un temporal explícito (`char *a = self + 0xb0;`) cambia la asignación.
   El indexado `argv[i]` frente a incrementar el puntero cambia dónde cae un `addiu`.
+- ** frente a **:  (desplazamiento int) da ; con  da .
+- **Cabeceras con campos de 16 bits** ( y luego  con máscaras
+  0xFFFEFFFF y 0xFFFDFFFF): struct
+  y asigna  en ese orden. Una familia entera de constructores sale de un solo hallazgo.
+- **Familias**: cuando una función coincide, busca sus gemelas por patrón () y
+  prueba la misma plantilla con permutaciones del orden de campos.
 - **Thunks C++** (`lw vt,8(this); lh adj,0x20(vt); lw fn,0x24(vt); jalr`): llamada virtual con
   ajuste de `this`: `((void(*)(char*,int))*(void**)(vt+0x24))(self+*(short*)(vt+0x20), arg[1])`.
 
