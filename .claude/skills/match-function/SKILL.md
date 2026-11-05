@@ -44,6 +44,17 @@ si lo dice un script, nunca por inspección visual.
   en ese orden. Una familia entera de constructores sale de un solo hallazgo.
 - **Familias**: cuando una función coincide, busca sus gemelas por patrón
   (`tools/asm_patterns.py`) y prueba la misma plantilla con permutaciones del orden de campos.
+  Para generar a las hermanas, compara su asm con el de la función ya igualada sustituyendo solo
+  los nombres que cambian (vtables, callee): ver `dtor_arr` en `tools/gen_family.py`.
+- **Un mismo puntero en dos registros** (el asm tiene un `move aN,vM` y luego usa los dos): gcc los
+  fusiona. Fuerza la copia con `__asm__("move %0,%1" : "=r"(s) : "r"(p));`. Es un truco, no el código
+  original (probable origen: `delete[]` de C++, sin compilador C++ aquí para comprobarlo). Solo funcionó
+  en ese caso; en otros añade un registro de más.
+- **Bucles cortos**: el filtro del ensamblador añade `nop` de relleno; en `tools/fn_try.py` (compilación
+  aislada, sin filtro) el diff mostrará esos `nop` de menos aunque en el build real coincida. Confirma con
+  `make verify`.
+- **Diferencia de una instrucción en el prólogo** (`move s0,a0` antes de `sd s1`): no la han resuelto
+  ni permutaciones ni el permuter (familia `dtor-multi`, ver `docs/NOTES.md`).
 - **Thunks C++** (`lw vt,8(this); lh adj,0x20(vt); lw fn,0x24(vt); jalr`): llamada virtual con
   ajuste de `this`: `((void(*)(char*,int))*(void**)(vt+0x24))(self+*(short*)(vt+0x20), arg[1])`.
 
