@@ -29,6 +29,16 @@ NTSC-U (`SLUS_209.09`) con matching byte a byte, así que lo usamos como **pista
 3. Para un nombre candidato, comprueba el tamaño exacto y que las llamadas vecinas también
    emparejen, y busca la función en `src/game/*.cpp` del repo PAL para entender qué hace.
 
+## Consultar las pistas ya generadas
+
+`config/pal_names.tsv` (commiteada) lista 681 pistas con confianza `alta` (bloque de >= 8 vecinas
+con el mismo tamaño y función >= 48 B), `media` o `baja` (función grande sin vecinas). Consulta:
+`tools/pal_name.py func_0010EC68`, `tools/pal_name.py 0x0010EC68` o `tools/pal_name.py --grep Cmd617`.
+Es solo una tabla de consulta: **no renombra nada**. Renombrar en `config/symbol_addrs.txt` rompería
+el enlace (el asm llamaría al nombre nuevo mientras el C define `func_XXXXXXXX`) y obligaría a
+renombrar ~2.200 funciones C que otro agente edita en paralelo. Si algún día se renombra, debe
+hacerse en un solo commit coordinado con ambos agentes.
+
 ## Docs útiles del repo PAL
 
 `docs/RETAIL_BUGS.md` (519 líneas): bugs del código retail con direcciones PAL (p. ej. `Cmd48
