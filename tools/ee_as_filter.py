@@ -12,10 +12,17 @@ Expande directivas .include "asm/nonmatchings/..." generadas por INCLUDE_ASM:
 from __future__ import annotations
 
 import re
+import struct
 import sys
 from pathlib import Path
 
 INCLUDE_RE = re.compile(r'^\s*\.include\s+"([^"]+)"\s*$')
+LI_S_RE = re.compile(r"^\s*li\.s\s+(\$f\d+),\s*([0-9.eE+-]+)\s*$")
+SYM_OFFSET_MEM_RE = re.compile(
+    r"^\s*(l\.s|s\.s|lwc1|swc1|lw|sw|lh|lhu|sh|lb|lbu|sb)\s+(\$\w+),\s*([A-Za-z_.$][A-Za-z0-9_.$]*\+\d+)\s*$"
+)
+LABEL_DEF_RE = re.compile(r"^(\$L\d+):\s*$")
+BRANCH_BACK_RE = re.compile(r"^\s*b[a-z0-9]*\s+(?:[^,]+,\s*)*(\$L\d+)\s*$")
 ADDIU_GPREL_RE = re.compile(
     r"^(\s*(?:/\*.*?\*/\s*)?)addiu\s+(\$\w+),\s*\$28,\s*%gp_rel\(([^)]+)\)(.*)$"
 )
@@ -82,26 +89,84 @@ def transform_included_asm(path: Path, seen_externs: set[str]) -> list[str]:
 
 
 def process_s_file(s_path: Path) -> None:
-    lines = s_path.read_text(encoding="utf-8").splitlines(keepends=True)
+    raw_text = s_path.read_text(encoding="utf-8").replace("\r\n", "\n")
+    lines = raw_text.splitlines(keepends=True)
     has_inc = any(".include" in line for line in lines)
     has_nop = any(line.strip() == "#nop" for line in lines)
-    if not has_inc and not has_nop:
+    has_lis = any("li.s" in line for line in lines)
+    has_sym_off = any(SYM_OFFSET_MEM_RE.match(line) is not None for line in lines)
+    has_local_lbl = any("$L" in line for line in lines)
+    if not has_inc and not has_nop and not has_lis and not has_sym_off and not has_local_lbl:
+        if "\r\n" in s_path.read_text(encoding="utf-8"):
+            s_path.write_text(raw_text, encoding="utf-8")
         return
 
     out: list[str] = []
     seen_externs: set[str] = set()
     prev_instr = ""
+    label_insn_count: dict[str, int] = {}
+
+    def add_insns(n: int) -> None:
+        for k in label_insn_count:
+            label_insn_count[k] += n
+
     for line in lines:
         stripped = line.strip()
+        m_lbl = LABEL_DEF_RE.match(stripped)
+        if m_lbl:
+            label_insn_count[m_lbl.group(1)] = 0
+            out.append(line)
+            continue
+
+        m_lis = LI_S_RE.match(line)
+        if m_lis:
+            freg, val_str = m_lis.groups()
+            val = float(val_str)
+            u32_val = struct.unpack(">I", struct.pack(">f", val))[0]
+            hi = u32_val >> 16
+            lo = u32_val & 0xFFFF
+            if lo == 0:
+                out.append(f"\tlui\t$1, 0x{hi:04x}\n\tmtc1\t$1, {freg}\n")
+                add_insns(2)
+            else:
+                out.append(
+                    f"\tlui\t$1, 0x{hi:04x}\n\tori\t$1, $1, 0x{lo:04x}\n\tmtc1\t$1, {freg}\n"
+                )
+                add_insns(3)
+            prev_instr = "mtc1"
+            continue
+        m_sym_off = SYM_OFFSET_MEM_RE.match(line)
+        if m_sym_off:
+            op, reg, expr = m_sym_off.groups()
+            real_op = {"l.s": "lwc1", "s.s": "swc1"}.get(op, op)
+            out.append(f"\tlui\t$1, %hi({expr})\n\t{real_op}\t{reg}, %lo({expr})($1)\n")
+            add_insns(2)
+            prev_instr = real_op
+            continue
         if stripped == "#nop":
-            if any(k in prev_instr for k in ("mtc1", "mfc1", "li.s", "l.s", "lwc1")):
+            if any(k in prev_instr for k in ("mtc1", "li.s")):
                 out.append("\tnop\n")
+                add_insns(1)
             else:
                 out.append(line)
             continue
 
-        if stripped and not stripped.startswith("#") and not stripped.startswith("."):
+        m_br = BRANCH_BACK_RE.match(stripped)
+        if m_br:
+            target_lbl = m_br.group(1)
+            if target_lbl in label_insn_count and label_insn_count[target_lbl] < 4:
+                pad = 4 - label_insn_count[target_lbl]
+                out.append("\tnop\n" * pad)
+                add_insns(pad)
+
+        if (
+            stripped
+            and not stripped.startswith("#")
+            and not stripped.startswith(".")
+            and not stripped.endswith(":")
+        ):
             prev_instr = stripped
+            add_insns(1)
 
         m_inc = INCLUDE_RE.match(line)
         if m_inc:

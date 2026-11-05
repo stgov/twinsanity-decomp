@@ -5,7 +5,13 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT_DIR="$(dirname "$SCRIPT_DIR")"
 LIBINODE="$ROOT_DIR/tools/libinode64.so"
 EE_GCC_BIN="$ROOT_DIR/tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc"
-EE_AS_BIN="$ROOT_DIR/tools/compilers/ee-gcc2.9-991111-01/ee/bin/as"
+if [ -f "$ROOT_DIR/tools/compilers/ee-gcc2.9-991111/ee/bin/as" ]; then
+    EE_AS_BIN="$ROOT_DIR/tools/compilers/ee-gcc2.9-991111/ee/bin/as"
+else
+    EE_AS_BIN="$ROOT_DIR/tools/compilers/ee-gcc2.9-991111-01/ee/bin/as"
+fi
+WIBO_BIN="$ROOT_DIR/tools/compilers/wibo"
+CC1_2953_BIN="$ROOT_DIR/tools/compilers/ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3/cc1.exe"
 
 if [ ! -f "$LIBINODE" ]; then
     gcc -m32 -shared -fPIC "$ROOT_DIR/tools/libinode64.c" -o "$LIBINODE" -ldl
@@ -14,31 +20,42 @@ fi
 out_file=""
 is_compile_only=0
 s_args=()
+e_args=()
 
 for ((i=1; i<=$#; i++)); do
     arg="${!i}"
     if [ "$arg" = "-c" ]; then
         is_compile_only=1
         s_args+=("-S")
+        e_args+=("-E")
     elif [ "$arg" = "-o" ]; then
         next_idx=$((i+1))
         out_file="${!next_idx:-}"
         s_args+=("-o")
+        e_args+=("-o")
     else
         s_args+=("$arg")
+        e_args+=("$arg")
     fi
 done
 
 if [ "$is_compile_only" -eq 1 ] && [ -n "$out_file" ]; then
     tmp_s="$(mktemp --suffix=.s)"
-    trap 'rm -f "$tmp_s"' EXIT
+    tmp_i="$(mktemp --suffix=.i)"
+    trap 'rm -f "$tmp_s" "$tmp_i"' EXIT
     for ((i=0; i<${#s_args[@]}; i++)); do
         if [ "${s_args[$i]}" = "-o" ] && [ $((i+1)) -lt ${#s_args[@]} ]; then
             s_args[$((i+1))]="$tmp_s"
+            e_args[$((i+1))]="$tmp_i"
             break
         fi
     done
-    LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${s_args[@]}"
+    if [ -x "$WIBO_BIN" ] && [ -f "$CC1_2953_BIN" ]; then
+        LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${e_args[@]}"
+        "$WIBO_BIN" "$CC1_2953_BIN" -quiet -O2 -G8 -fopt-stack "$tmp_i" -o "$tmp_s"
+    else
+        LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${s_args[@]}"
+    fi
     python3 "$ROOT_DIR/tools/ee_as_filter.py" "$tmp_s"
     LD_PRELOAD="$LIBINODE" "$EE_AS_BIN" -G8 -O2 -mabi=eabi -o "$out_file" "$tmp_s"
     mipsel-linux-gnu-objcopy "$out_file" "$out_file"

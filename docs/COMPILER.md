@@ -6,35 +6,33 @@ Este documento registra la versión del compilador, banderas de optimización y 
 
 ## 1. Compilador Identificado
 
-- **Compilador:** `EE GCC 2.9-991111-01` (`ee-gcc`)
-- **Versión reportada (`--version`):** `2.9-ee-991111-01`
-- **Cadena de herramientas original:** Sony Computer Entertainment PS2 SDK 3.0.x
-- **Ubicación local:** `tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc` (gitignored, descargable de `decompme/compilers`)
-- **Arquitectura host:** Binario Linux x86 32-bit (requiere `libc6:i386`, `libstdc++6:i386`)
+- **Compilador retail:** SN Systems ProDG PS2 `ee-gcc 2.95.3` (`ee-gcc2.95.3-136` build 1.36, utilizado ampliamente por estudios de Reino Unido como Traveller's Tales Oxford).
+- **Versión reportada (`cc1.exe -version`):** `GNU C version 2.95.3 SN BUILD 1.36 for Playstation2 (ee)`
+- **Ubicación local:** `tools/compilers/ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3/cc1.exe` ejecutado con `wibo` (`tools/compilers/wibo`).
+- **Ensamblador MIPS:** `tools/compilers/ee-gcc2.9-991111/ee/bin/as` (con soporte correcto de interlocks COP1 en `.set reorder`).
+- **Compilador fallback / preprocesador:** `EE GCC 2.9-991111-01` (`tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc`).
 
 ---
 
 ## 2. Flags de Compilación Estándar
 
 ```bash
--O2 -G8
+-O2 -G8 -fopt-stack
 ```
 
 ### Justificación de Flags
 
 1. **`-O2`**:
-   - Requerido para programar los branch delay slots (como `sw $zero, 0xC($a0)` en el slot de `jr $ra`).
-   - Con `-O1` las funciones pequeñas no reordenan adecuadamente las instrucciones en el delay slot.
-   - `-O2` iguala al 100% las funciones probadas.
+   - Requerido para programar los branch delay slots y la programación de instrucciones con el scheduler Haifa.
 
 2. **`-G8`**:
    - El ELF original define `.sdata` (`0x00309500`) y `.sbss` (`0x0030A100`) con un puntero global `$gp = 0x003114F0`.
-   - Con `-G8` (el valor por defecto de MIPS GCC), los objetos de tamaño $\le 8$ bytes emiten accesos relativos a `$gp` (`R_MIPS_GPREL16` / `%gp_rel(...)`).
-   - Con `-G0` el compilador emitiría secuencias `lui/lw` absolutas, lo cual no coincide con el código de `SLUS_209.09`.
+   - Con `-G8`, los objetos de tamaño $\le 8$ bytes emiten accesos relativos a `$gp` (`%gp_rel(...)`).
 
-3. **Flags complementarias para C/C++ según el módulo:**
-   - `-c`: solo compilar a objeto `.o`.
-   - `-fno-exceptions`: el motor deshabilitaba excepciones en C++.
+3. **`-fopt-stack`** (Flag exclusivo de SN Systems ProDG PS2):
+   - Optimiza la disposición del marco de pila: empaqueta los registros GPR de 64 bits preservados (`$s0..$s7`, `$fp`, `$ra`) en intervalos compactos de 8 bytes (`sd`/`ld`) en lugar de los 16 bytes que reserva GCC estándar de Sony (`sq`/`lq` con alineación de 16B).
+   - Genera restauración de registros en orden ascendente para GPRs (`ld $16`, `ld $17`, ..., `ld $31`) y orden descendente para FPRs (`l.s $f22`, `l.s $f21`, `l.s $f20`).
+   - Explica el 100% de los marcos de pila en funciones complejas (`func_00101218`, `func_0010A6B8`, `func_0010DF88`).
 
 ---
 

@@ -10,6 +10,10 @@ main = 0x0017CE50; // type:func
 func_001014D8 = 0x001014D8; // type:func
 func_00101590 = 0x00101590; // type:func
 
+// Puntos de entrada en cod/00A778 (referenciado por vtable D_002EDD48)
+func_0010C118 = 0x0010C118; // type:func
+func_0010C120 = 0x0010C120; // type:func
+
 // Sony PS2 SDK: libpad
 scePadInit = 0x002C2428; // type:func
 scePadPortOpen = 0x002C27C0; // type:func

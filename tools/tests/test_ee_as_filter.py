@@ -68,6 +68,40 @@ def test_process_s_file_cop1_nop(tmp_path: Path) -> None:
     assert "\tlw $v0, 0($a0)\n\t#nop\n" in result
 
 
+def test_process_s_file_li_s_expansion(tmp_path: Path) -> None:
+    s_file = tmp_path / "test_lis.s"
+    s_file.write_text(
+        """\tli.s $f0, 1.0
+\tli.s $f1, 0.6
+""",
+        encoding="utf-8",
+    )
+
+    process_s_file(s_file)
+    result = s_file.read_text(encoding="utf-8")
+
+    # 1.0f = 0x3f800000 (lo == 0)
+    assert "\tlui\t$1, 0x3f80\n\tmtc1\t$1, $f0\n" in result
+    # 0.6f = 0x3f19999a (lo != 0)
+    assert "\tlui\t$1, 0x3f19\n\tori\t$1, $1, 0x999a\n\tmtc1\t$1, $f1\n" in result
+
+
+def test_process_s_file_sym_offset_expansion(tmp_path: Path) -> None:
+    s_file = tmp_path / "test_sym_off.s"
+    s_file.write_text(
+        """\ts.s\t$f2,D_0030A108+4
+\tsw\t$0,D_0030A488+4
+""",
+        encoding="utf-8",
+    )
+
+    process_s_file(s_file)
+    result = s_file.read_text(encoding="utf-8")
+
+    assert "\tlui\t$1, %hi(D_0030A108+4)\n\tswc1\t$f2, %lo(D_0030A108+4)($1)\n" in result
+    assert "\tlui\t$1, %hi(D_0030A488+4)\n\tsw\t$0, %lo(D_0030A488+4)($1)\n" in result
+
+
 def test_process_s_file_include_expansion(tmp_path: Path) -> None:
     inc_file = tmp_path / "sub.s"
     inc_file.write_text(
@@ -91,3 +125,28 @@ def test_process_s_file_include_expansion(tmp_path: Path) -> None:
     assert ".include" not in result
     assert ".word      0x03e00008" in result
     assert ".word      0x00000000" in result
+
+
+def test_process_s_file_short_loop_padding(tmp_path: Path) -> None:
+    s_file = tmp_path / "test_loop.s"
+    s_file.write_text(
+        """$L6:
+\tbne\t$2,$3,$L6
+\taddu\t$2,$2,-1
+$L9:
+\tlw\t$2,0($4)
+\taddu\t$2,$2,1
+\tsw\t$2,0($4)
+\tbne\t$2,$3,$L9
+\tnop
+""",
+        encoding="utf-8",
+    )
+
+    process_s_file(s_file)
+    result = s_file.read_text(encoding="utf-8")
+
+    # 0 instructions in loop body -> 4 nops padded before bne
+    assert "$L6:\n\tnop\n\tnop\n\tnop\n\tnop\n\tbne\t$2,$3,$L6\n" in result
+    # 3 instructions in loop body -> 1 nop padded before bne
+    assert "\tsw\t$2,0($4)\n\tnop\n\tbne\t$2,$3,$L9\n" in result
