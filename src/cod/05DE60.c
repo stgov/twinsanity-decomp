@@ -1523,7 +1523,13 @@ void *func_0017C1F8(char *self) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C230);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C258);
+
+float func_0017C258(void *self, const float *a, const float *b) {
+    float dx = a[0] - b[0];
+    float dy = a[1] - b[1];
+    float dz = a[2] - b[2];
+    return dx * dx + dy * dy + dz * dz;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C298);
 

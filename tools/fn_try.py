@@ -54,7 +54,7 @@ def compile_words(name: str, source: str, tag: str = "t") -> tuple[list[tuple[st
     if res.returncode:
         return [], res.stderr
     dump = subprocess.run(
-        ["mipsel-linux-gnu-objdump", "-d", "-j", ".text", str(obj)],
+        ["mipsel-linux-gnu-objdump", "-d", "-z", "-j", ".text", str(obj)],
         capture_output=True,
         text=True,
     ).stdout
