@@ -31,7 +31,7 @@ build:
 	uv run python configure.py
 	ninja
 
-verify:
+verify: build
 	uv run python tools/verify.py
 
 status:
