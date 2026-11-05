@@ -6,7 +6,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013F8C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013F940);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013F9A0);
+float func_0013F9A0(float *ptr) {
+    return ptr[158];
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013F9A8);
 
@@ -228,7 +230,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141658);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001416D8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141718);
+extern char D_00302FA0[];
+void func_00181590();
+
+void func_00141718(void *self, int flags) {
+    *(void **)((char *)self + 0xC) = D_00302FA0;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141748);
 
@@ -244,7 +255,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141918);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141940);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141998);
+void func_00141998(void *self, int flags) {
+    *(void **)((char *)self + 0xC) = D_00302FA0;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001419C8);
 
@@ -264,7 +281,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141B18);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141B40);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141B98);
+void func_00141B98(void *self, int flags) {
+    *(void **)((char *)self + 0xC) = D_00302FA0;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141BC8);
 
@@ -289,7 +312,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141CB8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141D18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141D78);
+void func_0013E320();
+
+void func_00141D78(void) {
+    func_0013E320(1, 0xFFFF);
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141D98);
 

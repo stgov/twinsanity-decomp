@@ -289,7 +289,12 @@ void func_002AB628(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AB630);
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AB668);
+void func_002ACFE0();
+
+void func_002AB668(void *a0, void *a1) {
+    func_002ACFE0(a1);
+    __asm__ volatile ("");
+}
 
 int func_002AB688(void) {
     return 1;
