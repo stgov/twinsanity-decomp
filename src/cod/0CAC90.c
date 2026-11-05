@@ -146,7 +146,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB6F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB790);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB7A0);
+void func_001CB7A0(char *self, char *n) {
+    *(int *)(n + 0x1C) = *(int *)(self + 0x14);
+    *(long *)self |= 1 << (unsigned char)n[0x11];
+    *(char **)(self + 0x14) = n;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB7C8);
 
