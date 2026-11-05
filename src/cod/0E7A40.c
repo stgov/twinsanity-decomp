@@ -1,6 +1,15 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E7A40);
+extern int D_00309C08;
+int func_001E7A40(void) {
+    int old = D_00309C08;
+    int next = old + 1;
+    D_00309C08 = next;
+    if (next == -1) {
+        D_00309C08 = 0;
+    }
+    return old;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E7A60);
 
@@ -965,7 +974,11 @@ short func_001F3968(char *self) {
     return *(short *)(*(char **)(self + 0x8) + 0x4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F3978);
+extern char D_0030A578;
+void func_001EC1D8(void *, int);
+void func_001F3978(void) {
+    func_001EC1D8(&D_0030A578, 2);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F3998);
 

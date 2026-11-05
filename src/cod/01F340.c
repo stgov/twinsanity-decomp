@@ -2273,7 +2273,13 @@ int func_0013E530(unsigned *a) { return !(a[1] < *(unsigned *)a[2]); }
 
 int func_0013E548(int *a) { return (int)(&((int *)a[2])[a[1] + 1]); }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013E560);
+void func_0013E560(int *self) {
+    unsigned int *limit_ptr = (unsigned int *)self[2];
+    unsigned int cur = self[1];
+    if (cur < *limit_ptr) {
+        self[1] = cur + 1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013E588);
 

@@ -997,7 +997,14 @@ int *func_001918D8(int *p) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001918E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001918F0);
+void func_001918F0(int *self, int val) {
+    int prev = self[0];
+    int flag = val >= prev;
+    if (flag) {
+        self[1] = val - prev;
+    }
+    self[0] = val;
+}
 
 extern int D_003097C8;
 void func_00191910(void) {
@@ -1041,7 +1048,11 @@ void func_00191DF8(void *a0, void *a1) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191E18);
+void func_00191E18(int *self, int val) {
+    if (*self == 0) {
+        *self = val;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191E30);
 
