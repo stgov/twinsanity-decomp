@@ -166,7 +166,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140C20);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140D30);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140D78);
+INCLUDE_ASM("asm/nonmatchings/cod/03F890", InitHolderType3);
 
 extern char D_002F2C20[];
 void func_00261670();
@@ -316,7 +316,7 @@ void *func_00141A48(char *self) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141A80);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141AC8);
+INCLUDE_ASM("asm/nonmatchings/cod/03F890", InitHolderType1);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141B18);
 

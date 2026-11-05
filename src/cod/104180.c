@@ -2597,9 +2597,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228A40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228AD8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228B00);
+INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond153_HasScriptInSlot_Check);
 
-void func_00228B68(void *self, int flags) {
+void Cond53_TouchingTerrain_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2607,7 +2607,7 @@ void func_00228B68(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228B98(void *self, int flags) {
+void Cond54_TouchingAnyAgent_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2615,7 +2615,7 @@ void func_00228B98(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228BC8(void *self, int flags) {
+void Cond147_PhysicsTouching_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2623,7 +2623,7 @@ void func_00228BC8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228BF8(void *self, int flags) {
+void Cond87_PhysicsBodyFlag1_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2631,7 +2631,7 @@ void func_00228BF8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228C28(void *self, int flags) {
+void Cond116_PhysicsBodyFlag5_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2639,7 +2639,7 @@ void func_00228C28(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228C58(void *self, int flags) {
+void Cond61_IsResting_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2647,7 +2647,7 @@ void func_00228C58(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228C88(void *self, int flags) {
+void Cond125_PhysicsImpact_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2655,7 +2655,7 @@ void func_00228C88(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228CB8(void *self, int flags) {
+void Cond62_SqrMoveSpeed_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2663,7 +2663,7 @@ void func_00228CB8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228CE8(void *self, int flags) {
+void Cond86_NodeByte154Fraction_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2671,7 +2671,7 @@ void func_00228CE8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228D18(void *self, int flags) {
+void Cond105_PhysicsCount8c_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2679,7 +2679,7 @@ void func_00228D18(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228D48(void *self, int flags) {
+void Cond106_PhysicsHasContacts_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2687,7 +2687,7 @@ void func_00228D48(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228D78(void *self, int flags) {
+void Cond162_PhysicsHasCollisionNode_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2695,7 +2695,7 @@ void func_00228D78(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228DA8(void *self, int flags) {
+void Cond108_PhysicsHasGround_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2703,7 +2703,7 @@ void func_00228DA8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00228DD8(void *self, int flags) {
+void Cond115_AlwaysZero_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2711,15 +2711,15 @@ void func_00228DD8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228E08);
+INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond53_TouchingTerrain_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228EE0);
+INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond54_TouchingAnyAgent_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228F58);
+INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond147_PhysicsTouching_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228FE8);
+INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond87_PhysicsBodyFlag1_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00229060);
+INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond116_PhysicsBodyFlag5_Check);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002290D8);
 

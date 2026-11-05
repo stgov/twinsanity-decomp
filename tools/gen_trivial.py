@@ -25,7 +25,7 @@ LOAD = {
     "lhu": ("unsigned short", 2),
 }
 WRAPPER = (
-    r"addiu \$29, \$29, -0x10 ; sd \$31, 0x0\(\$29\) ; jal (func_[0-9A-F]+) ; nop ; "
+    r"addiu \$29, \$29, -0x10 ; sd \$31, 0x0\(\$29\) ; jal ([A-Za-z_]\w*) ; nop ; "
     r"ld \$31, 0x0\(\$29\) ; jr \$31 ; addiu \$29, \$29, 0x10 ; nop"
 )
 NOP = '    __asm__ volatile ("nop");\n'

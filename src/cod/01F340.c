@@ -235,7 +235,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00121FD0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001220F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00122148);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", PlayCharacterSurfaceSound2);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00122258);
 
@@ -794,11 +794,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129DD0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129E60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129E90);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cmd636_AddAmmo_ParseTokens);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129F20);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cmd636_AddAmmo_ExecuteOn);
 
-void func_00129F50(void *self, int flags) {
+void Cond518_AgentIsOnGround_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -806,7 +806,7 @@ void func_00129F50(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00129F80(void *self, int flags) {
+void Cond630_NodeValue134Set_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -814,7 +814,7 @@ void func_00129F80(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00129FB0(void *self, int flags) {
+void Cond520_AgentWasTouched_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -822,7 +822,7 @@ void func_00129FB0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00129FE0(void *self, int flags) {
+void Cond536_AgentWasWalkedInto_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -830,7 +830,7 @@ void func_00129FE0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A010(void *self, int flags) {
+void Cond534_AgentWasAttacked_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -838,7 +838,7 @@ void func_0012A010(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A040(void *self, int flags) {
+void Cond521_AgentWasSpun_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -846,7 +846,7 @@ void func_0012A040(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A070(void *self, int flags) {
+void Cond522_AgentWasKneeDropped_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -854,7 +854,7 @@ void func_0012A070(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A0A0(void *self, int flags) {
+void Cond523_AgentWasSlid_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -862,7 +862,7 @@ void func_0012A0A0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A0D0(void *self, int flags) {
+void Cond532_WillHitWall_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -870,7 +870,7 @@ void func_0012A0D0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A100(void *self, int flags) {
+void Cond533_WillRunOffCliff_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -878,7 +878,7 @@ void func_0012A100(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A130(void *self, int flags) {
+void Cond535_AgentWasJumpedOn_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -886,7 +886,7 @@ void func_0012A130(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A160(void *self, int flags) {
+void Cond537_AgentWasHeadbutted_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -894,7 +894,7 @@ void func_0012A160(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012A190(void *self, int flags) {
+void Cond569_AttachedContextFlag8_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -902,7 +902,7 @@ void func_0012A190(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012A1C0);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond518_AgentIsOnGround_Check);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012A210);
 
@@ -1008,7 +1008,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012A9F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AA30);
 
-void func_0012AA78(void *self, int flags) {
+void Cond546_NodeIsAirborne_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1016,7 +1016,7 @@ void func_0012AA78(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AAA8(void *self, int flags) {
+void Cond583_SubPathPointFlag0_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1024,7 +1024,7 @@ void func_0012AAA8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AAD8(void *self, int flags) {
+void Cond599_SubPathPointFlag5_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1032,7 +1032,7 @@ void func_0012AAD8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AB08(void *self, int flags) {
+void Cond600_SubPathPointFlag4_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1040,7 +1040,7 @@ void func_0012AB08(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AB38(void *self, int flags) {
+void Cond601_SubPathPointFlag6_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1048,7 +1048,7 @@ void func_0012AB38(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AB68(void *self, int flags) {
+void Cond612_SubPathPointFlag2_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1056,7 +1056,7 @@ void func_0012AB68(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AB98(void *self, int flags) {
+void Cond615_SubPathPointFlags56_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1064,7 +1064,7 @@ void func_0012AB98(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012ABC8(void *self, int flags) {
+void Cond603_SubPathPreviousPointFlag5_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1072,7 +1072,7 @@ void func_0012ABC8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012ABF8(void *self, int flags) {
+void Cond604_SubPathPreviousPointFlag4_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1080,7 +1080,7 @@ void func_0012ABF8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AC28(void *self, int flags) {
+void Cond605_SubPathPreviousPointFlag6_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1088,7 +1088,7 @@ void func_0012AC28(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AC58(void *self, int flags) {
+void Cond613_SubPathPreviousPointFlag2_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1096,7 +1096,7 @@ void func_0012AC58(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AC88(void *self, int flags) {
+void Cond606_SubPathPointFlag5b_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1104,7 +1104,7 @@ void func_0012AC88(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012ACB8(void *self, int flags) {
+void Cond607_SubPathPointFlag4b_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1112,7 +1112,7 @@ void func_0012ACB8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012ACE8(void *self, int flags) {
+void Cond608_SubPathPointFlag6b_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1120,7 +1120,7 @@ void func_0012ACE8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AD18(void *self, int flags) {
+void Cond614_SubPathPointFlag2b_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1128,7 +1128,7 @@ void func_0012AD18(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AD48(void *self, int flags) {
+void Cond547_EdgeNeedsJump_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1136,7 +1136,7 @@ void func_0012AD48(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AD78(void *self, int flags) {
+void Cond550_EdgeNeedsLongJump_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1144,7 +1144,7 @@ void func_0012AD78(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012ADA8(void *self, int flags) {
+void Cond551_EdgeNeedsHighJump_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1152,7 +1152,7 @@ void func_0012ADA8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012ADD8(void *self, int flags) {
+void Cond548_EdgeNeedsFlying_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1160,7 +1160,7 @@ void func_0012ADD8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012AE08(void *self, int flags) {
+void Cond602_PathSegmentFlag0_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1168,7 +1168,7 @@ void func_0012AE08(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AE38);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond583_SubPathPointFlag0_Check);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AE88);
 
@@ -1182,23 +1182,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AFD0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B020);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B070);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond603_SubPathPreviousPointFlag5_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B0D0);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond604_SubPathPreviousPointFlag4_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B130);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond605_SubPathPreviousPointFlag6_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B190);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond613_SubPathPreviousPointFlag2_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B1F0);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond606_SubPathPointFlag5b_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B240);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond607_SubPathPointFlag4b_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B290);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond608_SubPathPointFlag6b_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B2E0);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond614_SubPathPointFlag2b_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B330);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond548_EdgeNeedsFlying_Check);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B368);
 
@@ -1206,9 +1206,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B3C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B428);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B488);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond602_PathSegmentFlag0_Check);
 
-void func_0012B4E0(void *self, int flags) {
+void Cond540_MeFacingPlayer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1216,7 +1216,7 @@ void func_0012B4E0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B510(void *self, int flags) {
+void Cond635_CameraForwardDistance_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1224,7 +1224,7 @@ void func_0012B510(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B540(void *self, int flags) {
+void Cond541_PlayerFacingMe_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1232,7 +1232,7 @@ void func_0012B540(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B570(void *self, int flags) {
+void Cond618_PlayerSideOffset_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1240,7 +1240,7 @@ void func_0012B570(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B5A0(void *self, int flags) {
+void Cond542_ClearLineOfSightToPlayer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1248,7 +1248,7 @@ void func_0012B5A0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B5D0(void *self, int flags) {
+void Cond543_CanSeePlayer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1256,7 +1256,7 @@ void func_0012B5D0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B600(void *self, int flags) {
+void Cond544_PlayerCanSeeMe_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1264,7 +1264,7 @@ void func_0012B600(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B630(void *self, int flags) {
+void Cond552_HeightAbovePlayer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1272,7 +1272,7 @@ void func_0012B630(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B660(void *self, int flags) {
+void Cond553_HeadLookingAtPlayer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1280,7 +1280,7 @@ void func_0012B660(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B690(void *self, int flags) {
+void Cond554_HeadCanSeePlayer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1288,7 +1288,7 @@ void func_0012B690(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B6C0(void *self, int flags) {
+void Cond568_AmIHarmful_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1296,7 +1296,7 @@ void func_0012B6C0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B6F0(void *self, int flags) {
+void Cond582_PlayerVisible_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1304,7 +1304,7 @@ void func_0012B6F0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B720(void *self, int flags) {
+void Cond581_GlobalInstanceOp581_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1312,7 +1312,7 @@ void func_0012B720(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B750(void *self, int flags) {
+void Cond584_PlayerVisible2_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1320,7 +1320,7 @@ void func_0012B750(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B780(void *self, int flags) {
+void Cond585_PlayerVisible3_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1328,7 +1328,7 @@ void func_0012B780(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B7B0(void *self, int flags) {
+void Cond555_PlayerHeadLookingAtMe_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1336,7 +1336,7 @@ void func_0012B7B0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B7E0(void *self, int flags) {
+void Cond556_PlayerHeadCanSeeMe_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1344,7 +1344,7 @@ void func_0012B7E0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B810(void *self, int flags) {
+void Cond530_CanFall_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1352,7 +1352,7 @@ void func_0012B810(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B840(void *self, int flags) {
+void Cond525_CanMoveForwards_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1360,7 +1360,7 @@ void func_0012B840(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B870(void *self, int flags) {
+void Cond526_CanMoveBackwards_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1368,7 +1368,7 @@ void func_0012B870(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B8A0(void *self, int flags) {
+void Cond527_CanStrafeLeft_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1376,7 +1376,7 @@ void func_0012B8A0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B8D0(void *self, int flags) {
+void Cond528_CanStrafeRight_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1384,7 +1384,7 @@ void func_0012B8D0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B900(void *self, int flags) {
+void Cond539_WumpaNeededForPayGate_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1392,9 +1392,9 @@ void func_0012B900(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B930);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond539_WumpaNeededForPayGate_Check);
 
-void func_0012B9A8(void *self, int flags) {
+void Cond514_PlayerIsCrouching_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1402,7 +1402,7 @@ void func_0012B9A8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012B9D8(void *self, int flags) {
+void Cond517_MeToPlayerSqrDist_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1410,7 +1410,7 @@ void func_0012B9D8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BA08(void *self, int flags) {
+void Cond538_PlayerToMyFocusSqrDist_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1418,7 +1418,7 @@ void func_0012BA08(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BA38(void *self, int flags) {
+void Cond616_FocusPositionToPlayerDistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1426,7 +1426,7 @@ void func_0012BA38(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BA68(void *self, int flags) {
+void Cond512_PlayerHitPoints_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1434,7 +1434,7 @@ void func_0012BA68(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BA98(void *self, int flags) {
+void Cond642_PlayerFlag14_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1442,7 +1442,7 @@ void func_0012BA98(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BAC8(void *self, int flags) {
+void Cond529_CanJumpForwards_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1450,7 +1450,7 @@ void func_0012BAC8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BAF8(void *self, int flags) {
+void Cond531_WillHitLowWall_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1458,7 +1458,7 @@ void func_0012BAF8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BB28(void *self, int flags) {
+void Cond557_PlayerIsMoving_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1466,7 +1466,7 @@ void func_0012BB28(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BB58(void *self, int flags) {
+void Cond558_PlayerIsWalking_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1474,7 +1474,7 @@ void func_0012BB58(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BB88(void *self, int flags) {
+void Cond559_PlayerIsRunning_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1482,7 +1482,7 @@ void func_0012BB88(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BBB8(void *self, int flags) {
+void Cond560_PlayerIsCrawling_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1490,7 +1490,7 @@ void func_0012BBB8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BBE8(void *self, int flags) {
+void Cond561_PlayerIsFalling_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1498,7 +1498,7 @@ void func_0012BBE8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BC18(void *self, int flags) {
+void Cond562_PlayerIsCoOpLinked_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1506,7 +1506,7 @@ void func_0012BC18(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BC48(void *self, int flags) {
+void Cond586_CharacterFlag22_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1514,7 +1514,7 @@ void func_0012BC48(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BC78(void *self, int flags) {
+void Cond587_IsPlayer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1522,7 +1522,7 @@ void func_0012BC78(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BCA8(void *self, int flags) {
+void Cond644_TriggeredByOtherCharacter_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1530,7 +1530,7 @@ void func_0012BCA8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BCD8(void *self, int flags) {
+void Cond563_PlayerHoldingMultiTool_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1538,7 +1538,7 @@ void func_0012BCD8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BD08(void *self, int flags) {
+void Cond564_PlayerIsSlamming_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1546,7 +1546,7 @@ void func_0012BD08(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BD38(void *self, int flags) {
+void Cond565_PlayerIsSpinning_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1554,7 +1554,7 @@ void func_0012BD38(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BD68(void *self, int flags) {
+void Cond566_PlayerIsJumping_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1562,7 +1562,7 @@ void func_0012BD68(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BD98(void *self, int flags) {
+void Cond567_HeadCanSeePlayerUnblocked_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1570,7 +1570,7 @@ void func_0012BD98(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BDC8(void *self, int flags) {
+void Cond515_PlayerIsGrounded_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1578,7 +1578,7 @@ void func_0012BDC8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BDF8(void *self, int flags) {
+void Cond570_DUMMY_570_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1586,7 +1586,7 @@ void func_0012BDF8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BE28(void *self, int flags) {
+void Cond571_DUMMY_571_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1594,7 +1594,7 @@ void func_0012BE28(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BE58(void *self, int flags) {
+void Cond573_ButtonPressure6_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1602,7 +1602,7 @@ void func_0012BE58(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BE88(void *self, int flags) {
+void Cond572_CutsceneSkipped_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1610,7 +1610,7 @@ void func_0012BE88(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BEB8(void *self, int flags) {
+void Cond574_ButtonPressure7_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1618,7 +1618,7 @@ void func_0012BEB8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BEE8(void *self, int flags) {
+void Cond575_ButtonPressure_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1626,7 +1626,7 @@ void func_0012BEE8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BF18(void *self, int flags) {
+void Cond576_ButtonPressure19_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1634,7 +1634,7 @@ void func_0012BF18(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BF48(void *self, int flags) {
+void Cond577_CharacterVehiclePointer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1642,7 +1642,7 @@ void func_0012BF48(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BF78(void *self, int flags) {
+void Cond578_CharacterFlag23_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1650,7 +1650,7 @@ void func_0012BF78(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BFA8(void *self, int flags) {
+void Cond609_PlayerVectorLengthDifference_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1658,7 +1658,7 @@ void func_0012BFA8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012BFD8(void *self, int flags) {
+void Cond617_IsPushingObject_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1666,7 +1666,7 @@ void func_0012BFD8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012C008(void *self, int flags) {
+void Cond619_PlayerNearCurrentKey_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1674,7 +1674,7 @@ void func_0012C008(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012C038(void *self, int flags) {
+void Cond621_CharacterHasHomeChunk_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1682,7 +1682,7 @@ void func_0012C038(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012C068(void *self, int flags) {
+void Cond622_PlayerFlag57Clear_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1690,7 +1690,7 @@ void func_0012C068(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012C098(void *self, int flags) {
+void Cond623_HasActorWeight_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1698,7 +1698,7 @@ void func_0012C098(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012C0C8(void *self, int flags) {
+void Cond624_GameFlags44Is12_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1706,7 +1706,7 @@ void func_0012C0C8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012C0F8(void *self, int flags) {
+void Cond628_BothCharactersFlag14_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1714,7 +1714,7 @@ void func_0012C0F8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012C128(void *self, int flags) {
+void Cond629_GlobalInt3098e8_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1800,7 +1800,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C9C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C9E0);
 
-void func_0012CA78(void *self, int flags) {
+void Cond633_SecondCharacterGunState_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1808,7 +1808,7 @@ void func_0012CA78(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CAA8(void *self, int flags) {
+void Cond634_HasAmmo_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1816,7 +1816,7 @@ void func_0012CAA8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CAD8(void *self, int flags) {
+void Cond545_NodeTraffic_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1824,7 +1824,7 @@ void func_0012CAD8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CB08(void *self, int flags) {
+void Cond579_IsChargedShot_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1832,7 +1832,7 @@ void func_0012CB08(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CB38(void *self, int flags) {
+void Cond580_IsDownBlast_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1840,9 +1840,9 @@ void func_0012CB38(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CB68);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond633_SecondCharacterGunState_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CBA8);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond634_HasAmmo_Check);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CBE8);
 
@@ -1850,7 +1850,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CC08);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CC50);
 
-void func_0012CC98(void *self, int flags) {
+void Cond593_CharacterHasVehicle_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1858,7 +1858,7 @@ void func_0012CC98(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CCC8(void *self, int flags) {
+void Cond594_IsVehicleRollerbrawl_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1866,7 +1866,7 @@ void func_0012CCC8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CCF8(void *self, int flags) {
+void Cond627_PlayerVehicle1Value_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1874,7 +1874,7 @@ void func_0012CCF8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CD28(void *self, int flags) {
+void Cond595_VehicleTypeNot2_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1882,7 +1882,7 @@ void func_0012CD28(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CD58(void *self, int flags) {
+void Cond596_IsVehicleHumiliskate_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1890,7 +1890,7 @@ void func_0012CD58(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CD88(void *self, int flags) {
+void Cond597_VehicleTypeNot4_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1898,7 +1898,7 @@ void func_0012CD88(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CDB8(void *self, int flags) {
+void Cond598_IsVehicle3_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1906,7 +1906,7 @@ void func_0012CDB8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CDE8(void *self, int flags) {
+void Cond620_PlayerSplineVehicleValue_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1914,7 +1914,7 @@ void func_0012CDE8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012CE18(void *self, int flags) {
+void Cond640_SecondCharacterVehicleValue_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1940,7 +1940,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012D0B0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012D148);
 
-void func_0012D170(void *self, int flags) {
+void Cond588_ObjectContextFlag17_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1948,7 +1948,7 @@ void func_0012D170(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D1A0(void *self, int flags) {
+void Cond589_HitByPunch_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1956,7 +1956,7 @@ void func_0012D1A0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D1D0(void *self, int flags) {
+void Cond592_HitByBodySlamHitbox_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1964,7 +1964,7 @@ void func_0012D1D0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D200(void *self, int flags) {
+void Cond590_HitByBodySlam2_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1972,7 +1972,7 @@ void func_0012D200(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D230(void *self, int flags) {
+void Cond591_HitBySpinHitbox_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1980,7 +1980,7 @@ void func_0012D230(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D260(void *self, int flags) {
+void Cond610_HitByCortexBolt_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1988,7 +1988,7 @@ void func_0012D260(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D290(void *self, int flags) {
+void Cond636_ObjectContextFlag19_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -1996,7 +1996,7 @@ void func_0012D290(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D2C0(void *self, int flags) {
+void Cond611_ObjectContextFlag1_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2004,7 +2004,7 @@ void func_0012D2C0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D2F0(void *self, int flags) {
+void Cond625_ObjectContextFlag25_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2012,7 +2012,7 @@ void func_0012D2F0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D320(void *self, int flags) {
+void Cond626_ObjectContextFlag2_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2020,7 +2020,7 @@ void func_0012D320(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0012D350(void *self, int flags) {
+void Cond638_ObjectContextFlags3or22_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2202,7 +2202,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013A500);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013B6F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013B938);
+INCLUDE_ASM("asm/nonmatchings/cod/01F340", SetPlayerVehicle);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013BCF0);
 

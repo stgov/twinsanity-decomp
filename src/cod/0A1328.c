@@ -433,23 +433,23 @@ void func_001A5AE0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5B10);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadMaterial);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5B70);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadTexture);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5BD0);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadGameModel);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5C30);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadRigidModel);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5C90);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadGameSkin);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5CF0);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadBlendSkin);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5D50);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadSkydome);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5DB0);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadRigidModel2);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5E10);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", LoadLOD);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5E70);
 

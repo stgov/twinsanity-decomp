@@ -157,7 +157,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E92D0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E9378);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E94E8);
+INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", ReadSceneryBase);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E95D0);
 

@@ -34,10 +34,12 @@ NTSC-U (`SLUS_209.09`) con matching byte a byte, así que lo usamos como **pista
 `config/pal_names.tsv` (commiteada) lista 681 pistas con confianza `alta` (bloque de >= 8 vecinas
 con el mismo tamaño y función >= 48 B), `media` o `baja` (función grande sin vecinas). Consulta:
 `tools/pal_name.py func_0010EC68`, `tools/pal_name.py 0x0010EC68` o `tools/pal_name.py --grep Cmd617`.
-Es solo una tabla de consulta: **no renombra nada**. Renombrar en `config/symbol_addrs.txt` rompería
-el enlace (el asm llamaría al nombre nuevo mientras el C define `func_XXXXXXXX`) y obligaría a
-renombrar ~2.200 funciones C que otro agente edita en paralelo. Si algún día se renombra, debe
-hacerse en un solo commit coordinado con ambos agentes.
+Las 314 de confianza `alta` **ya están renombradas** (`tools/rename_pal.py`, en un solo commit
+coordinado): su nombre en `src/` y `config/symbol_addrs.txt` es el nombre PAL (hipótesis por tamaño,
+sin verificar). Las `media` y `baja` siguen como `func_XXXXXXXX`; la tabla es solo consulta para ellas.
+`tools/pal_name.py` acepta el nombre nuevo, el antiguo `func_XXXXXXXX`, la dirección o `--grep`.
+Tras un renombrado hay que borrar `asm/nonmatchings` y ejecutar `make split` (el asm es generado).
+Los generadores (`gen_family.py`, `gen_trivial.py`) reconocen cualquier identificador, no solo `func_`.
 
 ## Docs útiles del repo PAL
 

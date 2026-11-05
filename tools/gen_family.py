@@ -20,8 +20,8 @@ from pathlib import Path
 
 HEX = r"(0x[0-9A-Fa-f]+|\d+)"
 EXCLUDE_CALLEES = {"func_00259F08"}
-DEFINED_WITH_PARAMS = r"^[A-Za-z_][\w\s\*]*\b(func_[0-9A-F]+)\((?!\)|void\))[^;{]*\)\s*\{"
-CALL_IN_BODY = r"^\s+(func_[0-9A-F]+)\("
+DEFINED_WITH_PARAMS = r"^[A-Za-z_][\w\s\*]*\b([A-Za-z_]\w*)\((?!\)|void\))[^;{]*\)\s*\{"
+CALL_IN_BODY = r"^\s+([A-Za-z_]\w*)\("
 BARRIER = '    __asm__ volatile ("");\n'
 
 
@@ -43,7 +43,7 @@ def dtor(name: str, ins: list[str]) -> str | None:
     text = "\n".join(ins)
     vt = re.search(r"lui \$2, %hi\((D_[0-9A-F]+)\)", text)
     off = re.search(r"sw \$2, " + HEX + r"\(\$4\)", text)
-    call = re.search(r"jal (func_[0-9A-F]+)", text)
+    call = re.search(r"jal ([A-Za-z_]\w*)", text)
     shape = (
         "andi $5, $5, 0x1" in text and "beqz $5" in text and "sd $31, 0x0($29)" in text
     ) and "ld $31, 0x0($29)" in text
@@ -66,7 +66,7 @@ def ctor(name: str, ins: list[str]) -> str | None:
         return None
     vt = re.search(r"lui \$2, %hi\((D_[0-9A-F]+)\)", text)
     off = re.search(r"sw \$2, " + HEX + r"\(\$3\)", text)
-    call = re.search(r"jal (func_[0-9A-F]+)", text)
+    call = re.search(r"jal ([A-Za-z_]\w*)", text)
     if not (vt and off and call):
         return None
     sym, offset, callee = vt.group(1), num(off.group(1)), call.group(1)
@@ -131,8 +131,8 @@ def ctor2(name: str, ins: list[str]) -> str | None:
     m = re.fullmatch(
         r"addiu \$29, \$29, -0x20\nsd \$16, 0x0\(\$29\)\nsd \$17, 0x8\(\$29\)\n"
         r"daddu \$16, \$4, \$0\ndaddu \$17, \$5, \$0\nsd \$31, 0x10\(\$29\)\n"
-        r"addiu \$4, \$16, " + HEX + r"\njal (func_[0-9A-F]+)\naddiu \$5, \$0, " + HEX + r"\n"
-        r"daddu \$4, \$16, \$0\njal (func_[0-9A-F]+)\ndaddu \$5, \$17, \$0\n"
+        r"addiu \$4, \$16, " + HEX + r"\njal ([A-Za-z_]\w*)\naddiu \$5, \$0, " + HEX + r"\n"
+        r"daddu \$4, \$16, \$0\njal ([A-Za-z_]\w*)\ndaddu \$5, \$17, \$0\n"
         r"ld \$16, 0x0\(\$29\)\nld \$17, 0x8\(\$29\)\nld \$31, 0x10\(\$29\)\njr \$31\n"
         r"addiu \$29, \$29, 0x20(?:\nnop)?",
         text,
@@ -176,7 +176,7 @@ def ctor_tail(name: str, ins: list[str]) -> str | None:
     text = "\n".join(i for i in ins if i != "nop")
     m = re.fullmatch(
         r"addiu \$29, \$29, -0x10\nsd \$16, 0x0\(\$29\)\nsd \$31, 0x8\(\$29\)\n"
-        r"jal (func_[0-9A-F]+)\ndaddu \$16, \$4, \$0\nlui \$3, %hi\((D_[0-9A-F]+)\)\n"
+        r"jal ([A-Za-z_]\w*)\ndaddu \$16, \$4, \$0\nlui \$3, %hi\((D_[0-9A-F]+)\)\n"
         r"daddu \$2, \$16, \$0\naddiu \$3, \$3, %lo\(D_[0-9A-F]+\)\nld \$31, 0x8\(\$29\)\n"
         r"sw \$3, " + HEX + r"\(\$16\)\nld \$16, 0x0\(\$29\)\njr \$31\naddiu \$29, \$29, 0x10",
         text,
@@ -211,7 +211,7 @@ def _arr_key(ins: list[str], base_jal: int) -> tuple[list[str], list[str]]:
         if m := re.search(r"%hi\((D_[0-9A-F]+)\)|%lo\((D_[0-9A-F]+)\)", line):
             names.append(m.group(1) or m.group(2))
             line = line.replace(m.group(1) or m.group(2), "VT")
-        if m := re.match(r"jal (func_[0-9A-F]+)", line):
+        if m := re.match(r"jal ([A-Za-z_]\w*)", line):
             jals += 1
             if jals == base_jal:
                 names.append(m.group(1))

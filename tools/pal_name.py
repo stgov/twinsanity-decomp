@@ -32,7 +32,18 @@ def main() -> int:
         key = sys.argv[1].lower()
         if key.startswith("0x"):
             key = f"{int(key, 16):#010x}"
-        found = [r for r in rows() if key in (r["ntsc_name"].lower(), r["ntsc_addr"].lower())]
+        found = [
+            r
+            for r in rows()
+            if key
+            in (
+                r["ntsc_name"].lower(),
+                r["ntsc_addr"].lower(),
+                # nombre antiguo func_XXXXXXXX de las funciones ya renombradas
+                f"func_{int(r['ntsc_addr'], 16):08x}",
+                r["pal_name"].lower(),
+            )
+        ]
     for r in found:
         print(
             f"{r['ntsc_name']} ({r['ntsc_addr']}, {r['size']} B) ~ {r['pal_name']} "

@@ -13,7 +13,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251298);
 extern char D_002F0008[];
 void func_00181590();
 
-void func_002512E0(void *self, int flags) {
+void Cond10_MeToFocusSqrDist_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -21,7 +21,7 @@ void func_002512E0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251310(void *self, int flags) {
+void Cond177_FocusInSameChunk_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -29,7 +29,7 @@ void func_00251310(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251340(void *self, int flags) {
+void Cond90_GroundBelowFocusPosition_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -37,7 +37,7 @@ void func_00251340(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251370(void *self, int flags) {
+void Cond168_ObstacleAhead_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -45,7 +45,7 @@ void func_00251370(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002513A0(void *self, int flags) {
+void Cond88_DistanceToTarget_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -53,7 +53,7 @@ void func_002513A0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002513D0(void *self, int flags) {
+void Cond89_FocusPositionDistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -61,7 +61,7 @@ void func_002513D0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251400(void *self, int flags) {
+void Cond141_FocusOffXAxisDistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -69,7 +69,7 @@ void func_00251400(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251430(void *self, int flags) {
+void Cond142_FocusHorizontalDistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -77,7 +77,7 @@ void func_00251430(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251460(void *self, int flags) {
+void Cond143_FocusOffForwardAxisDistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -85,7 +85,7 @@ void func_00251460(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251490(void *self, int flags) {
+void Cond144_AgentRef1OffXAxisDistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -93,7 +93,7 @@ void func_00251490(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002514C0(void *self, int flags) {
+void Cond145_AgentRef1HorizontalDistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -101,7 +101,7 @@ void func_002514C0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002514F0(void *self, int flags) {
+void Cond146_AgentRef1OffAxisDistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -109,7 +109,7 @@ void func_002514F0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251520(void *self, int flags) {
+void Cond157_UpVectorX_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -117,7 +117,7 @@ void func_00251520(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251550(void *self, int flags) {
+void Cond45_GotAnyFocus_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -125,7 +125,7 @@ void func_00251550(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251580(void *self, int flags) {
+void Cond77_GotAgentRef1_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -133,7 +133,7 @@ void func_00251580(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002515B0(void *self, int flags) {
+void Cond78_GotAgentRef2_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -141,7 +141,7 @@ void func_002515B0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002515E0(void *self, int flags) {
+void Cond82_HasFocusPosition_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -149,7 +149,7 @@ void func_002515E0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251610(void *self, int flags) {
+void Cond81_HasInstancePosition_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -157,7 +157,7 @@ void func_00251610(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251640(void *self, int flags) {
+void Cond46_FocusActorEquals_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -165,7 +165,7 @@ void func_00251640(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251670(void *self, int flags) {
+void Cond127_FocusObjectProp0Equals_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -173,7 +173,7 @@ void func_00251670(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002516A0(void *self, int flags) {
+void Cond79_AgentRef1ActorEquals_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -181,7 +181,7 @@ void func_002516A0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002516D0(void *self, int flags) {
+void Cond80_AgentRef2ActorEquals_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -189,7 +189,7 @@ void func_002516D0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251700(void *self, int flags) {
+void Cond63_FocusHasAttachment_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -197,7 +197,7 @@ void func_00251700(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251730(void *self, int flags) {
+void Cond66_FocusIsBusy_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -205,7 +205,7 @@ void func_00251730(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251760(void *self, int flags) {
+void Cond151_FocusFlag10_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -213,7 +213,7 @@ void func_00251760(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251790(void *self, int flags) {
+void Cond122_AgentRef1SpawnFlag_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -221,7 +221,7 @@ void func_00251790(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002517C0(void *self, int flags) {
+void Cond9_MeToInitPosSqrDist_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -229,7 +229,7 @@ void func_002517C0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_002517F0(void *self, int flags) {
+void Cond68_MeToCurrentKeySqrDist_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -237,7 +237,7 @@ void func_002517F0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251820(void *self, int flags) {
+void Cond70_SpeedTowardsNextKey_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -245,7 +245,7 @@ void func_00251820(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251850(void *self, int flags) {
+void Cond72_BoxAboveIsOverlapped_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -253,7 +253,7 @@ void func_00251850(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_00251880(void *self, int flags) {
+void Cond138_FocusToAgentRef1DistanceSquared_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
         func_00181590(self);
@@ -2084,7 +2084,7 @@ void func_00267CA0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00267CD0);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", UnloadCode);
 
 void func_00267D30(void *self, int flags) {
     *(void **)self = D_002F55D0;
@@ -3254,11 +3254,11 @@ void func_0026CAB8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026CAC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026CAF8);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", LoadAnimation);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026CCB0);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", LoadOgi);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026CE50);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", LoadCodeModel);
 
 extern char D_00304708[];
 
@@ -3408,7 +3408,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026D400);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026D558);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026D6C8);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", LoadInstance);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026D830);
 
@@ -3416,13 +3416,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026D998);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026DB00);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026DC68);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", LoadPath);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026DDE8);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", LoadTrigger);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026DF60);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", LoadCamera);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026E0D8);
+INCLUDE_ASM("asm/nonmatchings/cod/151170", LoadCollisionSurface);
 
 int func_0026E278(int **self) {
     int res = 0;
