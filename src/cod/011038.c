@@ -1550,7 +1550,7 @@ int func_0011EBC8(void) {
     return 18;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EBD0);
+int func_0011EBD0(char *a) { return (int)(*(long *)(a + 0xC0) >> 10) & 0x1f; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EBE8);
 

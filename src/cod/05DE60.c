@@ -42,7 +42,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E048);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E080);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E090);
+typedef int q __attribute__((mode(TI))); void func_0015E090(char *a, q *b) { *(q *)(a + 0x160) = *b; *(q *)(a + 0x150) = *b; }
 
 int func_0015E0A8(void) {
     return 0;
@@ -75,7 +75,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E1D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E220);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E2F8);
+void func_0015E2F8(float *a, float *b, float *c) { *b = a[24]; *c = a[25]; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E310);
 
@@ -86,7 +86,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E4B8);
 void func_0015E4D8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E4E0);
+void func_0015E4E0(char *a) { char *p = a + 0x2F0; *(long *)(p + 0x40) |= 0x10000; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E4F8);
 
@@ -117,7 +117,7 @@ void func_0015E9A0(long *p, int b) {
     p[4] = (p[4] & ~2L) | (v << 1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E9D8);
+void func_0015E9D8(int *a) { int t = a[2]; a[5] = 0; a[2] = 0; a[1] = t; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E9F0);
 
@@ -144,7 +144,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015EC60);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015ED50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015EE38);
+void func_0015EE38(char *a, int b, float x, float y, float z) { *(float *)(a + 0xC) = x; *(float *)(a + 0x10) = y; *(float *)(a + 0x14) = z; a[0x18] = b; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015EE50);
 

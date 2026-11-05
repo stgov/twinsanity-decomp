@@ -16,7 +16,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013FA30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013FAC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013FAC8);
+int func_0013FAC8(char *a) { return (*(int *)(*(char **)(a + 0x10) + 0x10) >> 10) & 1; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013FAE0);
 
@@ -148,9 +148,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140998);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001409E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140A40);
+void func_00140A40(char *a) { *(int *)(*(char **)(a + 0x10) + 0x14) |= 0x20; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140A58);
+void func_00140A58(char *a) { *(int *)(*(char **)(a + 0x10) + 0x14) &= ~0x20; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140A70);
 
@@ -187,7 +187,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140F08);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140F40);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140FA8);
+typedef int q __attribute__((mode(TI))); void func_00140FA8(char *a, q *b, q *c) { *(q *)(a + 0x80) = *b; *(q *)(a + 0x70) = *c; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140FC0);
 
