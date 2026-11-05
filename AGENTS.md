@@ -76,6 +76,18 @@ asm (checkpoint verde); luego se convierte función por función a C.
   `make check` + `make verify`, trailers `Agent-*`, tag `archive/<slug>`.
 - Detalles en `docs/WORKFLOW.md`.
 
+### Reclamos entre agentes (obligatorio antes de empezar)
+
+`build/functions.db` es por clon: sus reclamos no los ve nadie más. Para no pisarse hay una base
+**compartida solo de reclamos** en `/git-auxiliares/claims.db` (`tools/claims.py`):
+
+- Antes de empezar: `tools/claims.py list` y luego `tools/claims.py add <objetivo> --note "..."`.
+  El objetivo es `func_XXXXXXXX`, un rango `0xLO-0xHI` o `family:NOMBRE` (dtor, ctor2, vthunk...).
+  Si choca con otro agente, falla: elige otra cosa.
+- Los reclamos caducan a las 6 h (`--hours`); renuévalos con otro `add`.
+- Al terminar o abandonar: `tools/claims.py release --mine`.
+- El dueño es la rama git actual (`agent/<slug>`).
+
 ## Convenciones de código
 
 - **C**: dialecto C89 compatible con GCC 2.9x. Declaraciones al inicio del bloque,

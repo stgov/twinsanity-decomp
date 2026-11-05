@@ -12,8 +12,13 @@ propio contenedor** (compose con otro nombre de proyecto). Reparte el trabajo po
 dos agentes nunca editan el mismo `src/cod/*.c`. Los archivos compartidos
 (`config/*.yaml`, `include/`, `docs/PLAN.md`) los toca solo uno por tanda.
 
-`build/functions.db` es por clon: dos agentes pueden reclamar la misma función sin saberlo.
-Antes de empezar, mira qué ramas `agent/*` existen y qué archivos tocan.
+`build/functions.db` es por clon: sus reclamos no los ve el otro agente. Los reclamos compartidos
+viven en `/git-auxiliares/claims.db` y se gestionan con `tools/claims.py`:
+
+- Antes de empezar: `tools/claims.py list`, luego `tools/claims.py add <objetivo> --note "..."`
+  (`func_XXXXXXXX`, rango `0xLO-0xHI` o `family:NOMBRE`). Si choca, elige otro objetivo.
+- Los reclamos caducan a las 6 h; al terminar, `tools/claims.py release --mine`.
+- Dos agentes ya duplicaron 500 funciones por no ver esto: reclama familias y rangos completos.
 
 ## Ciclo
 
