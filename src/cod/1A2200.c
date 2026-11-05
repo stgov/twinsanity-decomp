@@ -287,7 +287,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AB5B8);
 void func_002AB628(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AB630);
+extern char D_00306810[];
+void func_002AC5A0();
+void *func_002AB630(char *self) {
+    func_002AC5A0(self);
+    *(void **)(self + 0x4) = D_00306810;
+    return self;
+}
 
 void func_002ACFE0();
 

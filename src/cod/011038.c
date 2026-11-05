@@ -200,7 +200,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C380);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C430);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C440);
+void func_00209188();
+void func_00207C10();
+void func_0011C440(char *self, int a) {
+    func_00209188(self + 0xc, 2);
+    func_00207C10(self, a);
+}
 
 int func_0011C488(void) {
     return 16;
@@ -626,11 +631,21 @@ void func_0011CF58(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CF78);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CF88);
+void func_00209188();
+void func_00207C10();
+void func_0011CF88(char *self, int a) {
+    func_00209188(self + 0x10, 2);
+    func_00207C10(self, a);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CFD0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CFE0);
+void func_00209188();
+void func_00207C10();
+void func_0011CFE0(char *self, int a) {
+    func_00209188(self + 0x10, 2);
+    func_00207C10(self, a);
+}
 
 int func_0011D028(void) {
     return 20;
@@ -656,7 +671,12 @@ int func_0011D078(void) {
     return 16;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D080);
+void func_00209188();
+void func_00207C10();
+void func_0011D080(char *self, int a) {
+    func_00209188(self + 0x10, 2);
+    func_00207C10(self, a);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D0C8);
 
@@ -788,7 +808,12 @@ int func_0011D328(void) {
     return 12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D330);
+void func_00209188();
+void func_00207C10();
+void func_0011D330(char *self, int a) {
+    func_00209188(self + 0xc, 2);
+    func_00207C10(self, a);
+}
 
 int func_0011D378(void) {
     return 20;
@@ -888,7 +913,12 @@ int func_0011D7B8(void) {
     return 16;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D7C0);
+void func_0023E618();
+void func_00207C10();
+void func_0011D7C0(char *self, int a) {
+    func_0023E618(self + 0xc, 2);
+    func_00207C10(self, a);
+}
 
 int func_0011D808(void) {
     return 84;
@@ -1048,7 +1078,12 @@ int func_0011DA70(int *p) {
     return 16;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DA80);
+void func_00209188();
+void func_00207C10();
+void func_0011DA80(char *self, int a) {
+    func_00209188(self + 0x10, 2);
+    func_00207C10(self, a);
+}
 
 int func_0011DAC8(void) {
     return 24;

@@ -1970,7 +1970,12 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223518);
 void func_00223548(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223550);
+void func_0023E8B0();
+void func_00207C10();
+void func_00223550(char *self, int a) {
+    func_0023E8B0(self + 0x10, 2);
+    func_00207C10(self, a);
+}
 
 int func_00223598(void) {
     return 128;
@@ -1986,7 +1991,12 @@ int func_002235C0(void) {
     return 12;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002235C8);
+void func_0023EB88();
+void func_00207C10();
+void func_002235C8(char *self, int a) {
+    func_0023EB88(self + 0xc, 2);
+    func_00207C10(self, a);
+}
 
 int func_00223610(void) {
     return 148;

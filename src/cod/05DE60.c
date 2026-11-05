@@ -1136,7 +1136,12 @@ void func_00179420(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00179450);
+extern char D_002F5158[];
+void func_00191DC8();
+void func_00179450(char *self) {
+    *(void **)(self + 0x14) = D_002F5158;
+    func_00191DC8(self);
+}
 
 int func_00179478(void) {
     return 36865;
@@ -1495,7 +1500,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C0C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C190);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C1F8);
+extern char D_002F4FC0[];
+void func_00251EF8();
+void *func_0017C1F8(char *self) {
+    func_00251EF8(self);
+    *(void **)(self + 0x1238) = D_002F4FC0;
+    return self;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C230);
 

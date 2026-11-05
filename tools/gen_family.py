@@ -125,7 +125,83 @@ def vbool(name: str, ins: list[str]) -> str | None:
     )
 
 
-FAMILIES = {"dtor": dtor, "ctor": ctor, "vthunk": vthunk, "vbool": vbool}
+def ctor2(name: str, ins: list[str]) -> str | None:
+    """f(self, a): F1(self + OFF, K); F2(self, a);  (constructor con subobjeto y base)."""
+    text = "\n".join(ins)
+    m = re.fullmatch(
+        r"addiu \$29, \$29, -0x20\nsd \$16, 0x0\(\$29\)\nsd \$17, 0x8\(\$29\)\n"
+        r"daddu \$16, \$4, \$0\ndaddu \$17, \$5, \$0\nsd \$31, 0x10\(\$29\)\n"
+        r"addiu \$4, \$16, " + HEX + r"\njal (func_[0-9A-F]+)\naddiu \$5, \$0, " + HEX + r"\n"
+        r"daddu \$4, \$16, \$0\njal (func_[0-9A-F]+)\ndaddu \$5, \$17, \$0\n"
+        r"ld \$16, 0x0\(\$29\)\nld \$17, 0x8\(\$29\)\nld \$31, 0x10\(\$29\)\njr \$31\n"
+        r"addiu \$29, \$29, 0x20(?:\nnop)?",
+        text,
+    )
+    if not m:
+        return None
+    off, callee1, const, callee2 = m.groups()
+    if callee1 in EXCLUDE_CALLEES or callee2 in EXCLUDE_CALLEES:
+        return None
+    return (
+        f"void {callee1}();\nvoid {callee2}();\n"
+        f"void {name}(char *self, int a) {{\n"
+        f"    {callee1}(self + {num(off):#x}, {num(const)});\n    {callee2}(self, a);\n}}"
+    )
+
+
+def vnull(name: str, ins: list[str]) -> str | None:
+    """Llamada virtual sobre un miembro, solo si el puntero no es nulo."""
+    text = "\n".join(i for i in ins if i != "nop")
+    m = re.fullmatch(
+        r"addiu \$29, \$29, -0x10\nsd \$31, 0x0\(\$29\)\nlw \$5, " + HEX + r"\(\$4\)\n"
+        r"beqz \$5, \.L\w+\nld \$31, 0x0\(\$29\)\nlw \$2, " + HEX + r"\(\$5\)\n"
+        r"lh \$4, " + HEX + r"\(\$2\)\nlw \$3, " + HEX + r"\(\$2\)\njalr \$3\n"
+        r"addu \$4, \$5, \$4\nld \$31, 0x0\(\$29\)\njr \$31\naddiu \$29, \$29, 0x10",
+        text,
+    )
+    if not m:
+        return None
+    obj, vt, adj, fn = (num(g) for g in m.groups())
+    return (
+        f"void {name}(char *self) {{\n"
+        f"    char *o = *(char **)(self + {obj:#x});\n    if (o) {{\n"
+        f"        char *vt = *(char **)(o + {vt:#x});\n"
+        f"        ((void (*)())*(void **)(vt + {fn:#x}))(o + *(short *)(vt + {adj:#x}));\n"
+        "    }\n}"
+    )
+
+
+def ctor_tail(name: str, ins: list[str]) -> str | None:
+    """f(self): BASE(self); *(void **)(self + OFF) = VT; return self;"""
+    text = "\n".join(i for i in ins if i != "nop")
+    m = re.fullmatch(
+        r"addiu \$29, \$29, -0x10\nsd \$16, 0x0\(\$29\)\nsd \$31, 0x8\(\$29\)\n"
+        r"jal (func_[0-9A-F]+)\ndaddu \$16, \$4, \$0\nlui \$3, %hi\((D_[0-9A-F]+)\)\n"
+        r"daddu \$2, \$16, \$0\naddiu \$3, \$3, %lo\(D_[0-9A-F]+\)\nld \$31, 0x8\(\$29\)\n"
+        r"sw \$3, " + HEX + r"\(\$16\)\nld \$16, 0x0\(\$29\)\njr \$31\naddiu \$29, \$29, 0x10",
+        text,
+    )
+    if not m:
+        return None
+    callee, sym, off = m.group(1), m.group(2), num(m.group(3))
+    if callee in EXCLUDE_CALLEES:
+        return None
+    return (
+        f"extern char {sym}[];\nvoid {callee}();\n"
+        f"void *{name}(char *self) {{\n    {callee}(self);\n"
+        f"    *(void **)(self + {off:#x}) = {sym};\n    return self;\n}}"
+    )
+
+
+FAMILIES = {
+    "dtor": dtor,
+    "ctor": ctor,
+    "vthunk": vthunk,
+    "vbool": vbool,
+    "ctor2": ctor2,
+    "vnull": vnull,
+    "ctor_tail": ctor_tail,
+}
 
 
 def main() -> None:
@@ -141,18 +217,27 @@ def main() -> None:
     # Índice nombre -> ruta (un solo recorrido: glob por función es lentísimo en el montaje).
     index = {Path(p).stem: p for p in glob.glob("asm/nonmatchings/cod/*/*.s")}
     # Funciones que otro C ya invoca sin argumentos (wrappers): definirlas con parámetros rompe.
-    called_bare: set[str] = set()
+    # El choque de aridad solo existe dentro de una misma unidad de compilación (archivo .c):
+    # se calcula por archivo, no global.
+    called_bare: dict[str, set[str]] = {}
+    defined_params: dict[str, set[str]] = {}
     for src in glob.glob("src/cod/*.c"):
         text = Path(src).read_text()
-        called_bare.update(re.findall(CALL_IN_BODY, text, re.M))
+        key = src.replace("\\", "/")
+        called_bare[key] = set(re.findall(CALL_IN_BODY, text, re.M))
         # Callees ya definidos con parámetros: llamarlos con otra aridad no compila.
-        EXCLUDE_CALLEES.update(re.findall(DEFINED_WITH_PARAMS, text, re.M))
+        defined_params[key] = set(re.findall(DEFINED_WITH_PARAMS, text, re.M))
     generated: dict[str, tuple[str, str, str]] = {}
     for (name,) in rows:
         found = index.get(name)
-        if not found or name in called_bare:
+        if not found:
             continue
         seg = found.split("/")[-2]
+        path = f"src/cod/{seg}.c"
+        if name in called_bare.get(path, ()):
+            continue
+        EXCLUDE_CALLEES.clear()
+        EXCLUDE_CALLEES.update(defined_params.get(path, ()))
         ins = instructions(found)
         for fam in chosen:
             code = FAMILIES[fam](name, ins)
@@ -160,12 +245,14 @@ def main() -> None:
                 generated[name] = (seg, fam, code)
                 break
     # Una función generada con parámetros no puede ser callee sin argumentos de otra generada.
-    for _, _, code in list(generated.values()):
-        called_bare.update(re.findall(CALL_IN_BODY, code, re.M))
+    for _, (seg, _, code) in list(generated.items()):
+        called_bare.setdefault(f"src/cod/{seg}.c", set()).update(
+            re.findall(CALL_IN_BODY, code, re.M)
+        )
     for name, (seg, fam, code) in generated.items():
-        if name in called_bare:
-            continue
         path = f"src/cod/{seg}.c"
+        if name in called_bare.get(path, ()):
+            continue
         text = files.get(path) or Path(path).read_text()
         old = f'INCLUDE_ASM("asm/nonmatchings/cod/{seg}", {name});'
         if old in text:
