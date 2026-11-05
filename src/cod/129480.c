@@ -40,7 +40,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/129480", func_002298B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_002298E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_002298F8);
+void func_0018C0B8();
+void func_002298F8(void) {
+    func_0018C0B8();
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00229918);
 

@@ -85,7 +85,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001404A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001404E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140510);
+void func_00140510(int *p) {
+    p[5] = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140518);
 
@@ -97,7 +99,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001406D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140748);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140770);
+void func_00141510();
+void func_00140770(void) {
+    func_00141510();
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140790);
 
@@ -125,7 +131,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140A58);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140A70);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140B50);
+void func_0013E0A0();
+void func_00140B50(void) {
+    func_0013E0A0();
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140B70);
 
@@ -161,14 +171,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141068);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001410A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001410D0);
+void func_00141838();
+void func_001410D0(void) {
+    func_00141838();
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001410F0);
 
 void func_00141128(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141130);
+void func_0013E0A0();
+void func_00141130(void) {
+    func_0013E0A0();
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141150);
 
@@ -227,7 +245,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141998);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001419C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141A28);
+void func_0013DEB0();
+void func_00141A28(void) {
+    func_0013DEB0();
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141A48);
 
@@ -247,7 +269,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141C28);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141C60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141C88);
+void func_001413E0();
+void func_00141C88(void) {
+    func_001413E0();
+    __asm__ volatile ("");
+}
 
 void func_00141CA8(void) {
 }
