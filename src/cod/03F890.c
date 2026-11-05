@@ -236,7 +236,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141278);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001412A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141320);
+void func_00280958();
+void func_00141320(void **self) {
+    char *p = (char *)*self;
+    func_00280958(*(void **)(p + 0xa0));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141340);
 

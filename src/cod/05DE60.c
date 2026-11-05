@@ -202,7 +202,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F480);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F500);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F5B8);
+void func_0015F5E0();
+void *func_0015F5B8(void *self) {
+    func_0015F5E0(self);
+    return self;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F5E0);
 
@@ -1078,7 +1082,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00178F58);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00179010);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00179078);
+void func_001A76B0();
+void func_00179078(char *self) {
+    func_001A76B0(self + 0x20);
+}
 
 void func_00179098(void *self, int flags) {
     *(void **)((char *)self + 0x14) = D_002F5370;
@@ -1490,11 +1497,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017BEB0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017BF88);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C060);
+void func_00259D58();
+void func_0017C060(char *self) {
+    func_00259D58(self + 0x5d0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C080);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C0A8);
+void func_00259E98();
+void func_0017C0A8(char *self) {
+    func_00259E98(self + 0x5d0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C0C8);
 
@@ -1528,9 +1541,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C380);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C448);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C478);
+void func_0017C478(char *self) {
+    register char *member __asm__("$6") = *(char **)(self + 0x4);
+    if (member != 0) {
+        char *vt = *(char **)(member + 0x14);
+        ((void (*)(char *))*(void **)(vt + 0x1c))(member + *(short *)(vt + 0x18));
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C4B0);
+void func_0017C4B0(char *self) {
+    register char *member __asm__("$8") = *(char **)(self + 0x4);
+    if (member != 0) {
+        char *vt = *(char **)(member + 0x14);
+        ((void (*)(char *))*(void **)(vt + 0x24))(member + *(short *)(vt + 0x20));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0017C4E8);
 

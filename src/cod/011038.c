@@ -1350,7 +1350,10 @@ void func_0011DF48(void) {
 void func_0011DF50(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DF58);
+void func_00121880();
+void func_0011DF58(char *self) {
+    func_00121880(self + 0x10);
+}
 
 void func_0011DF78(void) {
 }

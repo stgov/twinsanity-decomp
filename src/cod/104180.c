@@ -30,7 +30,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00204708);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00204720);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00204740);
+void func_00204790();
+void *func_00204740(void *self) {
+    func_00204790(self);
+    return self;
+}
 
 void func_00181590();
 
@@ -500,7 +504,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E538);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E5A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E640);
+void func_0020E690();
+void *func_0020E640(void *self) {
+    func_0020E690(self);
+    return self;
+}
 
 void func_0020E668(void *self, int flags) {
     if (flags & 1) {
@@ -511,7 +519,11 @@ void func_0020E668(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E690);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E700);
+void func_0020E750();
+void *func_0020E700(void *self) {
+    func_0020E750(self);
+    return self;
+}
 
 void func_0020E728(void *self, int flags) {
     if (flags & 1) {
@@ -588,7 +600,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020F020);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020F0E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020F0E8);
+void func_0020F138();
+void *func_0020F0E8(void *self) {
+    func_0020F138(self);
+    return self;
+}
 
 void func_0020F110(void *self, int flags) {
     if (flags & 1) {
@@ -603,7 +619,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020F1B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020F220);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020F228);
+void func_0020F278();
+void *func_0020F228(void *self) {
+    func_0020F278(self);
+    return self;
+}
 
 void func_0020F250(void *self, int flags) {
     if (flags & 1) {
