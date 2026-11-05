@@ -268,9 +268,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00160378);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001603A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00160470);
+struct F0470 { unsigned long pad0:4; unsigned long a:4; };
+void func_00160470(char *self) {
+    struct F0470 *f = (struct F0470 *)self;
+    f->a = 2;
+    *(unsigned long *)self = (*(unsigned long *)self & ~0xFUL) | 2;
+    *(char *)(*(int *)(*(int *)(self + 0x50) + 0x10) + 0x10) = 3;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001604B0);
+struct F04B0 { unsigned long p0:4; unsigned long a:4; unsigned long p1:1; unsigned long b9:1; unsigned long b10:1; };
+void func_001604B0(struct F04B0 *s, int b, float x, float y) {
+    s->a = 9;
+    s->b9 = 0;
+    s->b10 = b != 0;
+    ((float *)s)[0x58/4] = y;
+    ((int *)s)[2] = b;
+    ((float *)s)[0x54/4] = x;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001604F8);
 
