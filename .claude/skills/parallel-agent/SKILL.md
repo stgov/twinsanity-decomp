@@ -1,0 +1,39 @@
+---
+name: parallel-agent
+description: Trabajar como segundo agente en paralelo en el repo de Crash Twinsanity sin pisar al agente que ya está decompilando: clon y contenedor propios, ramas agent/*, push al remoto agent y promoción a main. Úsala cuando el usuario diga "otro agente", "en paralelo", "promueve", "sube los cambios" o cuando haya dos sesiones trabajando en el mismo proyecto.
+---
+
+# Segundo agente en paralelo
+
+## Aislamiento
+
+Un worktree de git no sirve entre host y contenedor. Cada agente necesita **su propio clon y su
+propio contenedor** (compose con otro nombre de proyecto). Reparte el trabajo por archivo/segmento:
+dos agentes nunca editan el mismo `src/cod/*.c`. Los archivos compartidos
+(`config/*.yaml`, `include/`, `docs/PLAN.md`) los toca solo uno por tanda.
+
+`build/functions.db` es por clon: dos agentes pueden reclamar la misma función sin saberlo.
+Antes de empezar, mira qué ramas `agent/*` existen y qué archivos tocan.
+
+## Ciclo
+
+1. `tools/agent_start.sh <slug>` → rama `agent/<slug>`; nunca commitees en `main`.
+2. Trabaja, `make verify` y `make check` en verde antes de cada commit.
+3. Commit atómico `tipo(ámbito): resumen` (hooks validan formato y bloquean `main`).
+4. `tools/agent_push.sh` (solo empuja `agent/*` al remoto `agent`).
+5. Promoción (la hace el humano o el usuario la autoriza): desde un clon **limpio en `main`**,
+   actualizado (`git fetch agent && git merge --ff-only agent/main`):
+   `tools/promote.sh agent/<slug> -m "..."` → squash, `make check`, `make verify`, tag
+   `archive/<slug>`, push a `agent main`.
+
+## Trampas encontradas
+
+- Si alguien ya promovió esa rama, `promote.sh` falla con "tag archive/... ya existe": descarta tu
+  commit duplicado y rebasa tu trabajo propio sobre el `main` nuevo.
+- Si el repo real está en la rama de otro agente, **no toques su árbol**: promueve desde tu clon y
+  deja que él rebase sobre el nuevo `main`. No avances su `main` con `git pull` si diverge.
+- No incluyas en tu promoción versiones propias de funciones que otro agente ya igualó.
+- El host (Git Bash) no tiene `python3`; ejecuta los scripts con `docker exec <contenedor>`.
+- Un contenedor nuevo puede faltar libs de 32 bits (`libc6:i386 libstdc++6:i386`) para el
+  compilador, y el permuter necesita `mips-linux-gnu-objdump` (symlink a `mipsel-linux-gnu-`).
+- En Git Bash usa `MSYS_NO_PATHCONV=1` si una ruta absoluta de Linux se reescribe.
