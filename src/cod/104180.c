@@ -382,7 +382,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209140);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209148);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209170);
+int *func_00209170(int *a, int b) {
+    *a = b << 3;
+    return a;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209180);
 

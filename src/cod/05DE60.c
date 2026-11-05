@@ -43,7 +43,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E010);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E048);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E080);
+typedef int quadword_15E080 __attribute__((mode(TI)));
+int func_0015E080(char *a, quadword_15E080 *b) {
+    *b = *(quadword_15E080 *)(a + 0x150);
+    return 1;
+}
 
 typedef int q __attribute__((mode(TI))); void func_0015E090(char *a, q *b) { *(q *)(a + 0x160) = *b; *(q *)(a + 0x150) = *b; }
 
@@ -149,9 +153,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015ED50);
 
 void func_0015EE38(char *a, int b, float x, float y, float z) { *(float *)(a + 0xC) = x; *(float *)(a + 0x10) = y; *(float *)(a + 0x14) = z; a[0x18] = b; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015EE50);
+typedef int quadword_15EE50 __attribute__((mode(TI)));
+void func_0015EE50(char *a, quadword_15EE50 *b, char c) {
+    quadword_15EE50 val = *b;
+    a[0x30] = c;
+    *(quadword_15EE50 *)(a + 0x20) = val;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015EE60);
+typedef int quadword_15EE60 __attribute__((mode(TI)));
+void func_0015EE60(char *a, quadword_15EE60 *b, char c) {
+    quadword_15EE60 val = *b;
+    a[0x90] = c;
+    *(quadword_15EE60 *)(a + 0x80) = val;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015EE70);
 
@@ -222,7 +236,10 @@ void func_0015F828(int *a, int b) { a[23] = b; a[20] = 2; }
 
 void func_0015F838(char *a, int b, float f) { *(float *)(a + 0x54) = f; *(int *)(a + 0x5C) = b; *(int *)(a + 0x50) = 3; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F850);
+void func_0015F850(int *a, int b) {
+    a[0x5C / 4] = b;
+    a[0x50 / 4] = 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015F860);
 
@@ -265,7 +282,10 @@ void func_0015FF20(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015FF48);
+void func_0015FF48(int *a) {
+    a[3] = 0;
+    a[0] = 0x40;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015FF58);
 
@@ -339,7 +359,11 @@ int func_00160720(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00160728);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00160760);
+typedef int quadword_160760 __attribute__((mode(TI)));
+int func_00160760(char *a, quadword_160760 *b) {
+    *b = *(quadword_160760 *)(a + 0x120);
+    return 1;
+}
 
 void func_00160770(void) {
 }
@@ -504,7 +528,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00161C40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00161C68);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00161CB8);
+int func_00161CB8(int *a, int *b) {
+    return a[1] - b[1];
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00161CC8);
 
@@ -727,11 +753,19 @@ void func_00166320(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00166328);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00166430);
+extern int D_003095C8;
+void func_0017BDD8(int);
+void func_00166430(void) {
+    func_0017BDD8(D_003095C8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00166450);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001664A0);
+extern int D_003095C8;
+void func_0017BEB0(int);
+void func_001664A0(void) {
+    func_0017BEB0(D_003095C8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001664C0);
 
@@ -741,7 +775,11 @@ void func_00166510(void) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00166530);
+extern int D_003095C8;
+void func_0017BF88(int);
+void func_00166530(void) {
+    func_0017BF88(D_003095C8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00166550);
 
@@ -1188,11 +1226,25 @@ int func_00179578(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00179580);
+void func_0018C060(int, int);
+void func_00179580(int a, int b, int c) {
+    func_0018C060(b, c - b);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001795A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001795A8);
+int func_001795A8(unsigned char *obj, int bit) {
+    int count = 0;
+    unsigned int i = 0;
+    int mask = 1 << bit;
+    unsigned char *p = obj + 0x34;
+    do {
+        if (*p & mask) count++;
+        p += 4;
+        i++;
+    } while (i < 16);
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001795E8);
 

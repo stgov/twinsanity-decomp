@@ -176,7 +176,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C008);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C030);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C098);
+typedef int quadword_11C098 __attribute__((mode(TI)));
+void *func_0011C098(quadword_11C098 *dst, const quadword_11C098 *src) {
+    *dst = *src;
+    return dst;
+}
 
 char *func_0011C0A8(char *a, int b) {
     return a + b * 16;
@@ -186,7 +190,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C0B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C118);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C258);
+void *func_0011C258(unsigned short *dst, const unsigned short *src) {
+    *dst = *src;
+    return dst;
+}
 
 void func_0011C268(unsigned short *p) {
     *p = 0xFFFF;
@@ -1428,7 +1435,9 @@ void func_0011E270(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E2A0);
+float func_0011E2A0(void) {
+    return 1.0f;
+}
 
 void func_0011E2B0(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
@@ -1458,7 +1467,9 @@ void func_0011E350(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E380);
+float func_0011E380(void) {
+    return 1.0f;
+}
 
 void func_0011E390(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;

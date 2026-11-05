@@ -218,7 +218,36 @@ int func_0018AF40(struct Object_18AF40 *dst, const struct Matrix4_18AF40 *src) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018AF90);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018AFA8);
+typedef int quadword_18AFA8 __attribute__((mode(TI)));
+void func_0018E620(void *, float *);
+char *func_0011C0A8(void *, int);
+
+struct Transform_18AFA8 {
+    char pad[0x40];
+    quadword_18AFA8 pos;
+    float rot[4];
+    unsigned long flags;
+};
+
+void func_0018AFA8(struct Transform_18AFA8 *self) {
+    if (self->flags & 2) {
+        float *v = self->rot;
+        float sq = v[0] * v[0] + v[1] * v[1] + v[2] * v[2] + v[3] * v[3];
+        float inv;
+        asm("nop\n\tnop\n\trsqrt.s %0, %1, %2" : "=f"(inv) : "f"(1.0f), "f"(sq));
+        v[0] *= inv;
+        v[1] *= inv;
+        v[2] *= inv;
+        v[3] *= inv;
+        func_0018E620(self, v);
+        self->flags &= ~2UL;
+    }
+    if ((self->flags & 1) == 1) {
+        char *dst = func_0011C0A8(self, 3);
+        *(quadword_18AFA8 *)dst = self->pos;
+        self->flags &= ~1UL;
+    }
+}
 
 extern char D_002F5978[];
 void func_00181590();
@@ -970,7 +999,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001918E8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001918F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191910);
+extern int D_003097C8;
+void func_00191910(void) {
+    D_003097C8++;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191920);
 

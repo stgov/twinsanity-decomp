@@ -1,6 +1,10 @@
 #include "common.h"
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251170);
+int *func_00251170(int *a) {
+    a[1] = 0;
+    a[0] = 0;
+    return a;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251180);
 
@@ -307,7 +311,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00252260);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002522A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00252378);
+short *func_00252378(short *a) {
+    a[1] = 0;
+    a[0] = 0;
+    return a;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00252388);
 
@@ -1065,7 +1073,10 @@ void func_00259CB8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00259CE8);
+void func_00259CE8(char *a, int idx, int val) {
+    a += (idx << 2);
+    *(int *)(a + 0x208) = val;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00259CF8);
 
@@ -1484,7 +1495,10 @@ int func_0025C1B8(void) {
     return 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025C1C0);
+int func_0025C1C0(int a, int b, int *c) {
+    *c = -1;
+    return 0;
+}
 
 int func_0025C1D0(void) {
     return 0;

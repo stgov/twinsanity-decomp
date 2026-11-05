@@ -66,7 +66,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011FF38);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011FF80);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011FFD0);
+float fabsf(float);
+float func_0011FFD0(float a, float b, float c, float d) {
+    return fabsf((b * a) / (c * 0.5f * d));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011FFF0);
 
@@ -1927,7 +1930,10 @@ void Cond640_SecondCharacterVehicleValue_Dtor(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CE48);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CE98);
+void func_00128CE8(int);
+void func_0012CE98(int a, int *b) {
+    func_00128CE8(*b);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CEB8);
 
