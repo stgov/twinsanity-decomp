@@ -89,7 +89,38 @@ extern int D_002E7AC8[]; void func_001E7D38(int i, int v) { D_002E7AC8[i] = v; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E7D50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E7DD0);
+extern short D_002E7A08[];
+extern short D_002E7A68[];
+extern int D_002E7AC8[];
+extern short D_00309BE0;
+extern short D_00309BE8;
+extern int D_0030A54C;
+extern int D_0030A554;
+extern int D_0030A558;
+int func_001E7E90(int, int);
+
+void func_001E7DD0(int ch, short l, short r) {
+    short *p;
+    short *q;
+    int idx, v;
+    short t;
+    D_002E7A08[ch] = l;
+    p = &D_002E7A68[ch];
+    *p = r;
+    if (D_002E7AC8[ch] == 0) {
+        (&D_0030A54C)[2] = l;
+        D_0030A558 = r;
+    } else {
+        idx = (D_002E7AC8[ch] >> 16) - 1;
+        v = func_001E7E90((&D_00309BE0)[idx], l);
+        q = &(&D_00309BE8)[idx];
+        t = *p;
+        /* El original guarda D_0030A554 con lui $at (no lo trata como dato pequeño) y gcc lo
+         * planifica como dos instrucciones; no se ha encontrado forma en C de reproducirlo. */
+        __asm__ volatile (".set noat\n\tlui $1,%%hi(D_0030A554)\n\tsw %0,%%lo(D_0030A554)($1)\n\t.set at" : : "r"(v) : "memory");
+        (&D_0030A554)[1] = func_001E7E90(*q, t);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E7E90);
 

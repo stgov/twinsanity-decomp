@@ -2228,7 +2228,53 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E3BF0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E3D60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E3E80);
+extern short D_002E7A08[];
+extern short D_002E7A68[];
+extern int D_002E7AC8[];
+extern short D_00309BE0;
+extern short D_00309BE8;
+extern int D_0030A54C;
+extern int D_0030A554;
+extern int D_0030A558;
+int func_001E7E90(int, int);
+
+static __inline__ void set_volume(int ch, short l, short r) {
+    short *p;
+    short *q;
+    int idx, v;
+    short t;
+    D_002E7A08[ch] = l;
+    p = &D_002E7A68[ch];
+    *p = r;
+    if (D_002E7AC8[ch] == 0) {
+        (&D_0030A54C)[2] = l;
+        D_0030A558 = r;
+    } else {
+        idx = (D_002E7AC8[ch] >> 16) - 1;
+        v = func_001E7E90((&D_00309BE0)[idx], l);
+        q = &(&D_00309BE8)[idx];
+        t = *p;
+        /* El original guarda D_0030A554 con lui $at (no lo trata como dato pequeño) y gcc lo
+         * planifica como dos instrucciones; no se ha encontrado forma en C de reproducirlo. */
+        __asm__ volatile (".set noat\n\tlui $1,%%hi(D_0030A554)\n\tsw %0,%%lo(D_0030A554)($1)\n\t.set at" : : "r"(v) : "memory");
+        (&D_0030A554)[1] = func_001E7E90(*q, t);
+    }
+}
+
+int func_001E3E80(short ch, short b, short c) {
+    if ((unsigned short)ch >= 0x30) {
+        return -1;
+    }
+    func_001E8268();
+    set_volume(ch, b, c);
+    cmd_begin(0x60);
+    cmd_push(ch);
+    cmd_push(D_0030A554);
+    cmd_push(D_0030A558);
+    func_001E13B0();
+    func_001E8270();
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4030);
 
