@@ -1136,7 +1136,11 @@ void func_00178DD0(void) {
 void func_00178DD8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00178DE0);
+void func_00178DE0(char *a) {
+    *(int *)(a + 4) = 0;
+    *(int *)(a + 8) = 0;
+    *(int *)(a + 0xC) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00178DF0);
 

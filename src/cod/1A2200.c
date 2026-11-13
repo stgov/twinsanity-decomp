@@ -194,7 +194,9 @@ void func_002A82D8(char *self) {
     func_002C71BC(self + 0x1bc);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A82F8);
+void func_002A82F8(char *a, float f) {
+    *(int *)(a + 0x44) = (int)(f * 255.0f);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8318);
 
@@ -212,7 +214,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8520);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8530);
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8540);
+int func_002A8540(char *a) {
+    return *(int *)(a + 0x54) << 10;
+}
 
 int func_002A8550(int *p) {
     return p[22];
@@ -225,7 +229,9 @@ void func_002A8590(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8598);
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8628);
+int func_002A8628(char *a) {
+    return *(int *)(a + 0x4C) << 10;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8638);
 
@@ -297,7 +303,7 @@ void func_002AB628(void) {
 }
 
 extern char D_00306810[];
-void func_002AC5A0();
+int *func_002AC5A0();
 void *func_002AB630(char *self) {
     func_002AC5A0(self);
     *(void **)(self + 0x4) = D_00306810;
@@ -403,7 +409,12 @@ void func_002AC590(void) {
 void func_002AC598(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AC5A0);
+extern char D_00306868[];
+int *func_002AC5A0(int *a, int b) {
+    a[0] = b;
+    a[1] = (int)D_00306868;
+    return a;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AC5B8);
 
@@ -431,11 +442,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ACA20);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ACA98);
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ACB10);
+int func_002ACB10(char *a, int b) {
+    int v = *(int *)(a + 0x10);
+    if (b) {
+        return v == 1 || v == 2;
+    }
+    return v == 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ACB30);
+int func_002ACB30(char *a, int b) {
+    int v = *(int *)(a + 0x10);
+    if (b) {
+        return v == 2 || v == 3;
+    }
+    return v == 3;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ACB50);
+int func_002ACB50(char *a, int b) {
+    int v = *(int *)(a + 0x10);
+    if (b) {
+        return v == 4 || v == 5;
+    }
+    return v == 4;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ACB70);
 

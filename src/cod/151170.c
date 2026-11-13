@@ -2327,9 +2327,23 @@ void func_00268BE8(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268C18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268C38);
+struct S_268C38 {
+    int a;
+    unsigned int pad : 4;
+    unsigned int f : 4;
+};
+int func_00268C38(int x, struct S_268C38 *s) {
+    return (unsigned int)s->f >= 2U;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268C50);
+struct S_268C50 {
+    int a;
+    unsigned int pad : 4;
+    unsigned int f : 4;
+};
+int func_00268C50(int x, struct S_268C50 *s) {
+    return s->f == 2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268C68);
 

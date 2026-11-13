@@ -425,3 +425,12 @@ LoadPath = 0x0026dc68; // type:func size:0x180
 LoadTrigger = 0x0026dde8; // type:func size:0x178
 LoadCamera = 0x0026df60; // type:func size:0x178
 LoadCollisionSurface = 0x0026e0d8; // type:func size:0x1a0
+// Inicios reales tras bytes muertos (addiu sp,+N; nop) entre funciones de 0CAC90
+func_001E1B80 = 0x001E1B80; // type:func
+func_001E1E10 = 0x001E1E10; // type:func
+func_001E2DB0 = 0x001E2DB0; // type:func
+func_001E3688 = 0x001E3688; // type:func
+func_001E69A8 = 0x001E69A8; // type:func
+func_001E73B0 = 0x001E73B0; // type:func
+func_001E74A8 = 0x001E74A8; // type:func
+func_001E76F8 = 0x001E76F8; // type:func

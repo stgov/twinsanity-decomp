@@ -421,7 +421,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0022A700);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0022A760);
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0022A7D0);
+float func_0022A7D0(int a, char *b) {
+    char *p = *(char **)(b + 0x124);
+    if (p) {
+        return *(float *)(p + 0x30);
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0022A7F0);
 

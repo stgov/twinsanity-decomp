@@ -91,6 +91,7 @@ def test_process_s_file_sym_offset_expansion(tmp_path: Path) -> None:
     s_file.write_text(
         """\ts.s\t$f2,D_0030A108+4
 \tsw\t$0,D_0030A488+4
+\tlw\t$4,D_00309B60+4
 """,
         encoding="utf-8",
     )
@@ -100,6 +101,8 @@ def test_process_s_file_sym_offset_expansion(tmp_path: Path) -> None:
 
     assert "\tlui\t$1, %hi(D_0030A108+4)\n\tswc1\t$f2, %lo(D_0030A108+4)($1)\n" in result
     assert "\tlui\t$1, %hi(D_0030A488+4)\n\tsw\t$0, %lo(D_0030A488+4)($1)\n" in result
+    # Las cargas enteras usan el registro destino como temporal (func_001E2B40).
+    assert "\tlui\t$4, %hi(D_00309B60+4)\n\tlw\t$4, %lo(D_00309B60+4)($4)\n" in result
 
 
 def test_process_s_file_include_expansion(tmp_path: Path) -> None:

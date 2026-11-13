@@ -174,6 +174,7 @@ int func_0018ADF0(float f) {
     return (int)f;
 }
 
+
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018AE00);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018AE30);
@@ -982,7 +983,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191770);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001917A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001917E0);
+
+struct Item_917E0 {
+    int flags;
+    int pad[2];
+};
+
+void func_001917E0(struct Item_917E0 *items) {
+    struct Item_917E0 *end = (struct Item_917E0 *)((char *)items + 0x60);
+    do {
+        items->flags |= 1;
+        items++;
+    } while (items < end);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191808);
 

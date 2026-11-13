@@ -52,7 +52,7 @@ if [ "$is_compile_only" -eq 1 ] && [ -n "$out_file" ]; then
     done
     if [ -x "$WIBO_BIN" ] && [ -f "$CC1_2953_BIN" ]; then
         LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${e_args[@]}"
-        "$WIBO_BIN" "$CC1_2953_BIN" -quiet -O2 -G8 -fopt-stack "$tmp_i" -o "$tmp_s"
+        "$WIBO_BIN" "$CC1_2953_BIN" -quiet -O2 -G8 -fopt-stack -mno-check-zero-division "$tmp_i" -o "$tmp_s"
     else
         LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${s_args[@]}"
     fi

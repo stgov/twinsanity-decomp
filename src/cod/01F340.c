@@ -910,7 +910,12 @@ void Cond569_AttachedContextFlag8_Dtor(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond518_AgentIsOnGround_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012A210);
+float func_0012A210(int a, char *b) {
+    if (~*(int *)(b + 0x134)) {
+        return 1.0f;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012A238);
 
@@ -2384,7 +2389,16 @@ void func_0013E988(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013E990);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013E9A0);
+
+void func_0013E9A0(int *arr) {
+    int *p = arr + 1;
+    unsigned int i = 0;
+    do {
+        *p++ = 0;
+        i++;
+    } while (i < 7);
+    *arr = 0;
+}
 
 int func_0013E9C8(void) {
     return 1;

@@ -21,6 +21,7 @@ LI_S_RE = re.compile(r"^\s*li\.s\s+(\$f\d+),\s*([0-9.eE+-]+)\s*$")
 SYM_OFFSET_MEM_RE = re.compile(
     r"^\s*(l\.s|s\.s|lwc1|swc1|lw|sw|lh|lhu|sh|lb|lbu|sb)\s+(\$\w+),\s*([A-Za-z_.$][A-Za-z0-9_.$]*\+\d+)\s*$"
 )
+INT_LOADS = {"lw", "lh", "lhu", "lb", "lbu"}
 LABEL_DEF_RE = re.compile(r"^(\$L\d+):\s*$")
 BRANCH_BACK_RE = re.compile(r"^\s*b[a-z0-9]*\s+(?:[^,]+,\s*)*(\$L\d+)\s*$")
 ADDIU_GPREL_RE = re.compile(
@@ -139,7 +140,9 @@ def process_s_file(s_path: Path) -> None:
         if m_sym_off:
             op, reg, expr = m_sym_off.groups()
             real_op = {"l.s": "lwc1", "s.s": "swc1"}.get(op, op)
-            out.append(f"\tlui\t$1, %hi({expr})\n\t{real_op}\t{reg}, %lo({expr})($1)\n")
+            # Como GAS: una carga entera usa su registro destino como temporal; stores y FP, $at.
+            tmp = reg if real_op in INT_LOADS and reg not in ("$0", "$zero") else "$1"
+            out.append(f"\tlui\t{tmp}, %hi({expr})\n\t{real_op}\t{reg}, %lo({expr})({tmp})\n")
             add_insns(2)
             prev_instr = real_op
             continue
