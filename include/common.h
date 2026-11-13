@@ -15,5 +15,7 @@ typedef long long s64;
 
 typedef float f32;
 typedef double f64;
+typedef int s128 __attribute__((mode(TI)));
+typedef unsigned int u128 __attribute__((mode(TI)));
 
 #endif /* COMMON_H */

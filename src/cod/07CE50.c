@@ -36,7 +36,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00180FB8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00180FE8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181048);
+int func_002C72D4();
+int func_002C9168();
+int func_00181048(int arg0, int arg1, int arg2) {
+    return func_002C9168(arg1, arg2, func_002C72D4(arg2)) == 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181090);
 
@@ -48,9 +52,28 @@ INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_001812F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181398);
 
-INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181400);
+extern int D_00309718;
+void func_00181400(void) {
+    switch (D_00309718) {
+    case 1:
+        D_00309718 = 2;
+        return;
+    case 4:
+        D_00309718 = 3;
+        return;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181438);
+void func_00181438(void) {
+    switch (D_00309718) {
+    case 2:
+        D_00309718 = 1;
+        return;
+    case 3:
+        D_00309718 = 4;
+        return;
+    }
+}
 
 
 void *memset(void *, int, unsigned int);
