@@ -14,7 +14,14 @@ si lo dice un script, nunca por inspección visual.
 1. Elige la función: `tools/next_function.sh` o por tamaño en `build/functions.db`
    (`tools/fn_db.py`). Las hojas de 36–100 B sin `jal` rinden más.
 2. Lee el asm con `grep -n`/`sed -n` en `asm/nonmatchings/cod/<seg>/<func>.s`. Nunca `cat` de `asm/`.
-3. Borrador: `tools/m2c_fn.sh func_X --valid-syntax`. m2c casi nunca coincide solo: sirve para
+3. **Antes de escribir C, busca vecinas ya igualadas**: `tools/asm_index.py query func_X`
+   (requiere `tools/asm_index.py build` tras cada `make build` + `fn_db.py import`; tarda ~5 s).
+   Lista las matched con asm más parecido (coseno TF-IDF sobre asm normalizado) e imprime el C
+   de las dos primeras. `← MISMA FORMA` = asm idéntico salvo inmediatos/saltos: copia su C
+   (y sus structs, en `archivo:línea`), renombra y prueba; suele salir a la primera.
+   Con score < 0.5 la vecina solo sirve como ejemplo de estilo (iteradores, vtables, bitfields).
+   `tools/asm_index.py twins func_X` lista las pendientes con su misma forma (familia por cerrar).
+   Borrador: `tools/m2c_fn.sh func_X --valid-syntax`. m2c casi nunca coincide solo: sirve para
    entender la lógica, hay que reescribirlo con tipos propios.
 4. Prueba rápida sin recompilar todo: `tools/fn_try.py try func_X archivo.c` (compara palabras
    ignorando reubicaciones y muestra el diff). Dentro del contenedor.

@@ -65,6 +65,7 @@ flowchart TD
 | Script | Descripción | Ejemplo de uso |
 |---|---|---|
 | `tools/next_function.sh` | Reclama la siguiente función pendiente (por defecto `size >= 8` en `src/`) | `tools/next_function.sh [--json]` |
+| `tools/asm_index.py query <func>` | Funciones ya igualadas con asm más parecido, con su C (`build` primero) | `tools/asm_index.py query func_0011B298` |
 | `tools/m2c_fn.sh <func>` | Genera borrador C usando `m2c` | `tools/m2c_fn.sh func_001014B8` |
 | `tools/diff_fn.sh <func>` | Muestra diff de ensamblado con resaltado | `tools/diff_fn.sh func_001014B8` |
 | `tools/permute_fn.sh <func>` | Configura y opcionalmente corre `decomp-permuter` | `tools/permute_fn.sh func_001014B8 --run` |
