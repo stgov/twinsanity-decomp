@@ -146,7 +146,76 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011AE48);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011AF50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B298);
+struct VtblEntry_11B298 {
+    short delta;
+    short index;
+    void *(*pfn)(void *);
+};
+struct Iter_11B298 {
+    struct VtblEntry_11B298 *vtbl;
+    int a;
+    int b;
+    int c;
+};
+struct Item_11B298 {
+    unsigned short type;
+    unsigned char sub;
+    unsigned char pad;
+    union {
+        int id;
+        float f;
+    } v;
+};
+struct Self_11B298 {
+    int a, b, c;
+    union {
+        struct {
+            unsigned short c;
+            unsigned short e;
+        } s;
+        struct {
+            unsigned int c : 16;
+            unsigned int b16 : 1;
+            unsigned int b17 : 1;
+        } bf;
+        int flags;
+        unsigned char byte_c;
+        float f0c;
+    } u;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+};
+extern char D_002EFF00[];
+void func_00208008();
+void func_00208068();
+int func_00208088();
+void func_002080A0();
+void func_0011B298(struct Self_11B298 *self) {
+    struct Iter_11B298 iter;
+    func_00208008(&iter);
+    func_00208068(&iter);
+    while (!func_00208088(&iter)) {
+        struct Item_11B298 *item = (struct Item_11B298 *)iter.vtbl[4].pfn(
+            (char *)&iter + iter.vtbl[4].delta
+        );
+        if (item->type == 0xFFFF) {
+            if (item->sub == 4) {
+                switch (item->v.id) {
+                case 0:
+                    self->u.flags |= 1;
+                    break;
+                case 1:
+                    self->u.flags &= ~1;
+                    break;
+                }
+            }
+        }
+        func_002080A0(&iter);
+    }
+    *(struct VtblEntry_11B298 * volatile *)&iter.vtbl = (struct VtblEntry_11B298 *)D_002EFF00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B360);
 

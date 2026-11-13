@@ -2340,7 +2340,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F6028);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F60A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F60F0);
+extern char D_002FBF60[];
+void func_001F60F0(void *self, int flags) {
+    *(void **)self = D_002FBF60;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 void func_001F6128(void) {
     func_001F5068(1, 0xFFFF);

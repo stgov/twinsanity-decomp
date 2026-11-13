@@ -210,7 +210,10 @@ int func_0018ADF0(float f) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018AE00);
+float func_0018AE00(float *v) {
+    return v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018AE30);
 
@@ -2405,7 +2408,11 @@ int func_0019F840(int arg0, int arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019F878);
+void func_0019F878(void *this, int flags) {
+    func_00203BA8(this);
+    if (flags & 1) func_00181590(this);
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019F8C8);
 

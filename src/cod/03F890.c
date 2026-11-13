@@ -194,11 +194,32 @@ s32 func_00140308(char *a0, f32 f0) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140338);
+s32 func_00140338(char *a0, f32 f0) {
+    unsigned long m = 1UL << 50;
+    unsigned long v = *(unsigned long *)(a0 + 0x18);
+    if (v & m) return 0;
+    *(f32 *)(a0 + 0x28) = f0;
+    *(unsigned long *)(a0 + 0x18) = v | m;
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140368);
+s32 func_00140368(char *a0, f32 f0) {
+    unsigned long m = 1UL << 51;
+    unsigned long v = *(unsigned long *)(a0 + 0x18);
+    if (v & m) return 0;
+    *(f32 *)(a0 + 0x2C) = f0;
+    *(unsigned long *)(a0 + 0x18) = v | m;
+    return 1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140398);
+s32 func_00140398(char *a0, f32 f0) {
+    unsigned long m = 1UL << 52;
+    unsigned long v = *(unsigned long *)(a0 + 0x18);
+    if (v & m) return 0;
+    *(f32 *)(a0 + 0x30) = f0;
+    *(unsigned long *)(a0 + 0x18) = v | m;
+    return 1;
+}
 
 extern char D_002F2500[];
 void *func_001413A8();

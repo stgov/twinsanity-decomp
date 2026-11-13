@@ -410,7 +410,15 @@ void func_00207B78(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207BA8);
+extern int D_002EFF00[];
+void func_00207BA8(void *self, int flags) {
+    *(void **)self = D_002EFF00;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 void func_00207BE0(int *self) { self[1] = 0; __asm__ volatile ("nop"); __asm__ volatile ("nop"); }
 
@@ -423,7 +431,23 @@ int func_00207BF8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207C00);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207C10);
+struct Vt_func_00207C10 { u8 pad[8]; s16 d; void (*fn)(void *, int); };
+struct Sub_func_00207C10 { u8 pad[8]; struct Vt_func_00207C10 *vt; };
+extern char D_002FCB90[];
+void func_00207C10(this, flags)
+    void *this;
+    int flags;
+{
+    struct Sub_func_00207C10 *sub;
+    *(void **)((char *)this + 8) = D_002FCB90;
+    sub = *(struct Sub_func_00207C10 **)((char *)this + 4);
+    if (sub != 0) {
+        sub->vt->fn((char *)sub + sub->vt->d, 0x3);
+    }
+    if (flags & 1) {
+        func_00181590(this);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00207C80);
 
@@ -3691,7 +3715,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228320);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002285C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002288D0);
+extern int D_0030A5B8;
+void func_002288D0(int arg0, int arg1) {
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        D_0030A5B8 = 0;
+    }
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 extern char D_002F0008[];
 
@@ -3960,4 +3990,11 @@ void func_00229418(void *self, int flags) {
 }
 
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00229448);
+void func_00229448(void *self, int flags) {
+    *(void **)((char *)self + 0x10) = D_002F0008;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");

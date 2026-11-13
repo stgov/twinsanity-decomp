@@ -2889,7 +2889,12 @@ void func_00263220(int **self) {
     ((int *)self)[2] = self[1][1] - 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00263238);
+int *func_00263238(int *dst, int *src) {
+    dst[1] = src[1];
+    dst[2] = src[2];
+    return dst;
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 void func_00263258(char *a0, char *a1) {
     char *obj = a1;
@@ -5366,7 +5371,18 @@ void *func_0026E5A8(void *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026E600);
+void func_0026E600(void *arg0, int arg1) {
+    int temp_4;
+    (*(u8 **)((char *)(arg0) + (0x50))) = D_003047F0;
+    temp_4 = (*(int *)((char *)(arg0) + (0x40)));
+    if (temp_4 != 0) {
+        func_001815F0(temp_4);
+    }
+    if (arg1 & 1) {
+        func_00181590(arg0);
+    }
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026E668);
 

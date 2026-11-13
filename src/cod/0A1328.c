@@ -1677,7 +1677,10 @@ short func_001ACA50(short *p) {
     return p[2];
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001ACA58);
+short func_001ACA58(char *self) {
+    return *(short *)(*(char **)(self + 0x8) + 0x4);
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 
 void func_001AC0C0();

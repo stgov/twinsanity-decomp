@@ -639,7 +639,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00287900);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00287958);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00287968);
+int func_00287968(int *p) {
+    return p[1];
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00287978);
 
@@ -878,7 +881,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_002906D0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00290B50);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00290F78);
+extern int D_0030A6E8;
+void func_00290F78(int arg0, int arg1) {
+    if ((arg1 == 0xFFFF) && (arg0 != 0)) {
+        D_0030A6E8 = 0;
+    }
+}
+__asm__(".set noreorder\nnop\nnop\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00290FA8);
 
