@@ -35,6 +35,9 @@ cd "$(git rev-parse --show-toplevel)"
 [ -z "$(git status --porcelain)" ] || die "el árbol de trabajo no está limpio"
 
 git fetch agent --tags
+if git rev-parse --verify -q refs/remotes/agent/main >/dev/null; then
+    git merge --ff-only -q refs/remotes/agent/main || die "main local divergió de agent/main"
+fi
 ref="refs/remotes/agent/agent/${slug}"
 git rev-parse --verify -q "${ref}" >/dev/null || die "no existe agent/agent/${slug} en el remote"
 
@@ -51,11 +54,17 @@ git merge --squash "${ref}"
 # La bitácora se queda solo en el repo de servicio.
 git rm -rqf --ignore-unmatch docs/agent-log
 
+if git diff --cached --name-only | grep -q '^config/'; then
+    make split
+fi
+
 make check
 verified="make check"
 if [ "${skip_verify}" -eq 0 ]; then
     make verify
     verified="make check, make verify"
+    uv run python tools/fn_db.py sync || true
+    uv run python tools/status.py >/dev/null || true
 else
     verified="make check (make verify OMITIDO)"
     echo "AVISO: --skip-verify; el criterio de match no fue comprobado." >&2
@@ -68,6 +77,6 @@ Agent-Commits: ${n_commits}
 Verified: ${verified}"
 trap - ERR
 
-git tag "archive/${slug}" "${tip}"
+git tag -f "archive/${slug}" "${tip}"
 git push agent "archive/${slug}" main
 echo "Promovido agent/${slug} -> main ($(git rev-parse --short HEAD)); archivado como archive/${slug}."

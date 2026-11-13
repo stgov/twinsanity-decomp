@@ -68,7 +68,10 @@ flowchart TD
 | `tools/asm_index.py query <func>` | Funciones ya igualadas con asm más parecido, con su C (`build` primero) | `tools/asm_index.py query func_0011B298` |
 | `tools/m2c_fn.sh <func>` | Genera borrador C usando `m2c` | `tools/m2c_fn.sh func_001014B8` |
 | `tools/diff_fn.sh <func>` | Muestra diff de ensamblado con resaltado | `tools/diff_fn.sh func_001014B8` |
-| `tools/permute_fn.sh <func>` | Configura y opcionalmente corre `decomp-permuter` | `tools/permute_fn.sh func_001014B8 --run` |
+| `tools/permute_fn.py <func>` | Configura y opcionalmente corre `decomp-permuter` | `uv run python tools/permute_fn.py func_001014B8 --src borrador.c --run --timeout 45` |
+| `tools/fn_db.py families` | Agrupa pendientes por `(tamaño, jals)` ordenadas por bytes totales | `uv run python tools/fn_db.py families --min-size 120 --max-size 800` |
+| `tools/fn_db.py sync` | Reconcilia `build/functions.db` contra `INCLUDE_ASM` reales en `src/` | `uv run python tools/fn_db.py sync` |
+| `tools/apply_batch.py <lote.json>` | Aplica candidatos en lote evitando `extern` duplicados y verifica `.o` + ROM | `uv run python tools/apply_batch.py lote.json` |
 | `tools/mark_done.sh <func>` | Marca la función como `matched` en `build/functions.db` | `tools/mark_done.sh func_001014B8` |
 | `tools/mark_stuck.sh <func> [nota]` | Marca como `stuck` con nota de lo probado | `tools/mark_stuck.sh func_001014D0 "residuo 4B"` |
 

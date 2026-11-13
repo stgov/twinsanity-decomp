@@ -310,7 +310,10 @@ def cmd_next(args: argparse.Namespace) -> int:
         query += " AND file LIKE ?"
         params.append(f"%{file_filter}%")
 
-    query += " ORDER BY size ASC, addr ASC LIMIT 1;"
+    if getattr(args, "order", "size-asc") == "size-desc":
+        query += " ORDER BY size DESC, addr ASC LIMIT 1;"
+    else:
+        query += " ORDER BY size ASC, addr ASC LIMIT 1;"
 
     with conn:
         row = conn.execute(query, params).fetchone()
@@ -500,6 +503,143 @@ def cmd_stats(args: argparse.Namespace) -> int:
     return 0
 
 
+def sync_functions(conn: sqlite3.Connection, src_dir: Path = SRC_DIR) -> tuple[int, int]:
+    """Reconcilia build/functions.db contra INCLUDE_ASM reales en src/."""
+    init_db(conn)
+    inc_re = re.compile(r'INCLUDE_ASM\s*\(\s*"([^"]+)"\s*,\s*([a-zA-Z0-9_]+)\s*\)')
+    active_nonmatching_names: set[str] = set()
+    if src_dir.is_dir():
+        for c_file in src_dir.rglob("*.c"):
+            for line in c_file.read_text(encoding="utf-8", errors="replace").splitlines():
+                m = inc_re.search(line)
+                if m:
+                    active_nonmatching_names.add(m.group(2))
+
+    rows = conn.execute(
+        "SELECT addr, name, status FROM functions WHERE file LIKE 'src/%'"
+    ).fetchall()
+
+    to_matched: list[int] = []
+    to_pending: list[int] = []
+    for row in rows:
+        in_asm = row["name"] in active_nonmatching_names
+        if not in_asm and row["status"] != "matched":
+            to_matched.append(row["addr"])
+        elif in_asm and row["status"] == "matched":
+            to_pending.append(row["addr"])
+
+    with conn:
+        for addr in to_matched:
+            conn.execute(
+                "UPDATE functions SET status = 'matched', claimed_by = NULL, claimed_at = NULL "
+                "WHERE addr = ?",
+                (addr,),
+            )
+        for addr in to_pending:
+            conn.execute("UPDATE functions SET status = 'pending' WHERE addr = ?", (addr,))
+
+    return len(to_matched), len(to_pending)
+
+
+def cmd_sync(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    matched_cnt, pending_cnt = sync_functions(conn, src_dir=SRC_DIR)
+    print(f"Sync completado: {matched_cnt} -> matched, {pending_cnt} -> pending.")
+    return 0
+
+
+def find_families(
+    conn: sqlite3.Connection,
+    min_size: int = 40,
+    max_size: int = 800,
+    limit: int = 20,
+    min_count: int = 2,
+    max_addr: str | None = None,
+    asm_dir: Path = ASM_DIR,
+) -> list[dict[str, Any]]:
+    init_db(conn)
+    query = (
+        "SELECT addr, name, size FROM functions "
+        "WHERE status = 'pending' AND file LIKE 'src/%' AND size >= ? AND size <= ?"
+    )
+    params: list[Any] = [min_size, max_size]
+    if max_addr is not None:
+        max_addr_val = int(max_addr, 0)
+        query += " AND addr < ?"
+        params.append(max_addr_val)
+    query += " ORDER BY addr ASC"
+
+    pending_rows = conn.execute(query, params).fetchall()
+    if not pending_rows:
+        return []
+
+    nonmatchings_dir = asm_dir / "nonmatchings"
+    search_root = nonmatchings_dir if nonmatchings_dir.is_dir() else asm_dir
+    s_map: dict[str, Path] = {}
+    if search_root.is_dir():
+        for s_file in search_root.rglob("*.s"):
+            s_map[s_file.stem] = s_file
+
+    jal_re = re.compile(r"\bjal\s+(\S+)")
+    groups: dict[tuple[int, tuple[str, ...]], list[str]] = {}
+    for row in pending_rows:
+        s_file = s_map.get(row["name"])
+        if s_file is None:
+            continue
+        txt = s_file.read_text(encoding="utf-8", errors="replace")
+        jals = tuple(jal_re.findall(txt))
+        key = (int(row["size"]), jals)
+        groups.setdefault(key, []).append(row["name"])
+
+    results: list[dict[str, Any]] = []
+    for (size, jals), members in groups.items():
+        if len(members) < min_count:
+            continue
+        results.append(
+            {
+                "count": len(members),
+                "size": size,
+                "total_bytes": len(members) * size,
+                "jals": list(jals),
+                "example": members[0],
+                "members": members,
+            }
+        )
+
+    results.sort(key=lambda g: (-g["total_bytes"], -g["count"], g["size"], g["example"]))
+    return results[:limit]
+
+
+def cmd_families(args: argparse.Namespace) -> int:
+    conn = get_db(args.db)
+    families = find_families(
+        conn,
+        min_size=args.min_size,
+        max_size=args.max_size,
+        limit=args.limit,
+        min_count=args.min_count,
+        max_addr=args.max_addr,
+        asm_dir=ASM_DIR,
+    )
+    if args.json:
+        print(json.dumps(families, indent=2))
+        return 0
+
+    if not families:
+        print("No se encontraron familias pendientes con los filtros dados.")
+        return 0
+
+    print(f"{'Cant':>4}  {'Tam':>5}  {'BytesTot':>8}  {'Ejemplo':<15}  Jals")
+    print("-" * 72)
+    for fam in families:
+        jals_str = ", ".join(fam["jals"]) if fam["jals"] else "(leaf)"
+        print(
+            f"{fam['count']:4d}  {fam['size']:5d}  {fam['total_bytes']:8d}  "
+            f"{fam['example']:<15}  {jals_str}"
+        )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -537,6 +677,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_next.add_argument("--all-sizes", action="store_true", help="Incluir funciones < 8 bytes")
     p_next.add_argument(
         "--all-files", action="store_true", help="Buscar en todos los archivos (no solo src/)"
+    )
+    p_next.add_argument(
+        "--order",
+        choices=("size-asc", "size-desc"),
+        default="size-asc",
+        help="Orden de selección (defecto: size-asc)",
     )
     p_next.add_argument("--no-claim", action="store_true", help="Solo consultar sin reclamar")
     p_next.add_argument("--json", action="store_true", help="Salida en formato JSON")
@@ -584,6 +730,24 @@ def build_parser() -> argparse.ArgumentParser:
     p_stats = subparsers.add_parser("stats", help="Muestra estadísticas de funciones")
     p_stats.add_argument("--json", action="store_true", help="Salida en formato JSON")
     p_stats.set_defaults(_handler=cmd_stats)
+
+    # sync
+    p_sync = subparsers.add_parser("sync", help="Reconcilia build/functions.db contra INCLUDE_ASM")
+    p_sync.set_defaults(_handler=cmd_sync)
+
+    # families
+    p_fam = subparsers.add_parser(
+        "families", help="Agrupa funciones pendientes por (tamaño, jals) ordenadas por bytes"
+    )
+    p_fam.add_argument("--min-size", type=int, default=40, help="Tamaño mínimo (defecto: 40)")
+    p_fam.add_argument("--max-size", type=int, default=800, help="Tamaño máximo (defecto: 800)")
+    p_fam.add_argument("--limit", type=int, default=20, help="Máximo de grupos (defecto: 20)")
+    p_fam.add_argument("--min-count", type=int, default=2, help="Mínimo de funciones (defecto: 2)")
+    p_fam.add_argument(
+        "--max-addr", type=str, help="Dirección límite superior en hex (p. ej. 0x2b0000)"
+    )
+    p_fam.add_argument("--json", action="store_true", help="Salida en formato JSON")
+    p_fam.set_defaults(_handler=cmd_families)
 
     return parser
 

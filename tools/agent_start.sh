@@ -17,6 +17,8 @@ if [ -n "$(git status --porcelain)" ]; then
 fi
 
 git switch main
+git fetch agent --tags -q || true
+git merge --ff-only -q refs/remotes/agent/main 2>/dev/null || true
 git switch -c "${branch}"
 
 mkdir -p docs/agent-log

@@ -18,7 +18,21 @@ from pathlib import Path
 def extract_function_asm(func_name: str) -> tuple[str, Path]:
     """Busca y extrae el bloque de ensamblado de la función en asm/."""
     asm_dir = Path("asm")
-    for s_file in asm_dir.rglob("*.s"):
+    direct_candidates = list(asm_dir.glob(f"nonmatchings/*/*/{func_name}.s")) + list(
+        asm_dir.glob(f"*/*/{func_name}.s")
+    )
+    seen: set[Path] = set()
+    candidates: list[Path] = []
+    for path in direct_candidates:
+        if path not in seen:
+            seen.add(path)
+            candidates.append(path)
+    for path in asm_dir.rglob("*.s"):
+        if path not in seen:
+            seen.add(path)
+            candidates.append(path)
+
+    for s_file in candidates:
         try:
             content = s_file.read_text(encoding="utf-8", errors="replace")
         except Exception:

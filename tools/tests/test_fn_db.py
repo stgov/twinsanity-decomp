@@ -10,12 +10,14 @@ import pytest
 from tools.fn_db import (
     cmd_claim,
     cmd_done,
+    cmd_families,
     cmd_init,
     cmd_next,
     cmd_release,
     cmd_skip,
     cmd_stats,
     cmd_stuck,
+    cmd_sync,
     get_db,
     init_db,
     is_claim_expired,
@@ -205,3 +207,93 @@ def test_cmd_stats(test_db: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert data["total_functions"] == 5
     assert data["by_status"]["matched"]["count"] == 1
     assert data["by_status"]["pending"]["count"] == 4
+
+
+def test_cmd_next_order_desc(test_db: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    args = argparse.Namespace(
+        db=test_db,
+        timeout=30,
+        claim_by=None,
+        no_claim=True,
+        min_size=8,
+        all_sizes=False,
+        max_size=None,
+        file="src/",
+        all_files=False,
+        order="size-desc",
+        json=True,
+    )
+    assert cmd_next(args) == 0
+    data = json.loads(capsys.readouterr().out)
+    assert data["name"] == "func_00100010"
+    assert data["size"] == 32
+
+
+def test_cmd_sync(test_db: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import tools.fn_db as fn_db_mod
+
+    src_dir = tmp_path / "src"
+    (src_dir / "cod").mkdir(parents=True)
+    # func_00100000 ya no tiene INCLUDE_ASM (debe pasar a matched);
+    # func_00100010 conserva INCLUDE_ASM (sigue pending);
+    # func_00100080 vuelve a tener INCLUDE_ASM (debe volver a pending).
+    (src_dir / "cod" / "000100.c").write_text(
+        'INCLUDE_ASM("asm/nonmatchings/cod/000100", func_00100010);\n'
+        'INCLUDE_ASM("asm/nonmatchings/cod/000100", func_00100080);\n',
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(fn_db_mod, "SRC_DIR", src_dir)
+
+    assert cmd_sync(argparse.Namespace(db=test_db)) == 0
+    conn = get_db(test_db)
+    assert resolve_func(conn, "func_00100000")["status"] == "matched"
+    assert resolve_func(conn, "func_00100010")["status"] == "pending"
+    assert resolve_func(conn, "func_00100080")["status"] == "pending"
+    conn.close()
+
+
+def test_cmd_families(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    import tools.fn_db as fn_db_mod
+
+    db_path = tmp_path / "fam.db"
+    conn = get_db(db_path)
+    init_db(conn)
+    rows = [
+        (0x00101000, "func_00101000", 80, "src/cod/000100.c", "pending"),
+        (0x00101050, "func_00101050", 80, "src/cod/000100.c", "pending"),
+        (0x001010A0, "func_001010A0", 120, "src/cod/000100.c", "pending"),
+        (0x002C0000, "func_002C0000", 80, "src/cod/000100.c", "pending"),
+    ]
+    with conn:
+        conn.executemany(
+            "INSERT INTO functions (addr, name, size, file, status) VALUES (?, ?, ?, ?, ?)",
+            rows,
+        )
+    conn.close()
+
+    asm_dir = tmp_path / "asm"
+    nm_dir = asm_dir / "nonmatchings" / "cod" / "000100"
+    nm_dir.mkdir(parents=True)
+    for name in ("func_00101000", "func_00101050", "func_002C0000"):
+        (nm_dir / f"{name}.s").write_text("    jal func_00181560\n", encoding="utf-8")
+    (nm_dir / "func_001010A0.s").write_text("    jr $31\n", encoding="utf-8")
+    monkeypatch.setattr(fn_db_mod, "ASM_DIR", asm_dir)
+
+    args = argparse.Namespace(
+        db=db_path,
+        min_size=40,
+        max_size=200,
+        limit=10,
+        min_count=2,
+        max_addr="0x2b0000",
+        json=True,
+    )
+    assert cmd_families(args) == 0
+    fams = json.loads(capsys.readouterr().out)
+    assert len(fams) == 1
+    assert fams[0]["count"] == 2
+    assert fams[0]["total_bytes"] == 160
+    assert fams[0]["jals"] == ["func_00181560"]
+    assert fams[0]["members"] == ["func_00101000", "func_00101050"]

@@ -32,21 +32,21 @@ description: >-
 
 ## Using `decomp-permuter` on Stuck Functions
 
-1. Either export the scratch from `decomp.me` (`Export to permuter`) or create a local permuter directory with:
-   - `target.s` (the function's assembly)
-   - `base.c` (best current C attempt + `PERM_RANDOMIZE(...)` / `PERM_GENERAL(...)` markers)
-   - `compile.sh` invoking `tools/ee-gcc -c -O2 -G8`
-2. Run `permuter.py` with multiple threads inside the devcontainer to search instruction/expression permutations.
-3. For repeated families, once one representative matches, generalize the winning C pattern and sweep all sibling functions locally with `tools/fn_try.py`.
+1. Either export the scratch from `decomp.me` (`Export to permuter`) or run directly in the devcontainer from your best C draft:
+   ```bash
+   uv run python tools/permute_fn.py <func> --src <borrador.c> --run -j 16 --timeout 45
+   ```
+   `tools/permute_fn.py` generates `target.o`, `settings.toml`, `compile.sh` (`-O2 -G8 -fopt-stack`), and `base.c`, verifies `--debug`, and launches `tools/decomp-permuter/permuter.py` (patched for `mipsel-linux-gnu-objdump -drz`).
+2. For repeated families, once one representative matches, generalize the winning C pattern and sweep all sibling functions locally with `tools/fn_try.py` + `tools/apply_batch.py <lote.json>`.
 
 ## Landing & Verification (Required)
 
 After bringing a match back from `decomp.me` or `decomp-permuter`:
 
-1. Insert the function into `src/cod/<unit>.c`, hoisting/reusing any existing `extern` or `struct` declarations in that file to avoid `conflicting types`.
-2. Verify the exact ROM build:
+1. Apply single functions or batches via `uv run python tools/apply_batch.py <lote.json>` (automatically strips duplicate `extern` declarations, checks `ninja <.o>`, runs `make build verify`, and updates `build/functions.db`), or insert manually into `src/cod/<unit>.c` reusing existing `extern`/`struct` declarations.
+2. Confirm:
    ```bash
    make build verify
    ```
    Confirm `OK: 87610adfac9955e5987c611083e4db4a7d0a9738 (SLUS_209.09.rom)`.
-3. Update `build/functions.db` (`status='matched'`) and run `make check` before committing.
+3. Run `make check` before committing.
