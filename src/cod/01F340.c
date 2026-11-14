@@ -624,7 +624,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001219F8);
 void func_00121A50(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00121A58);
+void *func_00192118(int, int);
+void func_00196520();
+static inline unsigned long get_b_121A58(void *p) {
+    unsigned long x = *(int *)((char *)p + 4);
+    return (x >> 2) & 1;
+}
+void func_00121A58(void *a0) {
+    void *s = **(void ***)((char *)a0 + 4);
+    if (!get_b_121A58(s)) {
+        void *r = func_00192118(*(int *)((char *)a0 + 0x670) + 0xD4, 6);
+        void *p;
+        void *vt;
+        if (r != 0) {
+            func_00196520(r, s, 0, 1, 0);
+        }
+        p = **(void ***)((char *)a0 + 4);
+        vt = *(void **)((char *)p + 0xA4);
+        (*(void (**)(void *))((char *)vt + 0x24))((char *)p + *(short *)((char *)vt + 0x20));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00121AE8);
 
@@ -1616,7 +1635,23 @@ void Cond569_AttachedContextFlag8_Dtor(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond518_AgentIsOnGround_Check);
+void *func_00172338();
+static inline unsigned long get_b_cond518(void *p) {
+    unsigned long x = *(int *)p;
+    return (x >> 3) & 1;
+}
+float Cond518_AgentIsOnGround_Check(int a0, void **a1) {
+    float var_f0;
+    void *r = func_00172338(*a1);
+    if (r != 0) {
+        void *p = *(void **)((char *)*(void **)((char *)r + 0x18) + 0xC);
+        var_f0 = 1.0f;
+        if (!get_b_cond518(p)) {
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
 float func_0012A210(int a, char *b) {
     if (~*(int *)(b + 0x134)) {
@@ -1925,15 +1960,104 @@ float Cond583_SubPathPointFlag0_Check(int arg0, void *arg1) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AE88);
+void *func_00253588();
+static inline unsigned long get_f_12AE88(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 1) & 1;
+}
+float func_0012AE88(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    if (var_2 != 0 && (var_f0 = 1.0f, get_f_12AE88(var_2))) {
+        return var_f0;
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AEE0);
+void *func_00253588();
+static inline unsigned long get_f_func_0012AEE0(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 5) & 1;
+}
+float func_0012AEE0(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_func_0012AEE0(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AF30);
+void *func_00253588();
+static inline unsigned long get_f_func_0012AF30(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 4) & 1;
+}
+float func_0012AF30(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_func_0012AF30(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AF80);
+void *func_00253588();
+static inline unsigned long get_f_func_0012AF80(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 6) & 1;
+}
+float func_0012AF80(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_func_0012AF80(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012AFD0);
+void *func_00253588();
+static inline unsigned long get_f_func_0012AFD0(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 2) & 1;
+}
+float func_0012AFD0(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_func_0012AFD0(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 void *func_00253588();
 float func_0012B020(int arg0, void *arg1) {
@@ -1951,31 +2075,270 @@ float func_0012B020(int arg0, void *arg1) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond603_SubPathPreviousPointFlag5_Check);
+void *func_00253588();
+static inline unsigned long get_f_Cond603_SubPathPreviousPointFlag5_Check(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 5) & 1;
+}
+static inline unsigned char prev_idx_Cond603_SubPathPreviousPointFlag5_Check(void *t) {
+    unsigned char idx = *(unsigned char *)((char *)t + 0x3C) - 1;
+    return (idx == 0xFF) ? 0 : idx;
+}
+float Cond603_SubPathPreviousPointFlag5_Check(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, prev_idx_Cond603_SubPathPreviousPointFlag5_Check(temp_2)));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_Cond603_SubPathPreviousPointFlag5_Check(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond604_SubPathPreviousPointFlag4_Check);
+void *func_00253588();
+static inline unsigned long get_f_Cond604_SubPathPreviousPointFlag4_Check(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 4) & 1;
+}
+static inline unsigned char prev_idx_Cond604_SubPathPreviousPointFlag4_Check(void *t) {
+    unsigned char idx = *(unsigned char *)((char *)t + 0x3C) - 1;
+    return (idx == 0xFF) ? 0 : idx;
+}
+float Cond604_SubPathPreviousPointFlag4_Check(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, prev_idx_Cond604_SubPathPreviousPointFlag4_Check(temp_2)));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_Cond604_SubPathPreviousPointFlag4_Check(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond605_SubPathPreviousPointFlag6_Check);
+void *func_00253588();
+static inline unsigned long get_f_Cond605_SubPathPreviousPointFlag6_Check(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 6) & 1;
+}
+static inline unsigned char prev_idx_Cond605_SubPathPreviousPointFlag6_Check(void *t) {
+    unsigned char idx = *(unsigned char *)((char *)t + 0x3C) - 1;
+    return (idx == 0xFF) ? 0 : idx;
+}
+float Cond605_SubPathPreviousPointFlag6_Check(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, prev_idx_Cond605_SubPathPreviousPointFlag6_Check(temp_2)));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_Cond605_SubPathPreviousPointFlag6_Check(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond613_SubPathPreviousPointFlag2_Check);
+void *func_00253588();
+static inline unsigned long get_f_Cond613_SubPathPreviousPointFlag2_Check(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 2) & 1;
+}
+static inline unsigned char prev_idx_Cond613_SubPathPreviousPointFlag2_Check(void *t) {
+    unsigned char idx = *(unsigned char *)((char *)t + 0x3C) - 1;
+    return (idx == 0xFF) ? 0 : idx;
+}
+float Cond613_SubPathPreviousPointFlag2_Check(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, prev_idx_Cond613_SubPathPreviousPointFlag2_Check(temp_2)));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_Cond613_SubPathPreviousPointFlag2_Check(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond606_SubPathPointFlag5b_Check);
+void *func_00253588();
+static inline unsigned long get_f_Cond606_SubPathPointFlag5b_Check(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 5) & 1;
+}
+float Cond606_SubPathPointFlag5b_Check(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_Cond606_SubPathPointFlag5b_Check(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond607_SubPathPointFlag4b_Check);
+void *func_00253588();
+static inline unsigned long get_f_Cond607_SubPathPointFlag4b_Check(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 4) & 1;
+}
+float Cond607_SubPathPointFlag4b_Check(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_Cond607_SubPathPointFlag4b_Check(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond608_SubPathPointFlag6b_Check);
+void *func_00253588();
+static inline unsigned long get_f_Cond608_SubPathPointFlag6b_Check(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 6) & 1;
+}
+float Cond608_SubPathPointFlag6b_Check(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_Cond608_SubPathPointFlag6b_Check(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond614_SubPathPointFlag2b_Check);
+void *func_00253588();
+static inline unsigned long get_f_Cond614_SubPathPointFlag2b_Check(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 0x1C);
+    return (x >> 2) & 1;
+}
+float Cond614_SubPathPointFlag2b_Check(int arg0, void *arg1) {
+    float var_f0;
+    int temp_4;
+    void *temp_2;
+    void *var_2;
+    temp_2 = (*(void **)((char *)(arg1) + (0x124)));
+    temp_4 = (*(int *)((char *)(temp_2) + (0x34)));
+    var_2 = (temp_4 == 0) ? (0) : (func_00253588(temp_4, (*(unsigned char *)((char *)(temp_2) + (0x3C)))));
+    var_f0 = 0.0f;
+    if (var_2 != 0 && get_f_Cond614_SubPathPointFlag2b_Check(var_2)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond548_EdgeNeedsFlying_Check);
+static inline unsigned long get_f_cond548(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 4);
+    return (x >> 5) & 1;
+}
+float Cond548_EdgeNeedsFlying_Check(int a0, void *a1) {
+    float var_f0;
+    void *p = *(void **)((char *)*(void **)((char *)a1 + 0x124) + 0x38);
+    if (p != 0 && (var_f0 = 1.0f, get_f_cond548(p))) {
+        return var_f0;
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B368);
+static inline unsigned long get_b1_func_0012B368(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x40)) >> 3;
+    return c & 1;
+}
+static inline unsigned long get_b2_func_0012B368(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 4);
+    return (x >> 2) & 1;
+}
+float func_0012B368(int arg0, void *arg1) {
+    float var_f0;
+    void *t = *(void **)((char *)arg1 + 0x124);
+    if (*(int *)((char *)t + 0x34) != 0 && !get_b1_func_0012B368(t)) {
+        void *p = *(void **)((char *)t + 0x38);
+        if (p != 0 && (var_f0 = 1.0f, get_b2_func_0012B368(p))) {
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B3C8);
+static inline unsigned long get_b1_func_0012B3C8(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x40)) >> 3;
+    return c & 1;
+}
+static inline unsigned long get_b2_func_0012B3C8(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 4);
+    return (x >> 3) & 1;
+}
+float func_0012B3C8(int arg0, void *arg1) {
+    float var_f0;
+    void *t = *(void **)((char *)arg1 + 0x124);
+    if (*(int *)((char *)t + 0x34) != 0 && !get_b1_func_0012B3C8(t)) {
+        void *p = *(void **)((char *)t + 0x38);
+        if (p != 0 && (var_f0 = 1.0f, get_b2_func_0012B3C8(p))) {
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012B428);
+static inline unsigned long get_b1_func_0012B428(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x40)) >> 3;
+    return c & 1;
+}
+static inline unsigned long get_b2_func_0012B428(void *p) {
+    unsigned long x = *(unsigned short *)((char *)p + 4);
+    return (x >> 4) & 1;
+}
+float func_0012B428(int arg0, void *arg1) {
+    float var_f0;
+    void *t = *(void **)((char *)arg1 + 0x124);
+    if (*(int *)((char *)t + 0x34) != 0 && !get_b1_func_0012B428(t)) {
+        void *p = *(void **)((char *)t + 0x38);
+        if (p != 0 && (var_f0 = 1.0f, get_b2_func_0012B428(p))) {
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", Cond602_PathSegmentFlag0_Check);
+static inline unsigned long get_b1_cond602(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x40)) >> 3;
+    return c & 1;
+}
+float Cond602_PathSegmentFlag0_Check(int arg0, void *arg1) {
+    float var_f0;
+    void *t = *(void **)((char *)arg1 + 0x124);
+    if (*(int *)((char *)t + 0x34) != 0 && !get_b1_cond602(t)) {
+        void *p = *(void **)((char *)t + 0x38);
+        if (p != 0 && (var_f0 = 1.0f, (*(unsigned char *)((char *)p + 5) & 1))) {
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
 void Cond540_MeFacingPlayer_Dtor(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
@@ -2511,11 +2874,44 @@ float func_0012C208(void) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C238);
+extern void *D_00309580;
+static inline unsigned long get_f_func_0012C238(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 42;
+    return c & 1;
+}
+float func_0012C238(int arg0, void *arg1) {
+    float var_f0 = 0.0f;
+    if (get_f_func_0012C238(D_00309580)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C268);
+extern void *D_00309580;
+static inline unsigned long get_f_func_0012C268(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 43;
+    return c & 1;
+}
+float func_0012C268(int arg0, void *arg1) {
+    float var_f0 = 0.0f;
+    if (get_f_func_0012C268(D_00309580)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C298);
+extern void *D_00309580;
+static inline unsigned long get_f_func_0012C298(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 42;
+    return c & 1;
+}
+float func_0012C298(int arg0, void *arg1) {
+    float var_f0 = 0.0f;
+    if (get_f_func_0012C298(D_00309580)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 extern void *D_00309580;
 float func_0012C2C8(void) {
@@ -2527,15 +2923,60 @@ float func_0012C2C8(void) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C2F8);
+extern void *D_00309580;
+static inline unsigned long get_b1_12C2F8(unsigned long x) {
+    unsigned char c = x >> 53;
+    return c & 1;
+}
+static inline unsigned long get_b2_12C2F8(unsigned long x) {
+    unsigned char c = x >> 54;
+    return c & 1;
+}
+float func_0012C2F8(void) {
+    unsigned long x = *(unsigned long *)((char *)D_00309580 + 0x18);
+    if (get_b1_12C2F8(x) || get_b2_12C2F8(x)) {
+        return 1.0f;
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C340);
+void *func_00192118(int, int);
+static inline unsigned long get_b_func_0012C340(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 54;
+    return c & 1;
+}
+float func_0012C340(int a0, int *a1) {
+    float var_f0;
+    void *r = func_00192118(*a1 + 0xD4, 0xC);
+    void *p = *(void **)((char *)*(void **)((char *)r + 0x18) + 0x10);
+    var_f0 = 0.0f;
+    if (get_b_func_0012C340(p)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C390);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C3C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C450);
+extern void *D_00309580;
+static inline unsigned long get_b_func_0012C450(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 37;
+    return c & 1;
+}
+float func_0012C450(void) {
+    float var_f0;
+    void *p = D_00309580;
+    if (p == 0) {
+        return 0.0f;
+    }
+    var_f0 = 0.0f;
+    if (get_b_func_0012C450(p)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C490);
 
@@ -2543,7 +2984,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C4C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C520);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C578);
+extern void *D_00309580;
+static inline unsigned long get_b_func_0012C578(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 33;
+    return c & 1;
+}
+float func_0012C578(void) {
+    float var_f0;
+    void *p = D_00309580;
+    if (p == 0) {
+        return 0.0f;
+    }
+    var_f0 = 0.0f;
+    if (get_b_func_0012C578(p)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C5B8);
 
@@ -2572,13 +3029,38 @@ float func_0012C788(int arg0, int *arg1) {
     return ((*(int *)((char *)((*(void **)((char *)(func_00192118(*arg1 + 0xD4, 0xC)) + (0x18)))) + (0xB8))) != 0) ? (1.0f) : (0.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C7C8);
+void *func_00192118(int, int);
+static inline unsigned long get_b_func_0012C7C8(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 55;
+    return c & 1;
+}
+float func_0012C7C8(int a0, int *a1) {
+    float var_f0;
+    void *r = func_00192118(*a1 + 0xD4, 0xC);
+    void *p = *(void **)((char *)*(void **)((char *)r + 0x18) + 0x10);
+    var_f0 = 0.0f;
+    if (get_b_func_0012C7C8(p)) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C818);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C898);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C920);
+extern void *D_00309580;
+static inline unsigned long get_b_12C920(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 57;
+    return c & 1;
+}
+float func_0012C920(void) {
+    float var_f0 = 1.0f;
+    if (get_b_12C920(D_00309580)) {
+        var_f0 = 0.0f;
+    }
+    return var_f0;
+}
 
 int func_0013F7D8();
 extern int D_0030957C;
@@ -2860,9 +3342,29 @@ float func_0012D410(int arg0, void *arg1) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012D440);
+static inline unsigned long get_f_func_0012D440(void *p) {
+    unsigned long x = *(int *)((char *)p + 0x30);
+    return (x >> 5) & 1;
+}
+float func_0012D440(int arg0, void *arg1) {
+    float var_f0 = 0.0f;
+    if (get_f_func_0012D440(*(void **)((char *)arg1 + 0x84))) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012D470);
+static inline unsigned long get_b_func_0012D470(void *p) {
+    unsigned long x = *(unsigned char *)((char *)p + 0x30);
+    return x >> 7;
+}
+float func_0012D470(int a0, void *a1) {
+    float var_f0 = 0.0f;
+    if (get_b_func_0012D470(*(void **)((char *)a1 + 0x84))) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 float func_0012D498(int arg0, void *arg1) {
     float var_f0;
@@ -2873,7 +3375,17 @@ float func_0012D498(int arg0, void *arg1) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012D4C8);
+static inline unsigned long get_f_func_0012D4C8(void *p) {
+    unsigned long x = *(int *)((char *)p + 0x30);
+    return (x >> 1) & 1;
+}
+float func_0012D4C8(int arg0, void *arg1) {
+    float var_f0 = 0.0f;
+    if (get_f_func_0012D4C8(*(void **)((char *)arg1 + 0x84))) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 float func_0012D4F8(int arg0, void *arg1) {
     float var_f0;
@@ -2884,7 +3396,17 @@ float func_0012D4F8(int arg0, void *arg1) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012D528);
+static inline unsigned long get_f_func_0012D528(void *p) {
+    unsigned long x = *(int *)((char *)p + 0x30);
+    return (x >> 2) & 1;
+}
+float func_0012D528(int arg0, void *arg1) {
+    float var_f0 = 0.0f;
+    if (get_f_func_0012D528(*(void **)((char *)arg1 + 0x84))) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 float func_0012D558(int arg0, void *arg1) {
     float var_f0;

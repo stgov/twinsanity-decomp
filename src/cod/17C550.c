@@ -203,7 +203,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027D7D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027D858);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027D8A8);
+int func_001E9A60();
+static inline unsigned long get_b_27D8A8(void *p) {
+    unsigned char c = (*(unsigned long *)p) >> 18;
+    return c & 1;
+}
+int func_0027D8A8(int a0, int a1, void *a2) {
+    int r;
+    if (!get_b_27D8A8(a2)) {
+        r = 0;
+    } else {
+        func_001E9A60(a2, a0 + 0x10, 1);
+        r = 1;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027D8F0);
 
@@ -486,7 +500,10 @@ void func_00281DD8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00281E00);
+extern char D_003BD890[];
+void *func_00281E00(unsigned long *a0) {
+    return D_003BD890 + (int)(*a0 >> 54) * 0x90;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00281E20);
 

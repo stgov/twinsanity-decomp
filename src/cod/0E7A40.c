@@ -1226,9 +1226,31 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F1038);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F10F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F1110);
+void func_001F3A48();
+static inline unsigned long get_b_1F1110(void *p) {
+    unsigned char c = (*(unsigned long *)p) >> 16;
+    return c & 1;
+}
+void func_001F1110(int a0, void *a1) {
+    if (!get_b_1F1110(a1)) {
+        *(int *)((char *)a1 + 4) = a0;
+        *(unsigned long *)a1 = (*(unsigned long *)a1 & ~0x10000UL) | 0x10000UL;
+        func_001F3A48((int)a1, (int *)(a0 + 0x150), (char *)0xD, (char *)9);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F1178);
+void func_001F3A88();
+static inline unsigned long get_b_1F1178(void *p) {
+    unsigned char c = (*(unsigned long *)p) >> 16;
+    return c & 1;
+}
+void func_001F1178(int a0, void *a1) {
+    if (get_b_1F1178(a1)) {
+        *(int *)((char *)a1 + 4) = 0;
+        *(unsigned long *)a1 &= ~0x10000UL;
+        func_001F3A88((int)a1, (int *)(a0 + 0x150), (char *)0xD, (char *)9);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F11D8);
 

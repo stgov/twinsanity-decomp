@@ -1263,7 +1263,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191A30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191B10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191B68);
+unsigned long func_00191920();
+int func_00191B68(a0)
+    void *a0;
+{
+    unsigned long r = func_00191920(a0);
+    return (int)(r >> *(int *)((char *)a0 + 0x6C));
+}
 
 int func_00191B68();
 void func_00191BA0(int arg0) {

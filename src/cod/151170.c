@@ -739,7 +739,18 @@ void func_002530D0(int a, int b, char *c) {
     *(char *)(*(char **)(c + 4) + 0x154) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002530E0);
+void func_0023D648();
+static inline unsigned long get_b_2530E0(void *p) {
+    unsigned long x = *(unsigned char *)((char *)p + 5);
+    return x >> 7;
+}
+void func_002530E0(int a0, int a1, void *a2) {
+    void *s = *(void **)((char *)a2 + 4);
+    if (get_b_2530E0(*(void **)s)) {
+        func_0023D648(s);
+        *(int *)((char *)s + 0x88) |= 0x200;
+    }
+}
 
 
 struct ReaderVt_func_00253128 { int pad[8]; short off; short pad2; char *(*fn)(void *); };
@@ -5724,7 +5735,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B888);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B9A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B9E8);
+void func_001EFA40();
+int func_001E9A60();
+static inline unsigned long get_b_27B9E8(void *p) {
+    unsigned char c = (*(unsigned long *)p) >> 18;
+    return c & 1;
+}
+int func_0027B9E8(int a0, int a1, void *a2) {
+    int r;
+    if (!get_b_27B9E8(a2)) {
+        r = 0;
+    } else {
+        func_001EFA40(a2, a0 + 0x10);
+        func_001E9A60(a2, a0 + 0x20, 1);
+        r = 1;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027BA50);
 

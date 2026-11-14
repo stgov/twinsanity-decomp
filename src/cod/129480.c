@@ -244,7 +244,17 @@ void Cond124_IsAttached_Dtor(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00229C70);
+static inline unsigned long get_b_func_00229C70(void *p) {
+    unsigned long x = *(unsigned char *)((char *)p + 0x4);
+    return x >> 7;
+}
+float func_00229C70(int a0, void *a1) {
+    float var_f0 = 0.0f;
+    if (get_b_func_00229C70(*(void **)((char *)a1 + 0x0))) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00229C98);
 
@@ -254,7 +264,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00229D30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00229DA8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00229E30);
+static inline unsigned long get_f_func_00229E30(void *p) {
+    unsigned long x = *(int *)((char *)p + 0x4);
+    return (x >> 6) & 1;
+}
+float func_00229E30(int arg0, void *arg1) {
+    float var_f0 = 0.0f;
+    if (get_f_func_00229E30(*(void **)((char *)arg1 + 0x0))) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 void *func_00192118(int, int);
 float func_00229E60(int arg0, int *arg1) {
@@ -462,7 +482,23 @@ void Cond160_NearestPointEdgeDistanceSquared_Dtor(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", Cond8_IsPathComplete_Check);
+static inline unsigned long get_b_cond8(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x40)) >> 3;
+    return c & 1;
+}
+float Cond8_IsPathComplete_Check(int a0, void *a1) {
+    float var_f0;
+    void *vt = *(void **)((char *)a1 + 0x14);
+    if ((*(int (**)(void *))((char *)vt + 0x7C))((char *)a1 + *(short *)((char *)vt + 0x78)) != 0) {
+        void *p = *(void **)((char *)a1 + 0x124);
+        var_f0 = 0.0f;
+        if (get_b_cond8(p)) {
+            var_f0 = 1.0f;
+        }
+        return var_f0;
+    }
+    return 0.0f;
+}
 
 float Cond102_SubPathKeyRaw_Check(int arg0, void *arg1) {
     void *temp_3;
@@ -712,11 +748,48 @@ float func_0022AD38(int arg0, void *arg1) {
     return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0022ADB0);
+static inline unsigned long get_b_22ADB0(void *p) {
+    unsigned long x = *(unsigned char *)((char *)p + 0x89);
+    return x >> 7;
+}
+float func_0022ADB0(int a0, void *a1) {
+    float var_f0;
+    void *vt = *(void **)((char *)a1 + 0x14);
+    if ((*(int (**)(void *))((char *)vt + 0x7C))((char *)a1 + *(short *)((char *)vt + 0x78)) != 0) {
+        var_f0 = 0.0f;
+        if (get_b_22ADB0(a1)) {
+            var_f0 = 1.0f;
+        }
+        return var_f0;
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0022AE18);
+float func_0022AE18(int a0, void *a1) {
+    float var_f0;
+    void *vt = *(void **)((char *)a1 + 0x14);
+    if ((*(int (**)(void *))((char *)vt + 0x7C))((char *)a1 + *(short *)((char *)vt + 0x78)) != 0) {
+        var_f0 = 0.0f;
+        if (*(int *)((char *)a1 + 0x88) & 0x10000) {
+            var_f0 = 1.0f;
+        }
+        return var_f0;
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0022AE80);
+float func_0022AE80(int a0, void *a1) {
+    float var_f0;
+    void *vt = *(void **)((char *)a1 + 0x14);
+    if ((*(int (**)(void *))((char *)vt + 0x7C))((char *)a1 + *(short *)((char *)vt + 0x78)) != 0) {
+        var_f0 = 0.0f;
+        if (*(int *)((char *)a1 + 0x88) & 0x20000) {
+            var_f0 = 1.0f;
+        }
+        return var_f0;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", Cond93_HeadTrackingFlag24_Check);
 

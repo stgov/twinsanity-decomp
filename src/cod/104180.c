@@ -2419,7 +2419,24 @@ void func_002223C0(char *self, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002223E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00222480);
+void *func_00192118(int, int);
+void func_00194E10();
+static inline unsigned long get_b_222480(void *p) {
+    unsigned long x = *(unsigned char *)((char *)p + 4);
+    return x >> 7;
+}
+void func_00222480(int a0, int a1, void *a2) {
+    int p = **(int **)((char *)a2 + 4);
+    if (get_b_222480((void *)p)) {
+        void *r = func_00192118(p + 0xD4, 6);
+        if (r != 0) {
+            void *q = *(void **)((char *)r + 0x70);
+            if (q != 0) {
+                func_00194E10(q);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002224D0);
 
@@ -2595,7 +2612,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00222C80);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00222D18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00222DA8);
+extern int D_00309D08;
+void *func_00268608();
+void func_00268AD8();
+static inline unsigned long get_b1_222DA8(void *p) {
+    unsigned long x = *(int *)p;
+    return (x >> 6) & 1;
+}
+static inline unsigned long get_b2_222DA8(void *p) {
+    unsigned long x = *(unsigned char *)p;
+    return x >> 7;
+}
+void func_00222DA8(void *a0, int a1, void *a2) {
+    void *t = *(void **)((char *)*(void **)((char *)a2 + 4) + 0x84);
+    void *s = *(void **)((char *)t + 0xC);
+    if (get_b1_222DA8(s)) {
+        unsigned short u = *(unsigned short *)((char *)t + 0x16);
+        void *r = func_00268608(D_00309D08, *(unsigned short *)((char *)t + 0x14));
+        void *q = get_b2_222DA8(s) ? *(void **)((char *)r + 0x1C) : *(void **)((char *)r + 0x20);
+        if (q != 0) {
+            func_00268AD8(q, u);
+        }
+    }
+}
 
 void func_00207C10();
 void func_00222E20(void) {
@@ -3765,7 +3804,17 @@ void func_002289B8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002289E8);
+static inline unsigned long get_f_func_002289E8(void *p) {
+    unsigned long x = *(int *)((char *)p + 0x4);
+    return (x >> 4) & 1;
+}
+float func_002289E8(int arg0, void *arg1) {
+    float var_f0 = 0.0f;
+    if (get_f_func_002289E8(*(void **)((char *)arg1 + 0x0))) {
+        var_f0 = 1.0f;
+    }
+    return var_f0;
+}
 
 float func_00228A18(int arg0, void **arg1) {
     float var_f0;
@@ -3903,13 +3952,67 @@ void Cond115_AlwaysZero_Dtor(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond53_TouchingTerrain_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond54_TouchingAnyAgent_Check);
+static inline unsigned long get_b_Cond54_TouchingAnyAgent_Check(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x88)) >> 51;
+    return c & 1;
+}
+float Cond54_TouchingAnyAgent_Check(int a0, void *a1) {
+    float var_f0;
+    void *vt = *(void **)((char *)a1 + 0x14);
+    if ((*(int (**)(void *))((char *)vt + 0x7C))((char *)a1 + *(short *)((char *)vt + 0x78)) != 0) {
+        void *p = *(void **)((char *)a1 + 0x12C);
+        if (p != 0) {
+            var_f0 = 0.0f;
+            if (get_b_Cond54_TouchingAnyAgent_Check(p)) {
+                var_f0 = 1.0f;
+            }
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond147_PhysicsTouching_Check);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond87_PhysicsBodyFlag1_Check);
+static inline unsigned long get_b_Cond87_PhysicsBodyFlag1_Check(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x90)) >> 1;
+    return c & 1;
+}
+float Cond87_PhysicsBodyFlag1_Check(int a0, void *a1) {
+    float var_f0;
+    void *vt = *(void **)((char *)a1 + 0x14);
+    if ((*(int (**)(void *))((char *)vt + 0x7C))((char *)a1 + *(short *)((char *)vt + 0x78)) != 0) {
+        void *p = *(void **)((char *)a1 + 0x12C);
+        if (p != 0) {
+            var_f0 = 0.0f;
+            if (get_b_Cond87_PhysicsBodyFlag1_Check(p)) {
+                var_f0 = 1.0f;
+            }
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", Cond116_PhysicsBodyFlag5_Check);
+static inline unsigned long get_b_Cond116_PhysicsBodyFlag5_Check(void *p) {
+    unsigned char c = (*(unsigned long *)((char *)p + 0x90)) >> 5;
+    return c & 1;
+}
+float Cond116_PhysicsBodyFlag5_Check(int a0, void *a1) {
+    float var_f0;
+    void *vt = *(void **)((char *)a1 + 0x14);
+    if ((*(int (**)(void *))((char *)vt + 0x7C))((char *)a1 + *(short *)((char *)vt + 0x78)) != 0) {
+        void *p = *(void **)((char *)a1 + 0x12C);
+        if (p != 0) {
+            var_f0 = 0.0f;
+            if (get_b_Cond116_PhysicsBodyFlag5_Check(p)) {
+                var_f0 = 1.0f;
+            }
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002290D8);
 
@@ -3949,7 +4052,21 @@ float func_00229300(int arg0, void *arg1) {
     return var_f0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00229328);
+static inline unsigned long get_b_229328(unsigned long x) {
+    unsigned char c = x >> 20;
+    return c & 1;
+}
+float func_00229328(int a0, void *a1) {
+    void *p = *(void **)((char *)a1 + 0x12C);
+    if (p != 0) {
+        unsigned long x = *(unsigned long *)((char *)p + 0x90);
+        if (get_b_229328(x)) {
+            *(unsigned long *)((char *)p + 0x90) = x & ~0x100000UL;
+            return 1.0f;
+        }
+    }
+    return 0.0f;
+}
 
 float func_00229378(void) {
     return 0.0f;

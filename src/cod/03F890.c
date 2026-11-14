@@ -54,7 +54,22 @@ void func_0013FBF0(int a0, int a1, int a2) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013FC10);
+static inline unsigned long get_b1_13FC10(unsigned long x) {
+    unsigned char c = x >> 53;
+    return c & 1;
+}
+static inline unsigned long get_b2_13FC10(unsigned long x) {
+    unsigned char c = x >> 54;
+    return c & 1;
+}
+int func_0013FC10(void *a0) {
+    int r = 0;
+    unsigned long x = *(unsigned long *)((char *)*(void **)((char *)a0 + 0x10) + 0x18);
+    if (get_b1_13FC10(x) || get_b2_13FC10(x)) {
+        r = 1;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013FC50);
 
@@ -175,7 +190,12 @@ void *func_00140100(void *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140148);
+extern int D_002F2918[16];
+void func_00140E58();
+void func_00140148(char *self) {
+    *(void **)(self + 0xc) = (void *)D_002F2918;
+    func_00140E58(self);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140170);
 
@@ -234,7 +254,12 @@ void func_00140400(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140408);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140480);
+extern char D_002F2C20[];
+void func_00261670();
+void func_00140480(char *self) {
+    *(void **)(self + 0x8) = D_002F2C20;
+    func_00261670(self);
+}
 
 void func_00140510();
 int func_001416D8();
@@ -295,7 +320,12 @@ void *func_001407B8(void *arg0, int arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140808);
+extern char D_002F2C20[];
+void func_00261670();
+void func_00140808(char *self) {
+    *(void **)(self + 0x8) = D_002F2C20;
+    func_00261670(self);
+}
 
 void func_00140898();
 extern int D_002F2470[16];
@@ -342,7 +372,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140B70);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140C20);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140D30);
+int func_001E9A60();
+static inline unsigned long get_b_func_00140D30(void *p) {
+    unsigned char c = (*(unsigned long *)p) >> 18;
+    return c & 1;
+}
+int func_00140D30(int a0, int a1, void *a2) {
+    int r;
+    if (!get_b_func_00140D30(a2)) {
+        r = 0;
+    } else {
+        func_001E9A60(a2, a0 + 0x60, 0);
+        r = 1;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", InitHolderType3);
 
@@ -406,7 +450,12 @@ void *func_00140FF0(void *arg0, int arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141040);
+extern char D_002F2C20[];
+void func_00261670();
+void func_00141040(char *self) {
+    *(void **)(self + 0x8) = D_002F2C20;
+    func_00261670(self);
+}
 
 void func_001410D0();
 extern int D_002F2320[16];
@@ -457,7 +506,12 @@ void *func_00141198(void *arg0, int arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001411E8);
+extern char D_002F2C20[];
+void func_00261670();
+void func_001411E8(char *self) {
+    *(void **)(self + 0x8) = D_002F2C20;
+    func_00261670(self);
+}
 
 void func_00141278();
 extern int D_002F21D0[16];
@@ -567,7 +621,12 @@ void *func_001418C8(void *arg0, int arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141918);
+extern char D_002F2C20[];
+void func_00261670();
+void func_00141918(char *self) {
+    *(void **)(self + 0x8) = D_002F2C20;
+    func_00261670(self);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141940);
 
@@ -607,7 +666,12 @@ void *InitHolderType1(void *arg0, int arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141B18);
+extern char D_002F2C20[];
+void func_00261670();
+void func_00141B18(char *self) {
+    *(void **)(self + 0x8) = D_002F2C20;
+    func_00261670(self);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141B40);
 
@@ -628,7 +692,12 @@ void func_00141C28(void **arg0) {
     (*(int *)((char *)(temp_4) + (4))) = (int) ((*(int *)((char *)(temp_4) + (4))) | 0x20000);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00141C60);
+extern char D_002F2C20[];
+void func_00261670();
+void func_00141C60(char *self) {
+    *(void **)(self + 0x8) = D_002F2C20;
+    func_00261670(self);
+}
 
 void func_001413E0();
 void func_00141C88(void) {
