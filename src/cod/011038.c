@@ -255,7 +255,16 @@ char *func_0011C0A8(char *a, int b) {
     return a + b * 16;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C0B8);
+float func_0011C0B8(float *a0, float f12, float f13) {
+    float sum = a0[0] * a0[0] + a0[1] * a0[1] + a0[2] * a0[2] + a0[3] * a0[3];
+    if (f13 * f13 < sum) {
+        float one = 1.0f;
+        float res;
+        __asm__("nop\n\tnop\n\trsqrt.s %0, %1, %2" : "=f"(res) : "f"(one), "f"(sum));
+        return res;
+    }
+    return f12;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C118);
 
@@ -1766,7 +1775,18 @@ void func_0011E8D8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E920);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EA58);
+extern unsigned short *D_0030A720;
+int func_0011EA58(unsigned short *a0) {
+    unsigned short *arr = (&D_0030A720)[2];
+    unsigned short i;
+    for (i = 0; i < 10; i++) {
+        if (arr[i] == *a0) {
+            *a0 = i;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 int func_00181560();
 int func_0023FAB0();
@@ -1849,7 +1869,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EE88);
 void func_0011EED0(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EED8);
+extern unsigned short *D_0030A728;
+int func_0011EED8(unsigned short *a0) {
+    unsigned short *arr = (&D_0030A728)[1];
+    unsigned short i;
+    for (i = 0; i < 13; i++) {
+        if (arr[i] == *a0) {
+            *a0 = i;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 void func_0011EF28(void *arg0, int arg1) {
     if ((*(int *)((char *)(arg0) + (0xD4))) == 0) {

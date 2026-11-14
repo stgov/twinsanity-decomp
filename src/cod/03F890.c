@@ -429,7 +429,22 @@ void *func_00140F08(void *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140F40);
+extern int D_002F2260[16];
+void func_001413E0();
+void func_00140F40(a0, a1)
+    char *a0;
+    int a1;
+{
+    char *p;
+    *(void **)(a0 + 0x40) = D_002F2260;
+    p = *(char **)(a0 + 0x60);
+    if (p != 0) {
+        void **vt = *(void ***)(p + 0x0);
+        void (*fn)(char *, int) = (void (*)(char *, int))vt[3];
+        fn(p + *(short *)(vt + 2), 3);
+    }
+    func_001413E0(a0, a1);
+}
 
 typedef int q __attribute__((mode(TI))); void func_00140FA8(char *a, q *b, q *c) { *(q *)(a + 0x80) = *b; *(q *)(a + 0x70) = *c; }
 
@@ -552,7 +567,28 @@ void *func_001413A8(void *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001413E0);
+extern int D_002F2858[16];
+void func_00262A98();
+void func_001413E0(a0, a1)
+    char *a0;
+    int a1;
+{
+    char *p;
+    *(void **)(a0 + 0x40) = D_002F2858;
+    p = *(char **)(a0 + 0xC);
+    if (p != 0) {
+        void **vt = *(void ***)(p + 0x8);
+        void (*fn)(char *, int) = (void (*)(char *, int))vt[15];
+        fn(p + *(short *)(vt + 14), 3);
+    }
+    p = *(char **)(a0 + 0x10);
+    if (p != 0) {
+        void **vt = *(void ***)(p + 0xC);
+        void (*fn)(char *, int) = (void (*)(char *, int))vt[3];
+        fn(p + *(short *)(vt + 2), 3);
+    }
+    func_00262A98(a0, a1);
+}
 
 void func_00141468(void) {
 }

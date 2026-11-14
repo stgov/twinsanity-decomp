@@ -2047,7 +2047,16 @@ void func_001DBDB8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DBDD8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DBE50);
+void func_001CCF80();
+void func_001DBE50(a0, a1)
+    char *a0;
+    char *a1;
+{
+    void **vt = *(void ***)a1;
+    void (*fn)(char *, char *) = (void (*)(char *, char *))vt[47];
+    fn(a1 + *(short *)(vt + 46), a0 + 0x70);
+    func_001CCF80(a0, a1);
+}
 
 struct Vt_func_001DBEA0 { int pad[30]; short off; short pad2; int (*fn)(void *, int); };
 struct Obj_func_001DBEA0 { int pad[27]; struct Vt_func_001DBEA0 *vt; };
@@ -2077,7 +2086,16 @@ unsigned char func_001DBF08(char *self, int a1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DBF38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DBFB0);
+void func_001CCF80();
+void func_001DBFB0(a0, a1)
+    char *a0;
+    char *a1;
+{
+    void **vt = *(void ***)a1;
+    void (*fn)(char *, char *) = (void (*)(char *, char *))vt[47];
+    fn(a1 + *(short *)(vt + 46), a0 + 0x70);
+    func_001CCF80(a0, a1);
+}
 
 int func_001DC000(void *arg0, void *arg1) {
     int var_2;
@@ -2324,7 +2342,16 @@ void func_001DCA40(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DCA60);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DCAD8);
+void func_001CCF80();
+void func_001DCAD8(a0, a1)
+    char *a0;
+    char *a1;
+{
+    void **vt = *(void ***)a1;
+    void (*fn)(char *, char *) = (void (*)(char *, char *))vt[47];
+    fn(a1 + *(short *)(vt + 46), a0 + 0x70);
+    func_001CCF80(a0, a1);
+}
 
 struct Vt_func_001DCB28 { int pad[22]; short off; short pad2; int (*fn)(void *, int); };
 struct Obj_func_001DCB28 { int pad[27]; struct Vt_func_001DCB28 *vt; };

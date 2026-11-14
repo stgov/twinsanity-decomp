@@ -1350,7 +1350,23 @@ s32 *func_00191E78(s32 *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191EA8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191F38);
+void func_00191F38(a0, a1)
+    char *a0;
+    int a1;
+{
+    char **p = (char **)(a0 + 0x4);
+    unsigned int i = 0;
+    do {
+        char *q = *p;
+        p++;
+        if (q != 0) {
+            void **vt = *(void ***)(q + 0x14);
+            void (*fn)(char *, int) = (void (*)(char *, int))vt[13];
+            fn(q + *(short *)(vt + 12), a1);
+        }
+        i++;
+    } while (i < 0x18);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191FA8);
 
@@ -1372,9 +1388,21 @@ void func_00192248(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00192270);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00192360);
+void func_00192130();
+char *func_00192360(char *a0) {
+    if ((*(unsigned long *)(a0 + 0x18) & 0x200000000UL) == 0) {
+        func_00192130(a0);
+    }
+    return a0 + 0x20;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001923A8);
+void func_00192130();
+char *func_001923A8(char *a0) {
+    if ((*(unsigned long *)(a0 + 0x18) & 0x200000000UL) == 0) {
+        func_00192130(a0);
+    }
+    return a0 + 0x60;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001923F0);
 
@@ -2092,7 +2120,14 @@ int func_00199768(int a0, int a1) {
     return r1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001997B0);
+int func_00199768();
+int func_001997B0(int *a0, int a1, int a2) {
+    int sp;
+    int off = a1 * 0x14;
+    int base = *a0;
+    sp = a2;
+    return func_00199768(base + off, &sp);
+}
 
 
 void func_00101008();
@@ -2128,7 +2163,14 @@ int func_00199858(int a0, int a1) {
     return r1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001998A0);
+int func_00199858();
+int func_001998A0(int *a0, int a1, int a2) {
+    int sp;
+    int off = a1 * 0x14;
+    int base = *a0;
+    sp = a2;
+    return func_00199858(base + off, &sp);
+}
 
 int func_001998D0(int *a, int i) { return *(short *)(a[0] + i * 20 + 4) == 0; }
 

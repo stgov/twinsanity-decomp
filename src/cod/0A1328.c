@@ -471,7 +471,65 @@ int func_001A2210(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2220);
+extern int D_002F6758[];
+void *func_00181560();
+struct H_001C19D8 *func_001C19D8();
+
+struct Obj_func_001A2220 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2220 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2220 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2220 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2220 {
+    int s0;
+    struct Mgr_func_001A2220 *mgr;
+};
+
+static inline void add_ref_func_001A2220(struct List_func_001A2220 *list, struct Obj_func_001A2220 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2220(struct Self_func_001A2220 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2220 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2220 *(*fn)(char *, int *) = (struct Obj_func_001A2220 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2220 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2220 *m;
+        obj = (struct Obj_func_001A2220 *)func_001C19D8(func_00181560(0x24), id);
+        add_ref_func_001A2220(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F6758;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2220(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A5158();
 
@@ -492,7 +550,65 @@ int func_001A2388(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2398);
+extern int D_002F6730[];
+void *func_00181560();
+struct H_001C16E0 *func_001C16E0();
+
+struct Obj_func_001A2398 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2398 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2398 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2398 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2398 {
+    int s0;
+    struct Mgr_func_001A2398 *mgr;
+};
+
+static inline void add_ref_func_001A2398(struct List_func_001A2398 *list, struct Obj_func_001A2398 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2398(struct Self_func_001A2398 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2398 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2398 *(*fn)(char *, int *) = (struct Obj_func_001A2398 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2398 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2398 *m;
+        obj = (struct Obj_func_001A2398 *)func_001C16E0(func_00181560(0x20), id);
+        add_ref_func_001A2398(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F6730;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2398(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A4FF0();
 
@@ -513,7 +629,65 @@ int func_001A2500(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2510);
+extern int D_002F6708[];
+void *func_00181560();
+struct H_001BFCB0 *func_001BFCB0();
+
+struct Obj_func_001A2510 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2510 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2510 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2510 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2510 {
+    int s0;
+    struct Mgr_func_001A2510 *mgr;
+};
+
+static inline void add_ref_func_001A2510(struct List_func_001A2510 *list, struct Obj_func_001A2510 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2510(struct Self_func_001A2510 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2510 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2510 *(*fn)(char *, int *) = (struct Obj_func_001A2510 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2510 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2510 *m;
+        obj = (struct Obj_func_001A2510 *)func_001BFCB0(func_00181560(0x50), &id);
+        add_ref_func_001A2510(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F6708;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2510(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A4E88();
 
@@ -534,7 +708,65 @@ int func_001A2678(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2688);
+extern int D_002F66E0[];
+void *func_00181560();
+struct H_001C0ED8 *func_001C0ED8();
+
+struct Obj_func_001A2688 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2688 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2688 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2688 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2688 {
+    int s0;
+    struct Mgr_func_001A2688 *mgr;
+};
+
+static inline void add_ref_func_001A2688(struct List_func_001A2688 *list, struct Obj_func_001A2688 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2688(struct Self_func_001A2688 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2688 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2688 *(*fn)(char *, int *) = (struct Obj_func_001A2688 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2688 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2688 *m;
+        obj = (struct Obj_func_001A2688 *)func_001C0ED8(func_00181560(0x18), id);
+        add_ref_func_001A2688(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F66E0;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2688(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A4BB8();
 
@@ -555,7 +787,65 @@ int func_001A27F0(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2800);
+extern int D_002F66B8[];
+void *func_00181560();
+struct H_001C14D8 *func_001C14D8();
+
+struct Obj_func_001A2800 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2800 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2800 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2800 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2800 {
+    int s0;
+    struct Mgr_func_001A2800 *mgr;
+};
+
+static inline void add_ref_func_001A2800(struct List_func_001A2800 *list, struct Obj_func_001A2800 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2800(struct Self_func_001A2800 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2800 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2800 *(*fn)(char *, int *) = (struct Obj_func_001A2800 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2800 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2800 *m;
+        obj = (struct Obj_func_001A2800 *)func_001C14D8(func_00181560(0x24), id);
+        add_ref_func_001A2800(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F66B8;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2800(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A4D20();
 
@@ -576,7 +866,65 @@ int func_001A2968(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2978);
+extern int D_002F6690[];
+void *func_00181560();
+struct H_001C0CE8 *func_001C0CE8();
+
+struct Obj_func_001A2978 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2978 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2978 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2978 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2978 {
+    int s0;
+    struct Mgr_func_001A2978 *mgr;
+};
+
+static inline void add_ref_func_001A2978(struct List_func_001A2978 *list, struct Obj_func_001A2978 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2978(struct Self_func_001A2978 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2978 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2978 *(*fn)(char *, int *) = (struct Obj_func_001A2978 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2978 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2978 *m;
+        obj = (struct Obj_func_001A2978 *)func_001C0CE8(func_00181560(0x20), id);
+        add_ref_func_001A2978(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F6690;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2978(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A4A50();
 
@@ -597,7 +945,65 @@ int func_001A2AE0(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2AF0);
+extern int D_002F6668[];
+void *func_00181560();
+struct H_001C0C10 *func_001C0C10();
+
+struct Obj_func_001A2AF0 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2AF0 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2AF0 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2AF0 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2AF0 {
+    int s0;
+    struct Mgr_func_001A2AF0 *mgr;
+};
+
+static inline void add_ref_func_001A2AF0(struct List_func_001A2AF0 *list, struct Obj_func_001A2AF0 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2AF0(struct Self_func_001A2AF0 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2AF0 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2AF0 *(*fn)(char *, int *) = (struct Obj_func_001A2AF0 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2AF0 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2AF0 *m;
+        obj = (struct Obj_func_001A2AF0 *)func_001C0C10(func_00181560(0x1C), id);
+        add_ref_func_001A2AF0(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F6668;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2AF0(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A48E8();
 
@@ -618,7 +1024,65 @@ int func_001A2C58(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2C68);
+extern int D_002F6640[];
+void *func_00181560();
+struct H_001C09F0 *func_001C09F0();
+
+struct Obj_func_001A2C68 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2C68 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2C68 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2C68 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2C68 {
+    int s0;
+    struct Mgr_func_001A2C68 *mgr;
+};
+
+static inline void add_ref_func_001A2C68(struct List_func_001A2C68 *list, struct Obj_func_001A2C68 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2C68(struct Self_func_001A2C68 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2C68 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2C68 *(*fn)(char *, int *) = (struct Obj_func_001A2C68 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2C68 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2C68 *m;
+        obj = (struct Obj_func_001A2C68 *)func_001C09F0(func_00181560(0x6C), id);
+        add_ref_func_001A2C68(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F6640;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2C68(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A52C0();
 
@@ -639,7 +1103,65 @@ int func_001A2DD0(void *self, int x) {
     return x == 0x3;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2DE0);
+extern int D_002F6618[];
+void *func_00181560();
+struct H_001C0638 *func_001C0638();
+
+struct Obj_func_001A2DE0 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    int id;
+};
+
+struct List_func_001A2DE0 {
+    int count;
+    int items[1];
+};
+
+struct Mgr_func_001A2DE0 {
+    int s0;
+    int s4;
+    int s8;
+    struct List_func_001A2DE0 *list;
+    int s10;
+    void **vt;
+};
+
+struct Self_func_001A2DE0 {
+    int s0;
+    struct Mgr_func_001A2DE0 *mgr;
+};
+
+static inline void add_ref_func_001A2DE0(struct List_func_001A2DE0 *list, struct Obj_func_001A2DE0 *obj) {
+    if (list != 0) {
+        list->items[list->count++] = obj->id;
+        obj->b17 = 0;
+        obj->ref++;
+    }
+}
+
+void *func_001A2DE0(struct Self_func_001A2DE0 *self, int a1, int *a2) {
+    int id = a2[2];
+    struct Mgr_func_001A2DE0 *mgr = self->mgr;
+    void **vt = mgr->vt;
+    struct Obj_func_001A2DE0 *(*fn)(char *, int *) = (struct Obj_func_001A2DE0 *(*)(char *, int *))vt[17];
+    struct Obj_func_001A2DE0 *obj = fn((char *)mgr + *(short *)(vt + 16), &id);
+    if (obj == 0) {
+        void **res;
+        struct Mgr_func_001A2DE0 *m;
+        obj = (struct Obj_func_001A2DE0 *)func_001C0638(func_00181560(0x10), id);
+        add_ref_func_001A2DE0(self->mgr->list, obj);
+        res = (void **)func_00181560(0xC);
+        m = self->mgr;
+        res[0] = D_002F6618;
+        res[1] = obj;
+        res[2] = m;
+        return res;
+    }
+    add_ref_func_001A2DE0(self->mgr->list, obj);
+    return 0;
+}
 
 void func_001A4780();
 
@@ -678,23 +1200,770 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A45F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4778);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4780);
+void func_001C0588();
+void func_001815F0();
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A48E8);
+struct Obj_func_001A4780 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4A50);
+struct Pair_func_001A4780 {
+    struct Obj_func_001A4780 *obj;
+    int key;
+};
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4BB8);
+struct Queue_func_001A4780 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A4780 *items[1];
+};
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4D20);
+struct Self_func_001A4780 {
+    struct Pair_func_001A4780 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A4780 *q;
+};
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4E88);
+static inline unsigned char pop_func_001A4780(struct Queue_func_001A4780 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A4780 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001C0588(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4FF0);
+void func_001A4780(self)
+    struct Self_func_001A4780 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A4780 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A4780 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001C0588(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A4780(q)) {
+        }
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5158);
+void func_001C0B08();
+void func_001815F0();
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A52C0);
+struct Obj_func_001A48E8 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
+
+struct Pair_func_001A48E8 {
+    struct Obj_func_001A48E8 *obj;
+    int key;
+};
+
+struct Queue_func_001A48E8 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A48E8 *items[1];
+};
+
+struct Self_func_001A48E8 {
+    struct Pair_func_001A48E8 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A48E8 *q;
+};
+
+static inline unsigned char pop_func_001A48E8(struct Queue_func_001A48E8 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A48E8 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001C0B08(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_001A48E8(self)
+    struct Self_func_001A48E8 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A48E8 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A48E8 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001C0B08(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A48E8(q)) {
+        }
+    }
+}
+
+void func_001C0C48();
+void func_001815F0();
+
+struct Obj_func_001A4A50 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
+
+struct Pair_func_001A4A50 {
+    struct Obj_func_001A4A50 *obj;
+    int key;
+};
+
+struct Queue_func_001A4A50 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A4A50 *items[1];
+};
+
+struct Self_func_001A4A50 {
+    struct Pair_func_001A4A50 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A4A50 *q;
+};
+
+static inline unsigned char pop_func_001A4A50(struct Queue_func_001A4A50 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A4A50 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001C0C48(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_001A4A50(self)
+    struct Self_func_001A4A50 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A4A50 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A4A50 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001C0C48(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A4A50(q)) {
+        }
+    }
+}
+
+void func_001C0F18();
+void func_001815F0();
+
+struct Obj_func_001A4BB8 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
+
+struct Pair_func_001A4BB8 {
+    struct Obj_func_001A4BB8 *obj;
+    int key;
+};
+
+struct Queue_func_001A4BB8 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A4BB8 *items[1];
+};
+
+struct Self_func_001A4BB8 {
+    struct Pair_func_001A4BB8 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A4BB8 *q;
+};
+
+static inline unsigned char pop_func_001A4BB8(struct Queue_func_001A4BB8 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A4BB8 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001C0F18(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_001A4BB8(self)
+    struct Self_func_001A4BB8 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A4BB8 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A4BB8 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001C0F18(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A4BB8(q)) {
+        }
+    }
+}
+
+void func_001BDC58();
+void func_001815F0();
+
+struct Obj_func_001A4D20 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
+
+struct Pair_func_001A4D20 {
+    struct Obj_func_001A4D20 *obj;
+    int key;
+};
+
+struct Queue_func_001A4D20 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A4D20 *items[1];
+};
+
+struct Self_func_001A4D20 {
+    struct Pair_func_001A4D20 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A4D20 *q;
+};
+
+static inline unsigned char pop_func_001A4D20(struct Queue_func_001A4D20 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A4D20 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001BDC58(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_001A4D20(self)
+    struct Self_func_001A4D20 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A4D20 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A4D20 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001BDC58(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A4D20(q)) {
+        }
+    }
+}
+
+void func_001BFC18();
+void func_001815F0();
+
+struct Obj_func_001A4E88 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
+
+struct Pair_func_001A4E88 {
+    struct Obj_func_001A4E88 *obj;
+    int key;
+};
+
+struct Queue_func_001A4E88 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A4E88 *items[1];
+};
+
+struct Self_func_001A4E88 {
+    struct Pair_func_001A4E88 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A4E88 *q;
+};
+
+static inline unsigned char pop_func_001A4E88(struct Queue_func_001A4E88 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A4E88 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001BFC18(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_001A4E88(self)
+    struct Self_func_001A4E88 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A4E88 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A4E88 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001BFC18(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A4E88(q)) {
+        }
+    }
+}
+
+void func_001C1640();
+void func_001815F0();
+
+struct Obj_func_001A4FF0 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
+
+struct Pair_func_001A4FF0 {
+    struct Obj_func_001A4FF0 *obj;
+    int key;
+};
+
+struct Queue_func_001A4FF0 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A4FF0 *items[1];
+};
+
+struct Self_func_001A4FF0 {
+    struct Pair_func_001A4FF0 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A4FF0 *q;
+};
+
+static inline unsigned char pop_func_001A4FF0(struct Queue_func_001A4FF0 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A4FF0 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001C1640(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_001A4FF0(self)
+    struct Self_func_001A4FF0 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A4FF0 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A4FF0 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001C1640(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A4FF0(q)) {
+        }
+    }
+}
+
+void func_001C1888();
+void func_001815F0();
+
+struct Obj_func_001A5158 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
+
+struct Pair_func_001A5158 {
+    struct Obj_func_001A5158 *obj;
+    int key;
+};
+
+struct Queue_func_001A5158 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A5158 *items[1];
+};
+
+struct Self_func_001A5158 {
+    struct Pair_func_001A5158 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A5158 *q;
+};
+
+static inline unsigned char pop_func_001A5158(struct Queue_func_001A5158 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A5158 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001C1888(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_001A5158(self)
+    struct Self_func_001A5158 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A5158 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A5158 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001C1888(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A5158(q)) {
+        }
+    }
+}
+
+void func_001C0988();
+void func_001815F0();
+
+struct Obj_func_001A52C0 {
+    unsigned int ref : 16;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+};
+
+struct Pair_func_001A52C0 {
+    struct Obj_func_001A52C0 *obj;
+    int key;
+};
+
+struct Queue_func_001A52C0 {
+    unsigned short head;
+    unsigned short count;
+    struct Obj_func_001A52C0 *items[1];
+};
+
+struct Self_func_001A52C0 {
+    struct Pair_func_001A52C0 *arr;
+    unsigned short count;
+    unsigned short cap;
+    int s8;
+    int sC;
+    struct Queue_func_001A52C0 *q;
+};
+
+static inline unsigned char pop_func_001A52C0(struct Queue_func_001A52C0 *q) {
+    if (q->count != 0) {
+        struct Obj_func_001A52C0 *obj = q->items[q->head];
+        int h;
+        if (obj != 0) {
+            func_001C0988(obj, 3);
+        }
+        h = q->head + 1;
+        q->count--;
+        q->head = h;
+        if ((unsigned short)h >= 0x2FF) {
+            __asm__("" : "+r"(h));
+            q->head = h - 0x2FF;
+        }
+        return 1;
+    }
+    return 0;
+}
+
+void func_001A52C0(self)
+    struct Self_func_001A52C0 *self;
+{
+    unsigned int i;
+    register char *p __asm__("$4");
+    struct Queue_func_001A52C0 *q;
+    for (i = 0; i < self->count; i++) {
+        struct Obj_func_001A52C0 *obj = self->arr[i].obj;
+        obj->ref = 0;
+        obj->b16 = 0;
+        obj->b17 = 0;
+        if (obj != 0) {
+            func_001C0988(obj, 3);
+        }
+    }
+    p = (char *)self->arr;
+    if (p) {
+        char *e = p + *(int *)(p - 0x10) * 8;
+        char *s = p;
+        if (p != e) {
+            do {
+                e -= 8;
+            } while (s != e);
+        }
+        __asm__("" : "+r"(p));
+        func_001815F0(p - 0x10);
+    }
+    self->arr = 0;
+    self->count = 0;
+    self->cap = 0;
+    q = self->q;
+    if (q != 0) {
+        while (pop_func_001A52C0(q)) {
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5428);
 

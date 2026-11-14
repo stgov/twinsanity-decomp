@@ -30,9 +30,21 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027C790);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027C890);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027C968);
+void func_0027C9D8();
+float func_0027D108();
+void func_0027C968(int a0, int a1, float *a2) {
+    int sp = 0;
+    func_0027C9D8(a0, a1, &sp);
+    *a2 = func_0027D108(&sp);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027C9A0);
+void func_0027C9D8();
+float func_0027D160();
+void func_0027C9A0(int a0, int a1, float *a2) {
+    int sp = 0;
+    func_0027C9D8(a0, a1, &sp);
+    *a2 = func_0027D160(&sp);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027C9D8);
 

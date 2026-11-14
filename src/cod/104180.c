@@ -1737,9 +1737,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220D48);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220E38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220EA0);
+extern int D_00309738;
+int func_0029A1B8();
+int func_00220EA0(void) {
+    return func_0029A1B8((&D_00309738)[1]);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220EC8);
+extern int D_00309738;
+int func_0029E1E0();
+int func_00220EC8(void) {
+    return func_0029E1E0((&D_00309738)[1]);
+}
 
 extern int D_002EFF00[];
 void func_00208008();
@@ -2610,7 +2618,29 @@ int func_00222C78(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00222C80);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00222D18);
+extern int D_00309D04;
+void *func_00268608();
+void func_00268A20();
+static inline unsigned long get_b1_222D18(void *p) {
+    unsigned long x = *(int *)p;
+    return (x >> 6) & 1;
+}
+static inline unsigned long get_b2_222D18(void *p) {
+    unsigned long x = *(unsigned char *)p;
+    return x >> 7;
+}
+void func_00222D18(void *a0, int a1, void *a2) {
+    void *t = *(void **)((char *)*(void **)((char *)a2 + 4) + 0x84);
+    void *s = *(void **)((char *)t + 0xC);
+    if (get_b1_222D18(s)) {
+        unsigned short u = *(unsigned short *)((char *)t + 0x16);
+        void *r = func_00268608((&D_00309D04)[1], *(unsigned short *)((char *)t + 0x14));
+        void *q = get_b2_222D18(s) ? *(void **)((char *)r + 0x1C) : *(void **)((char *)r + 0x20);
+        if (q != 0) {
+            func_00268A20(q, u, *(unsigned char *)((char *)a0 + 0xC));
+        }
+    }
+}
 
 extern int D_00309D08;
 void *func_00268608();
@@ -3620,9 +3650,17 @@ void func_00224A38(void *arg0, int arg1, void *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00224A90);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00224B10);
+extern int D_00309738;
+int func_0029E088();
+int func_00224B10(void) {
+    return func_0029E088((&D_00309738)[1]);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00224B38);
+extern int D_00309738;
+int func_0029DD48();
+int func_00224B38(void) {
+    return func_0029DD48((&D_00309738)[1]);
+}
 
 int func_0023DB30();
 void func_00224B60(int arg0, int arg1, void *arg2) {
