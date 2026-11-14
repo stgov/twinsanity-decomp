@@ -35,7 +35,7 @@ asm (checkpoint verde); luego se convierte función por función a C.
 7. **Una función "matched" solo si un script lo verifica** (`make verify` o el diff por
    función). Jamás por inspección visual.
 8. **No inventes**: si no conoces una dirección, un nombre o una versión de compilador,
-   anótalo como hipótesis en `docs/NOTES.md` y sigue con otra tarea.
+   regístralo como hipótesis con `tools/notes.py add --kind hypothesis ...` (`docs/notes/`) y sigue con otra tarea.
 
 ## Comandos
 
@@ -60,7 +60,7 @@ asm (checkpoint verde); luego se convierte función por función a C.
 4. Ejecuta `make check` (y `make verify` cuando exista). Deben pasar.
 5. Commit pequeño y atómico. Formato: `tipo(ámbito): resumen` con tipos
    `feat`, `fix`, `build`, `docs`, `chore`, `match` (función convertida a C).
-6. Marca la casilla en `docs/PLAN.md` y registra hallazgos en `docs/NOTES.md`.
+6. Marca la casilla en `docs/PLAN.md` y registra hallazgos nuevos con `tools/notes.py add` (`docs/notes/`).
 7. Registra en `docs/agent-log/<slug>.md` lo que probaste y descartaste (incluye intentos
    fallidos). Esa bitácora vive solo en la rama del agente.
 8. Sube con `tools/agent_push.sh` (solo empuja `agent/*` al remote `agent`).
