@@ -30,6 +30,7 @@ PHASE_RE = re.compile(r"^##\s+(Fase\s+\d+\s+—\s+.+)$")
 TASK_RE = re.compile(r"^-\s+\[([ xX])\]\s+(\d+\.\d+)\s+(.*)$")
 NONMATCHING_FN_RE = re.compile(r"^nonmatching\s+(\S+),\s*0x([0-9A-Fa-f]+)")
 GLABEL_RE = re.compile(r"^glabel\s+(\S+)")
+INCLUDE_ASM_USE_RE = re.compile(r"^\s*INCLUDE_ASM\s*\(")
 
 
 def parse_plan(plan_path: Path) -> dict[str, Any]:
@@ -82,6 +83,48 @@ def check_build_status(config_path: Path, rom_path: Path) -> str:
         for chunk in iter(lambda: fh.read(65536), b""):
             digest.update(chunk)
     return "OK" if digest.hexdigest().lower() == expected else "FAIL"
+
+
+def count_include_asm(src_dir: Path) -> int:
+    """Cuenta usos reales de INCLUDE_ASM en src/ (funciones aún sin convertir a C).
+
+    Funciona sin ROM, asm/ ni compilador, así que sirve como cifra independiente en CI.
+    """
+    total = 0
+    if not src_dir.is_dir():
+        return total
+    for c_file in sorted(src_dir.rglob("*.c")):
+        with c_file.open(encoding="utf-8", errors="replace") as fh:
+            total += sum(1 for line in fh if INCLUDE_ASM_USE_RE.match(line))
+    return total
+
+
+def consistency_warnings(decomp: dict[str, Any]) -> list[str]:
+    """Detecta cifras de progreso que no coinciden entre fuentes (fn_db, nm/asm, src/)."""
+    warnings: list[str] = []
+    db = decomp.get("fn_db")
+    if db:
+        db_matched = db.get("matched", {}).get("count", 0)
+        if db_matched != decomp["matched_functions"]:
+            warnings.append(
+                f"fn_db tiene {db_matched} funciones matched y el reporte "
+                f"{decomp['matched_functions']}"
+            )
+        db_bytes = db.get("matched", {}).get("bytes", 0)
+        if db_bytes != decomp["matched_bytes"]:
+            warnings.append(
+                f"fn_db tiene {db_bytes} B matched y el reporte {decomp['matched_bytes']} B"
+            )
+    pending = decomp.get("include_asm_in_src")
+    if pending is not None and decomp["total_functions"]:
+        # Cada función pendiente es un INCLUDE_ASM; no puede haber más INCLUDE_ASM que
+        # funciones no igualadas (más sería una función incluida dos veces).
+        if pending > decomp["nonmatching_functions"] + decomp["matched_functions"]:
+            warnings.append(
+                f"hay {pending} INCLUDE_ASM en src/, más que el total de funciones "
+                f"({decomp['total_functions']})"
+            )
+    return warnings
 
 
 def collect_decomp_metrics(config_path: Path) -> dict[str, Any]:
@@ -170,6 +213,7 @@ def collect_decomp_metrics(config_path: Path) -> dict[str, Any]:
         "c_subsegments": c_subsegments,
         "asm_subsegments": asm_subsegments,
         "c_source_files": len(c_files),
+        "include_asm_in_src": count_include_asm(SRC_DIR),
     }
 
     if DB_PATH.is_file():
@@ -200,10 +244,14 @@ def print_report(data: dict[str, Any]) -> None:
     print("=== Estado del proyecto: Crash Twinsanity (SLUS_209.09) ===")
     print(f"Build verify : {build_status}")
     print(
-        f"Plan global  : {plan['completed_tasks']}/{plan['total_tasks']} tareas "
-        f"({plan['percent']:.1f}%)"
+        f"DECOMPILACIÓN: {decomp['matched_bytes_percent']:.2f}% de los bytes de .text "
+        f"({decomp['matched_functions_percent']:.1f}% de las funciones)"
     )
-    print("\n--- Avance por fase ---")
+    print(
+        f"Andamiaje    : {plan['completed_tasks']}/{plan['total_tasks']} tareas del plan "
+        f"({plan['percent']:.1f}%) — NO mide progreso de decompilación"
+    )
+    print("\n--- Avance por fase (andamiaje) ---")
     for phase in plan["phases"]:
         done = phase["completed"]
         tot = phase["total"]
@@ -247,17 +295,24 @@ def main(argv: list[str] | None = None) -> int:
         help="Solo imprime el estado sin escribir docs/progress.json",
     )
     parser.add_argument("--json", action="store_true", help="Salida en formato JSON")
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Sale con código 1 si las cifras de progreso no coinciden entre fuentes",
+    )
     args = parser.parse_args(argv)
 
     plan_data = parse_plan(PLAN_PATH)
     build_status = check_build_status(CONFIG_PATH, ROM_PATH)
     decomp_data = collect_decomp_metrics(CONFIG_PATH)
 
+    warnings = consistency_warnings(decomp_data)
     report = {
         "target": "SLUS_209.09",
         "build_verify": build_status,
         "plan": plan_data,
         "decompilation": decomp_data,
+        "consistency_warnings": warnings,
     }
 
     if not args.no_write:
@@ -270,7 +325,9 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(report, indent=2, ensure_ascii=False))
     else:
         print_report(report)
-    return 0
+        for w in warnings:
+            print(f"ADVERTENCIA: {w}", file=sys.stderr)
+    return 1 if (args.check and warnings) else 0
 
 
 if __name__ == "__main__":

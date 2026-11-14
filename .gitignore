@@ -10,6 +10,8 @@ assets/
 # Generado
 asm/
 build/
+expected/
+objdiff.json
 *.o
 *.so
 *.map

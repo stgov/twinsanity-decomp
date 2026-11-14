@@ -13,6 +13,8 @@
 - `notes.py`: notas por archivo en `docs/notes/` con búsqueda FTS5.
 - `status.py`: resumen de progreso (`make status`, `docs/progress.json`).
 - `doctor.py`: diagnóstico de entorno (`make doctor`).
+- `compilers.py`: manifiesto SHA256 de `tools/compilers/` (`record` lo genera, `check` lo verifica).
+- `audit_externs.py`: informe de `extern D_*` duplicados o con tipos distintos en `src/`.
 - `docker_cleanup.sh`: limpieza selectiva de recursos Docker de `twinsanity-*` (dry-run por defecto).
 
 ## Decompilación y matching

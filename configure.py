@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import json
 import re
 import sys
 from pathlib import Path
@@ -23,6 +24,9 @@ UNDEF_SYMS = BUILD_DIR / "undefined_syms_auto.txt"
 ELF_PATH = BUILD_DIR / f"{BASENAME}.elf"
 ROM_PATH = BUILD_DIR / f"{BASENAME}.rom"
 MAP_PATH = BUILD_DIR / f"{BASENAME}.map"
+OBJDIFF_PATH = ROOT / "objdiff.json"
+# Objetos "esperados" (target) para objdiff: se generan con un build solo-asm del mismo split.
+EXPECTED_DIR = "expected"
 
 INCBIN_RE = re.compile(r'\.incbin\s+"([^"]+)"')
 INCLUDE_ASM_RE = re.compile(r'INCLUDE_ASM\s*\(\s*"([^"]+)"\s*,\s*([a-zA-Z0-9_]+)\s*\)')
@@ -86,6 +90,40 @@ def find_included_asms(c_file: Path) -> list[str]:
     return asms
 
 
+def build_objdiff_config(c_units: list[str], expected_dir: str = EXPECTED_DIR) -> dict:
+    """Construye objdiff.json: una unidad por archivo C (los .s ya coinciden por construcción).
+
+    `c_units` son rutas de objeto relativas al repo (p. ej. build/src/cod/151170.c.o).
+    base_path = nuestro objeto compilado; target_path = objeto del build solo-asm en
+    `expected_dir`, con la misma ruta relativa.
+    """
+    units = []
+    for obj in sorted(c_units):
+        src = obj.removeprefix("build/")
+        for suffix in (".c.o", ".o"):
+            if src.endswith(suffix):
+                src = src[: -len(suffix)]
+                break
+        units.append(
+            {
+                "name": src.removeprefix("src/"),
+                "target_path": f"{expected_dir}/{obj}",
+                "base_path": obj,
+                "metadata": {"source_path": f"{src}.c", "progress_categories": ["game"]},
+            }
+        )
+    return {
+        "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+        "custom_make": "ninja",
+        "custom_args": [],
+        "build_target": False,
+        "build_base": True,
+        "watch_patterns": ["src/**/*.c", "include/**/*.h", "include/**/*.inc"],
+        "progress_categories": [{"id": "game", "name": "Código del juego (.text)"}],
+        "units": units,
+    }
+
+
 def main() -> int:
     objects = parse_splat_depfile(DEPFILE_PATH)
     if not objects:
@@ -146,6 +184,7 @@ def main() -> int:
         writer.newline()
 
         obj_rel_paths: list[str] = []
+        c_unit_objs: list[str] = []
         for obj_path in objects:
             rel_from_build = obj_path.relative_to(BUILD_DIR)
             c_src = (ROOT / rel_from_build).with_suffix(".c")
@@ -171,6 +210,8 @@ def main() -> int:
 
             obj_str = rel(obj_path)
             obj_rel_paths.append(obj_str)
+            if rule == "cc":
+                c_unit_objs.append(obj_str)
             writer.build(
                 outputs=obj_str,
                 rule=rule,
@@ -199,7 +240,12 @@ def main() -> int:
         writer.newline()
         writer.default(rel(ROM_PATH))
 
+    OBJDIFF_PATH.write_text(
+        json.dumps(build_objdiff_config(c_unit_objs), indent=2) + "\n", encoding="utf-8"
+    )
+
     print(f"Generado {rel(ninja_path)} ({len(obj_rel_paths)} objetos).")
+    print(f"Generado {rel(OBJDIFF_PATH)} ({len(c_unit_objs)} unidades C).")
     return 0
 
 

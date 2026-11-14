@@ -53,8 +53,15 @@ if [ "$is_compile_only" -eq 1 ] && [ -n "$out_file" ]; then
     if [ -x "$WIBO_BIN" ] && [ -f "$CC1_2953_BIN" ]; then
         LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${e_args[@]}"
         "$WIBO_BIN" "$CC1_2953_BIN" -quiet -O2 -G8 -fopt-stack -mno-check-zero-division "$tmp_i" -o "$tmp_s"
-    else
+    elif [ "${EE_GCC_ALLOW_FALLBACK:-0}" = "1" ]; then
+        echo "AVISO: usando cc1 de ee-gcc 2.9-991111-01 (fallback); el resultado puede no igualar" >&2
         LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${s_args[@]}"
+    else
+        echo "ERROR: faltan wibo o cc1.exe 2.95.3 (compilador del proyecto)." >&2
+        echo "  esperado: $WIBO_BIN y $CC1_2953_BIN" >&2
+        echo "  ver docs/COMPILER.md y 'uv run python tools/compilers.py check'." >&2
+        echo "  (EE_GCC_ALLOW_FALLBACK=1 fuerza el cc1 2.9 solo para pruebas, sin garantía de match)" >&2
+        exit 1
     fi
     python3 "$ROOT_DIR/tools/ee_as_filter.py" "$tmp_s"
     LD_PRELOAD="$LIBINODE" "$EE_AS_BIN" -G8 -O2 -mabi=eabi -o "$out_file" "$tmp_s"

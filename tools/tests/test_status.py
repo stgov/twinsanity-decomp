@@ -58,3 +58,31 @@ def test_check_build_status(tmp_path: Path) -> None:
     # Mismatching SHA1
     cfg.write_text(yaml.safe_dump({"sha1": "badhash"}), encoding="utf-8")
     assert check_build_status(cfg, rom) == "FAIL"
+
+
+def test_count_include_asm(tmp_path: Path) -> None:
+    from tools.status import count_include_asm
+
+    (tmp_path / "a.c").write_text(
+        '#define INCLUDE_ASM(a, b)\nINCLUDE_ASM("asm/x", func_00100000);\n'
+        '  INCLUDE_ASM("asm/x", func_00100010);\n/* INCLUDE_ASM("asm/x", f) */\n',
+        encoding="utf-8",
+    )
+    assert count_include_asm(tmp_path) == 2
+    assert count_include_asm(tmp_path / "no_existe") == 0
+
+
+def test_consistency_warnings() -> None:
+    from tools.status import consistency_warnings
+
+    base = {
+        "total_functions": 10,
+        "matched_functions": 4,
+        "nonmatching_functions": 6,
+        "matched_bytes": 100,
+    }
+    assert consistency_warnings(base) == []
+    ok = {**base, "fn_db": {"matched": {"count": 4, "bytes": 100}}}
+    assert consistency_warnings(ok) == []
+    bad = {**base, "fn_db": {"matched": {"count": 5, "bytes": 120}}}
+    assert len(consistency_warnings(bad)) == 2

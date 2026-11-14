@@ -69,3 +69,19 @@ def test_main_json_output(capsys) -> None:
     data = json.loads(capsys.readouterr().out)
     assert data["ok"] is True
     assert len(data["checks"]) == 2
+
+
+def test_check_compilers(tmp_path: Path) -> None:
+    from tools import doctor
+
+    assert doctor.check_compilers(tmp_path).status == "fail"
+    comp = tmp_path / "tools" / "compilers"
+    comp.mkdir(parents=True)
+    (comp / "wibo").write_bytes(b"w")
+    assert doctor.check_compilers(tmp_path).status == "warn"
+    from tools import compilers
+
+    compilers.write_manifest(compilers.scan(comp), tmp_path / "tools" / "compilers.sha256")
+    assert doctor.check_compilers(tmp_path).status == "ok"
+    (comp / "wibo").write_bytes(b"cambiado")
+    assert doctor.check_compilers(tmp_path).status == "fail"

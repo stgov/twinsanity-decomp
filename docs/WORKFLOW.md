@@ -1,7 +1,7 @@
 # Flujo de trabajo: repo real + repo de servicio para agentes
 
 ```
-agentes ──commit/push──▶ agent  (bare: D:\git-auxiliares\twinsanity-agent.git)
+agentes ──commit/push──▶ agent  (bare: ../git-auxiliares/twinsanity-agent.git)
                            │  ramas agent/*, tags archive/*, espejo de main
 humano ──tools/promote.sh──▼
                          origin = este clon (main limpio, un commit por tarea)

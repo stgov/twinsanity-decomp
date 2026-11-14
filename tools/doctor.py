@@ -94,6 +94,28 @@ def check_assets(root: Path = ROOT) -> CheckResult:
     return CheckResult("assets", "ok", "ELF, compiladores y permuter presentes")
 
 
+def check_compilers(root: Path = ROOT) -> CheckResult:
+    """Verifica la toolchain contra tools/compilers.sha256 (si existe el manifiesto)."""
+    comp_dir = root / "tools" / "compilers"
+    manifest = root / "tools" / "compilers.sha256"
+    if not comp_dir.is_dir():
+        return CheckResult("compilers", "fail", "no existe tools/compilers (ver docs/COMPILER.md)")
+    if not manifest.is_file():
+        return CheckResult(
+            "compilers",
+            "warn",
+            "sin tools/compilers.sha256; un humano debe ejecutar 'tools/compilers.py record'",
+        )
+    try:
+        from tools.compilers import verify
+    except ModuleNotFoundError:
+        from compilers import verify  # type: ignore[no-redef]
+    problems = verify(comp_dir, manifest)
+    if problems:
+        return CheckResult("compilers", "fail", "; ".join(problems[:5]))
+    return CheckResult("compilers", "ok", "toolchain coincide con compilers.sha256")
+
+
 def check_git_state(root: Path = ROOT) -> CheckResult:
     br = _run(["git", "branch", "--show-current"], cwd=root)
     if br.returncode != 0:
@@ -173,6 +195,7 @@ def run_all_checks(root: Path = ROOT) -> list[CheckResult]:
         check_hooks(root),
         check_remotes(root),
         check_assets(root),
+        check_compilers(root),
         check_git_state(root),
         check_claims(root),
         check_skills(root),
