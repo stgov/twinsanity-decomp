@@ -21,6 +21,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import sqlite3
@@ -276,6 +277,15 @@ def cmd_list(args: argparse.Namespace) -> int:
     try:
         sweep(conn)
         rows = conn.fetchall("SELECT * FROM claims ORDER BY owner, kind, lo")
+        if getattr(args, "json", False):
+            print(
+                json.dumps(
+                    [dict(r) | {"mine": r["owner"] == args.owner} for r in rows],
+                    indent=2,
+                    ensure_ascii=False,
+                )
+            )
+            return 0
         if not rows:
             print("sin reclamos activos")
         for row in rows:
@@ -343,6 +353,7 @@ def build_parser() -> argparse.ArgumentParser:
     check.set_defaults(func=cmd_check)
     lst = sub.add_parser("list")
     lst.add_argument("--all", action="store_true")
+    lst.add_argument("--json", action="store_true")
     lst.set_defaults(func=cmd_list)
     rel = sub.add_parser("release")
     rel.add_argument("target", nargs="?")

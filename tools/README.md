@@ -1,0 +1,30 @@
+# Índice de herramientas (`tools/`)
+
+## Flujo multi-agente y Git
+- `next_task.sh`: entrada atómica (`claims add` + `agent_start.sh`).
+- `agent_start.sh` / `agent_push.sh` / `promote.sh`: ciclo de ramas `agent/*` y promoción a `main`.
+- `claims.py`: reclamos compartidos entre clones (`func_XXXXXXXX`, `0xLO-0xHI`, `family:NOMBRE`).
+- `cleanup_branches.sh`: limpieza segura (dry-run por defecto) de ramas ya archivadas en `archive/*`.
+- `guard_commit_msg.py` / `guard_no_binaries.py` / `agent_guard.py`: hooks de validación.
+- `sync_skills.py`: sincroniza `.agents/skills/` → `.claude/skills/`.
+
+## Base de datos, notas y diagnóstico
+- `fn_db.py`: base local `build/functions.db` (`next`, `done`, `stuck`, `stats`, `sync`, `families`).
+- `notes.py`: notas por archivo en `docs/notes/` con búsqueda FTS5.
+- `status.py`: resumen de progreso (`make status`, `docs/progress.json`).
+- `doctor.py`: diagnóstico de entorno (`make doctor`).
+- `docker_cleanup.sh`: limpieza selectiva de recursos Docker de `twinsanity-*` (dry-run por defecto).
+
+## Decompilación y matching
+- `next_function.sh` / `mark_done.sh` / `mark_stuck.sh`: wrappers rápidos de `fn_db.py`.
+- `m2c_fn.py` / `m2c_fn.sh`: borrador inicial con `m2c`.
+- `diff_fn.py` / `diff_fn.sh`: diff por función con `asm-differ`.
+- `fn_try.py` / `apply_batch.py`: compilación aislada rápida y aplicación de lotes.
+- `permute_fn.py` / `permute_fn.sh`: preparación y ejecución de `decomp-permuter`.
+- `asm_index.py` / `asm_patterns.py` / `gen_family.py` / `gen_trivial.py`: búsqueda de gemelas y generación masiva.
+
+## Build, verificación y pistas PAL
+- `ee-gcc` / `ee_as_filter.py` / `libinode64.c`: cadena de compilación EE GCC 2.95.3.
+- `verify.py` / `elf_info.sh`: verificación SHA1 (`make verify`) e inspección del ELF (`make info`).
+- `align_pal.py` / `pal_name.py` / `rename_pal.py`: alineación y consulta de nombres PAL.
+- `analyze_boundaries.py`: detección de fronteras de unidades de traducción.

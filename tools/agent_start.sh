@@ -23,16 +23,25 @@ git switch -c "${branch}"
 
 mkdir -p docs/agent-log
 log="docs/agent-log/${slug}.md"
-cat >"${log}" <<EOF
+now_utc="$(date -u +%Y-%m-%dT%H:%MZ)"
+base_sha="$(git rev-parse --short main)"
+if [ -f "docs/agent-log/_TEMPLATE.md" ]; then
+    sed -e "s|<slug>|${slug}|g" \
+        -e "s|<UTC>|${now_utc}|g" \
+        -e "s|<commit>|${base_sha}|g" \
+        "docs/agent-log/_TEMPLATE.md" >"${log}"
+else
+    cat >"${log}" <<EOF
 # ${branch}
 
 Bitácora del agente (solo vive en el repo de servicio; promote.sh la excluye de main).
 
-- Inicio: $(date -u +%Y-%m-%dT%H:%MZ)
-- Base: $(git rev-parse --short main)
+- Inicio: ${now_utc}
+- Base: ${base_sha}
 
 ## Intentos
 EOF
+fi
 git add "${log}"
 ALLOW_MAIN=0 git commit -q -m "docs(agent): inicia ${branch}"
 echo "Rama ${branch} lista. Bitácora: ${log}"

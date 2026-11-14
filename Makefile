@@ -1,4 +1,4 @@
-.PHONY: setup split lint fmt hooks test check info build verify status doctor clean infra-up infra-down
+.PHONY: setup split lint fmt hooks test check info build verify status doctor clean help infra-up infra-down
 YAML := config/SLUS_209.09.yaml
 
 setup:
@@ -44,6 +44,17 @@ doctor:
 
 clean:
 	rm -rf build asm build.ninja
+
+help:
+	@echo "Targets principales:"
+	@echo "  setup   - uv sync + pre-commit hooks"
+	@echo "  split   - ejecuta splat sobre config/SLUS_209.09.yaml"
+	@echo "  build   - configure.py + ninja"
+	@echo "  verify  - verifica SHA1 del ROM"
+	@echo "  check   - ruff lint/format + pre-commit + pytest"
+	@echo "  status  - resumen de progreso y docs/progress.json"
+	@echo "  info    - inspecciona el ELF original"
+	@echo "Ver índice completo de scripts en tools/README.md"
 
 infra-up:
 	docker compose -f infra/compose.db.yaml up -d --wait

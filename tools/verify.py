@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 import sys
 from pathlib import Path
 
@@ -37,31 +38,45 @@ def main(argv: list[str] | None = None) -> int:
         default=DEFAULT_ROM,
         help="Ruta al ROM construido (default: build/SLUS_209.09.rom)",
     )
+    parser.add_argument("--json", action="store_true", help="Salida en formato JSON")
     args = parser.parse_args(argv)
 
+    def _emit(ok: bool, *, expected: str = "", actual: str = "", error: str = "") -> int:
+        if args.json:
+            print(
+                json.dumps(
+                    {
+                        "ok": ok,
+                        "rom": str(args.rom),
+                        "expected": expected,
+                        "actual": actual,
+                        "error": error,
+                    }
+                )
+            )
+        elif error:
+            print(f"FAIL: {error}", file=sys.stderr)
+        elif ok:
+            print(f"OK: {actual} ({args.rom.name})")
+        else:
+            print(f"FAIL: {args.rom}")
+            print(f"  esperado: {expected}")
+            print(f"  obtenido: {actual}")
+        return 0 if ok else 1
+
     if not args.config.is_file():
-        print(f"FAIL: no existe config {args.config}", file=sys.stderr)
-        return 1
+        return _emit(False, error=f"no existe config {args.config}")
     if not args.rom.is_file():
-        print(f"FAIL: no existe ROM {args.rom}", file=sys.stderr)
-        return 1
+        return _emit(False, error=f"no existe ROM {args.rom}")
 
     with args.config.open(encoding="utf-8") as fh:
         cfg = yaml.safe_load(fh)
     expected = str(cfg.get("sha1", "")).strip().lower()
     if not expected:
-        print(f"FAIL: campo 'sha1' vacío en {args.config}", file=sys.stderr)
-        return 1
+        return _emit(False, error=f"campo 'sha1' vacío en {args.config}")
 
     actual = sha1_file(args.rom)
-    if actual == expected:
-        print(f"OK: {actual} ({args.rom.name})")
-        return 0
-
-    print(f"FAIL: {args.rom}")
-    print(f"  esperado: {expected}")
-    print(f"  obtenido: {actual}")
-    return 1
+    return _emit(actual == expected, expected=expected, actual=actual)
 
 
 if __name__ == "__main__":

@@ -246,6 +246,7 @@ def main(argv: list[str] | None = None) -> int:
         action="store_true",
         help="Solo imprime el estado sin escribir docs/progress.json",
     )
+    parser.add_argument("--json", action="store_true", help="Salida en formato JSON")
     args = parser.parse_args(argv)
 
     plan_data = parse_plan(PLAN_PATH)
@@ -265,7 +266,10 @@ def main(argv: list[str] | None = None) -> int:
             encoding="utf-8",
         )
 
-    print_report(report)
+    if args.json:
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+    else:
+        print_report(report)
     return 0
 
 

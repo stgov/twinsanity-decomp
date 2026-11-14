@@ -54,8 +54,9 @@ asm (checkpoint verde); luego se convierte función por función a C.
 ## Flujo de trabajo por tarea
 
 1. Abre `docs/PLAN.md`, ve a la fase activa y toma la primera tarea sin marcar.
-2. Inicia la tarea con `tools/agent_start.sh <fase-tarea-corta>` (crea `agent/<slug>` y su
-   bitácora `docs/agent-log/<slug>.md`). Nunca commitees en `main`.
+2. Inicia la tarea con `tools/next_task.sh --family <nombre>` o `tools/next_task.sh --target <obj>`
+   (camino único de entrada: reclama en `claims.py` y crea `agent/<slug>` + bitácora;
+   usa `tools/agent_start.sh <slug>` solo si el reclamo ya existe). Nunca commitees en `main`.
 3. Implementa el cambio mínimo que cumpla el criterio de aceptación de la tarea.
 4. Ejecuta `make check` (y `make verify` cuando exista). Deben pasar.
 5. Commit pequeño y atómico. Formato: `tipo(ámbito): resumen` con tipos

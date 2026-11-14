@@ -38,3 +38,39 @@ jobs:
 
       - name: Run tests (pytest)
         run: uv run pytest
+
+  postgres-tests:
+    name: PostgreSQL Claims Integration (Optional)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: decomp
+          POSTGRES_PASSWORD: decomp
+          POSTGRES_DB: twinsanity
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies with pg extra
+        run: uv sync --extra pg || uv sync
+      - name: Run pg tests
+        env:
+          TWINSANITY_DB_URL: postgresql://decomp:decomp@127.0.0.1:5432/twinsanity
+        run: uv run pytest -m pg
