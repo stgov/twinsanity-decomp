@@ -4,6 +4,7 @@ YAML := config/SLUS_209.09.yaml
 setup:
 	uv sync
 	uv run pre-commit install --hook-type pre-commit --hook-type commit-msg
+	uv run python tools/sync_skills.py
 
 split:
 	uv run python -m splat split $(YAML)
@@ -23,6 +24,7 @@ test:
 	uv run pytest
 
 check: lint hooks test
+	uv run python tools/sync_skills.py --check
 
 info:
 	bash tools/elf_info.sh extern/SLUS_209.09

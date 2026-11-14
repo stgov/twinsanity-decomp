@@ -1,6 +1,6 @@
 ---
 name: parallel-agent
-description: Trabajar como segundo agente en paralelo en el repo de Crash Twinsanity sin pisar al agente que ya está decompilando: clon y contenedor propios, ramas agent/*, push al remoto agent y promoción a main. Úsala cuando el usuario diga "otro agente", "en paralelo", "promueve", "sube los cambios" o cuando haya dos sesiones trabajando en el mismo proyecto.
+description: "Trabajar como segundo agente en paralelo en el repo de Crash Twinsanity sin pisar al agente que ya está decompilando: clon y contenedor propios, ramas agent/*, push al remoto agent y promoción a main. Úsala cuando el usuario diga 'otro agente', 'en paralelo', 'promueve', 'sube los cambios' o cuando haya dos sesiones trabajando en el mismo proyecto."
 ---
 
 # Segundo agente en paralelo
@@ -12,8 +12,8 @@ propio contenedor** (compose con otro nombre de proyecto). Reparte el trabajo po
 dos agentes nunca editan el mismo `src/cod/*.c`. Los archivos compartidos
 (`config/*.yaml`, `include/`, `docs/PLAN.md`) los toca solo uno por tanda.
 
-`build/functions.db` es por clon: sus reclamos no los ve el otro agente. Los reclamos compartidos
-viven en `/git-auxiliares/claims.db` y se gestionan con `tools/claims.py`:
+El estado de `tools/fn_db.py` es **local por clon**; los reclamos compartidos entre todos los
+agentes se gestionan con `tools/claims.py`:
 
 - Antes de empezar: `tools/claims.py list`, luego `tools/claims.py add <objetivo> --note "..."`
   (`func_XXXXXXXX`, rango `0xLO-0xHI` o `family:NOMBRE`). Si choca, elige otro objetivo.
@@ -39,6 +39,4 @@ viven en `/git-auxiliares/claims.db` y se gestionan con `tools/claims.py`:
   deja que él rebase sobre el nuevo `main`. No avances su `main` con `git pull` si diverge.
 - No incluyas en tu promoción versiones propias de funciones que otro agente ya igualó.
 - El host (Git Bash) no tiene `python3`; ejecuta los scripts con `docker exec <contenedor>`.
-- Un contenedor nuevo puede faltar libs de 32 bits (`libc6:i386 libstdc++6:i386`) para el
-  compilador, y el permuter necesita `mips-linux-gnu-objdump` (symlink a `mipsel-linux-gnu-`).
 - En Git Bash usa `MSYS_NO_PATHCONV=1` si una ruta absoluta de Linux se reescribe.

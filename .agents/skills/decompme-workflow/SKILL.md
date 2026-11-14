@@ -43,7 +43,7 @@ description: >-
 
 After bringing a match back from `decomp.me` or `decomp-permuter`:
 
-1. Apply single functions or batches via `uv run python tools/apply_batch.py <lote.json>` (automatically strips duplicate `extern` declarations, checks `ninja <.o>`, runs `make build verify`, and updates `build/functions.db`), or insert manually into `src/cod/<unit>.c` reusing existing `extern`/`struct` declarations.
+1. Apply single functions or batches via `uv run python tools/apply_batch.py <lote.json>` (automatically strips duplicate `extern` declarations, checks `ninja <.o>`, runs `make build verify`, and updates `fn_db`), or insert manually into `src/cod/<unit>.c` reusing existing `extern`/`struct` declarations.
 2. Confirm:
    ```bash
    make build verify

@@ -7,12 +7,11 @@ description: Igualar a mano una función del proyecto Crash Twinsanity (PS2) al 
 
 Meta: C que, con el compilador retail (ee-gcc 2.95.3, `-O2 -G8`), produzca exactamente las mismas
 instrucciones. Se valida con `make verify` (SHA1 de toda la ROM). Una función solo está "matched"
-si lo dice un script, nunca por inspección visual.
+si lo dice un script, nunca por inspección visual. Para el flujo de ramas y reclamos consulta `parallel-agent`.
 
 ## Bucle
 
-1. Elige la función: `tools/next_function.sh` o por tamaño en `build/functions.db`
-   (`tools/fn_db.py`). Las hojas de 36–100 B sin `jal` rinden más.
+1. Elige la función: `tools/next_function.sh` o `tools/fn_db.py` (`next`, `stats`). Las hojas de 36–100 B sin `jal` rinden más.
 2. Lee el asm con `grep -n`/`sed -n` en `asm/nonmatchings/cod/<seg>/<func>.s`. Nunca `cat` de `asm/`.
 3. **Antes de escribir C, busca vecinas ya igualadas**: `tools/asm_index.py query func_X`
    (requiere `tools/asm_index.py build` tras cada `make build` + `fn_db.py import`; tarda ~5 s).
@@ -61,7 +60,7 @@ si lo dice un script, nunca por inspección visual.
   aislada, sin filtro) el diff mostrará esos `nop` de menos aunque en el build real coincida. Confirma con
   `make verify`.
 - **Diferencia de una instrucción en el prólogo** (`move s0,a0` antes de `sd s1`): no la han resuelto
-  ni permutaciones ni el permuter (familia `dtor-multi`, ver `docs/NOTES.md`).
+  ni permutaciones ni el permuter (familia `dtor-multi`).
 - **Thunks C++** (`lw vt,8(this); lh adj,0x20(vt); lw fn,0x24(vt); jalr`): llamada virtual con
   ajuste de `this`: `((void(*)(char*,int))*(void**)(vt+0x24))(self+*(short*)(vt+0x20), arg[1])`.
 
@@ -88,6 +87,3 @@ Para casos más difíciles existe `tools/permute_fn.sh` (decomp-permuter).
   no se ha encontrado forma de C que lo cambie (probados tipos, literales, bitfields).
 - `lw` + `dsrl` y un `nop` tras `mfc1` que el original no tiene.
 - Leer un global por `lui` a un registro de argumento (`lui $4; lw $4,%lo($4)`): gcc usa `$2` + `$4`.
-
-Registra intentos fallidos en `docs/agent-log/<slug>.md`. Los límites de AGENTS.md aplican:
-nunca imprimir archivos enormes, nunca editar `asm/` ni `build/` a mano.

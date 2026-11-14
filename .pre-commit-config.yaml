@@ -34,3 +34,8 @@ repos:
         entry: python3 tools/guard_commit_msg.py
         language: system
         stages: [commit-msg]
+      - id: sync-skills-check
+        name: verificar skills sincronizadas (.agents/skills == .claude/skills)
+        entry: python3 tools/sync_skills.py --check
+        language: system
+        pass_filenames: false

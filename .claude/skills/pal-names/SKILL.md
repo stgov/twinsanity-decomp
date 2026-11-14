@@ -14,7 +14,7 @@ NTSC-U (`SLUS_209.09`) con matching byte a byte, así que lo usamos como **pista
 - **No copiar su C++.** El código de Smartkin/HAB3X está publicado sin licencia (derechos
   reservados); solo los commits posteriores del port son MIT. Leerlo para entender la lógica vale;
   pegarlo no. No es asesoría legal.
-- **Los nombres son hipótesis** (AGENTS.md: "no inventes"). Anótalos en `docs/NOTES.md` con el
+- **Los nombres son hipótesis** (AGENTS.md: "no inventes"). Regístralos en las notas del proyecto con el
   tamaño y la evidencia; no los pongas en `config/symbol_addrs.txt` sin confirmación del usuario.
 - No hay binario PAL: no se puede verificar por instrucciones.
 
@@ -22,7 +22,7 @@ NTSC-U (`SLUS_209.09`) con matching byte a byte, así que lo usamos como **pista
 
 1. Descarga (o clona en un directorio temporal fuera del repo) y copia su `symbol_addrs.txt` a
    `build/pal_syms.txt`.
-2. `python3 tools/align_pal.py` → `build/pal_ntsc_align.json`. Empareja por la secuencia de
+2. `uv run python tools/align_pal.py` → `build/pal_ntsc_align.json`. Empareja por la secuencia de
    tamaños de función (difflib): ~3.600 de 8.300 funciones, ~1.100 con nombre. Las direcciones
    se desplazan (+0x10, +0x90…) pero las funciones grandes y de tamaño único son fiables; las
    pequeñas pueden dar falsos positivos.

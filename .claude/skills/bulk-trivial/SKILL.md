@@ -11,7 +11,7 @@ funciones con ramas ni lógica; para esas usa `match-function`.
 ## Flujo
 
 1. Asegura que el segmento está en `c` en `config/SLUS_209.09.yaml` (`make split` genera los
-   `src/cod/*.c` con `INCLUDE_ASM`). Después: `python3 tools/fn_db.py import`.
+   `src/cod/*.c` con `INCLUDE_ASM`). Después: `uv run python tools/fn_db.py import`.
 2. Busca familias con `tools/asm_patterns.py <tam_max>`: lista los patrones más repetidos.
 3. Genera: `tools/gen_trivial.py <dir_min> <dir_max> <tam_max>` (rangos por segmento).
 4. `make build && make verify`. El SHA1 de la ROM completa es el juez: si falla, **bisecta**
