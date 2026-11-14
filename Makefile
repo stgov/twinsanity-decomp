@@ -1,4 +1,4 @@
-.PHONY: setup split lint fmt hooks test check info build verify status clean
+.PHONY: setup split lint fmt hooks test check info build verify status clean doctor
 YAML := config/SLUS_209.09.yaml
 
 setup:
@@ -36,6 +36,9 @@ verify: build
 
 status:
 	uv run python tools/status.py
+
+doctor:
+	uv run python tools/doctor.py
 
 clean:
 	rm -rf build asm build.ninja

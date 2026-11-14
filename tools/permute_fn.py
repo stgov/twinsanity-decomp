@@ -46,7 +46,7 @@ def prepare_permuter_dir(
     src_file: Path | None = None,
 ) -> Path:
     if out_dir is None:
-        out_dir = PROJECT_ROOT / "nonmatchings" / func_name
+        out_dir = PROJECT_ROOT / "build" / "nonmatchings" / func_name
     out_dir.mkdir(parents=True, exist_ok=True)
 
     # 1. Extraer y ensamblar target.s -> target.o

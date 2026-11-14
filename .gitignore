@@ -27,6 +27,8 @@ parser.out
 tools/decomp-permuter/
 tools/compilers/
 nonmatchings/
+mc0/
+mc1/
 debug_*.c
 debug_*.o
 build.ninja
