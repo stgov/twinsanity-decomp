@@ -1,22 +1,23 @@
-FROM ubuntu:24.04
+FROM ubuntu@sha256:534baea6a22c03a63003dbc8dbe78fe34bc0d7e595d9a9dc9834884ff530eb55
 
 ARG DEBIAN_FRONTEND=noninteractive
 ARG UID=1000
 ARG GID=1000
 
-# Herramientas base:
-# - binutils-mipsel-linux-gnu: ensamblador/linker MIPS little-endian (la EE de PS2 es little-endian)
-# - binutils: readelf/objdump nativos para inspeccionar el ELF
-# - genisoimage (isoinfo) y p7zip-full: extraer el ELF del ISO
-RUN apt-get update && apt-get install -y --no-install-recommends \
+# Herramientas base + soporte i386 (EEGCC 2.9x es 32-bit) en una sola capa
+RUN dpkg --add-architecture i386 \
+    && apt-get update && apt-get install -y --no-install-recommends \
         binutils \
         binutils-mipsel-linux-gnu \
         build-essential \
         ca-certificates \
         curl \
         file \
+        gcc-multilib \
         genisoimage \
         git \
+        libc6:i386 \
+        libstdc++6:i386 \
         ninja-build \
         p7zip-full \
         python3 \
@@ -26,13 +27,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && ln -s /usr/bin/mipsel-linux-gnu-objdump /usr/local/bin/mips-linux-gnu-objdump
 
-# Los compiladores EE antiguos (GCC 2.9x) suelen ser binarios de 32 bits.
-RUN dpkg --add-architecture i386 && apt-get update \
-    && apt-get install -y --no-install-recommends libc6:i386 libstdc++6:i386 gcc-multilib \
-    && rm -rf /var/lib/apt/lists/*
-
-# uv (gestor de dependencias de Python)
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+# uv (gestor de dependencias de Python, versión fijada)
+COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /uvx /usr/local/bin/
 
 # Usuario no-root con tu UID para que los archivos del volumen no queden como root
 RUN (userdel -r ubuntu 2>/dev/null || true) \
@@ -50,7 +46,7 @@ ENV LANG=C.UTF-8 \
     UV_PROJECT_ENVIRONMENT=/opt/venv \
     UV_LINK_MODE=copy \
     PATH="/opt/venv/bin:${PATH}"
-RUN mkdir -p /opt/venv && chown dev:dev /opt/venv
+RUN mkdir -p /opt/venv /home/dev/.cache/uv /home/dev/.cache/pre-commit && chown -R dev:dev /opt/venv /home/dev/.cache
 
 USER dev
 
