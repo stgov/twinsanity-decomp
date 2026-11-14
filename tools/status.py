@@ -174,7 +174,12 @@ def collect_decomp_metrics(config_path: Path) -> dict[str, Any]:
 
     if DB_PATH.is_file():
         try:
-            with sqlite3.connect(DB_PATH) as conn:
+            try:
+                from tools.fn_db import open_db
+            except ModuleNotFoundError:
+                from fn_db import open_db  # type: ignore[no-redef]
+
+            with open_db(DB_PATH, row_factory=None) as conn:
                 rows = conn.execute(
                     "SELECT status, COUNT(*), COALESCE(SUM(size), 0) FROM functions GROUP BY status"
                 ).fetchall()

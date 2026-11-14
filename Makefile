@@ -1,4 +1,4 @@
-.PHONY: setup split lint fmt hooks test check info build verify status clean doctor
+.PHONY: setup split lint fmt hooks test check info build verify status doctor clean infra-up infra-down
 YAML := config/SLUS_209.09.yaml
 
 setup:
@@ -44,3 +44,9 @@ doctor:
 
 clean:
 	rm -rf build asm build.ninja
+
+infra-up:
+	docker compose -f infra/compose.db.yaml up -d --wait
+
+infra-down:
+	docker compose -f infra/compose.db.yaml down

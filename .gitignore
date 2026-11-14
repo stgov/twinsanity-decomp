@@ -34,3 +34,4 @@ debug_*.o
 build.ninja
 .ninja_deps
 .ninja_log
+.env

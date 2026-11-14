@@ -15,7 +15,6 @@ Uso: tools/align_pal.py [dir_max_ntsc=0x2AF280]
 import difflib
 import json
 import re
-import sqlite3
 import sys
 from pathlib import Path
 
@@ -33,7 +32,12 @@ def main() -> None:
         (a, name, pal[i + 1][0] - a if i + 1 < len(pal) else None)
         for i, (a, name) in enumerate(pal)
     ]
-    db = sqlite3.connect("build/functions.db")
+    try:
+        from tools.fn_db import open_db
+    except ModuleNotFoundError:
+        from fn_db import open_db  # type: ignore[no-redef]
+
+    db = open_db(row_factory=None)
     ours = db.execute(
         "select addr, name, size from functions where addr<? order by addr", (limit,)
     ).fetchall()

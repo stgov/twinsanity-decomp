@@ -14,7 +14,6 @@ Después: make build && make verify; si falla, bisecta por familia o por rango.
 
 import glob
 import re
-import sqlite3
 import sys
 from pathlib import Path
 
@@ -289,9 +288,14 @@ FAMILIES = {
 
 
 def main() -> None:
+    try:
+        from tools.fn_db import open_db
+    except ModuleNotFoundError:
+        from fn_db import open_db  # type: ignore[no-redef]
+
     lo, hi = int(sys.argv[1], 0), int(sys.argv[2], 0)
     chosen = sys.argv[3:] or list(FAMILIES)
-    db = sqlite3.connect("build/functions.db")
+    db = open_db(row_factory=None)
     rows = db.execute(
         "select name from functions where addr>=? and addr<? and status='pending' order by addr",
         (lo, hi),

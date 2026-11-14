@@ -11,7 +11,6 @@ Después: make build && make verify. Si falla, bisecta el lote (rango más peque
 
 import glob
 import re
-import sqlite3
 import sys
 from pathlib import Path
 
@@ -68,8 +67,13 @@ def generate(name: str, asm: str) -> str | None:
 
 
 def main() -> None:
+    try:
+        from tools.fn_db import open_db
+    except ModuleNotFoundError:
+        from fn_db import open_db  # type: ignore[no-redef]
+
     lo, hi, max_size = (int(a, 0) for a in sys.argv[1:4])
-    db = sqlite3.connect("build/functions.db")
+    db = open_db(row_factory=None)
     rows = db.execute(
         "select name from functions where addr>=? and addr<? and status='pending' and size<=? "
         "order by addr",

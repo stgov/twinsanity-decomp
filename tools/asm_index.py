@@ -23,7 +23,6 @@ import json
 import math
 import random
 import re
-import sqlite3
 import subprocess
 import sys
 from collections import Counter
@@ -160,8 +159,14 @@ def c_sources(names: set[str]) -> dict[str, tuple[str, int, str]]:
 def cmd_build(_: argparse.Namespace) -> int:
     if not ELF.is_file() or not DB.is_file():
         sys.exit("Falta build/SLUS_209.09.elf o build/functions.db (make build; fn_db.py import)")
+    try:
+        from tools.fn_db import open_db
+    except ModuleNotFoundError:
+        from fn_db import open_db  # type: ignore[no-redef]
+
     insns = disassemble()
-    rows = sqlite3.connect(DB).execute("select addr, name, size, status from functions").fetchall()
+    with open_db(DB, row_factory=None) as db:
+        rows = db.execute("select addr, name, size, status from functions").fetchall()
     matched = {name for _, name, _, status in rows if status == "matched"}
     csrc = c_sources(matched)
     funcs = []

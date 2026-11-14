@@ -12,6 +12,11 @@ dependencies = [
     "toml>=0.10.2",
 ]
 
+[project.optional-dependencies]
+pg = [
+    "psycopg[binary]>=3.2",
+]
+
 [dependency-groups]
 dev = [
     "pre-commit",
@@ -38,3 +43,6 @@ select = ["E", "F", "I", "B", "UP"]
 testpaths = ["tools/tests"]
 pythonpath = ["."]
 norecursedirs = ["tools/decomp-permuter", "extern", "build", "asm", ".venv"]
+markers = [
+    "pg: pruebas de integración contra PostgreSQL (requieren TWINSANITY_DB_URL)",
+]

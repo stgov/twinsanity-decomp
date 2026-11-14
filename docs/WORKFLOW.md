@@ -38,3 +38,4 @@ humano ──tools/promote.sh──▼
 - Ramas paralelas: un clon aparte por agente (los `git worktree` guardan rutas absolutas
   y no funcionan entre host y contenedor). Se retoma en la tarea 6.4 del plan.
 - Un humano que deba commitear directo en `main` puede usar `ALLOW_MAIN=1 git commit ...`.
+- **Reclamos con PostgreSQL (`TWINSANITY_DB_URL`)**: levantar con `make infra-up` (`postgres:16-alpine` en `127.0.0.1:54329` y red `twinsanity-net`). Si `TWINSANITY_DB_URL` está definida y la DB no responde, `tools/claims.py` falla explícitamente (nunca degrada a SQLite en silencio). **El agente NO debe continuar sin reclamo**; solo usa `tools/claims.py --db <ruta>` local si el humano lo autoriza expresamente.

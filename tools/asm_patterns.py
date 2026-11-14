@@ -8,7 +8,6 @@ Uso: tools/asm_patterns.py [tamaño_máx=32] [dir_máx=0x2AF280]
 
 import glob
 import re
-import sqlite3
 import sys
 from collections import Counter
 from pathlib import Path
@@ -23,9 +22,14 @@ def instructions(path: str) -> list[str]:
 
 
 def main() -> None:
+    try:
+        from tools.fn_db import open_db
+    except ModuleNotFoundError:
+        from fn_db import open_db  # type: ignore[no-redef]
+
     max_size = int(sys.argv[1], 0) if len(sys.argv) > 1 else 32
     max_addr = int(sys.argv[2], 0) if len(sys.argv) > 2 else 0x2AF280
-    db = sqlite3.connect("build/functions.db")
+    db = open_db(row_factory=None)
     rows = db.execute(
         "select name from functions where status='pending' and size<=? and addr<?",
         (max_size, max_addr),

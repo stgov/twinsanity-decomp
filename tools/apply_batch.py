@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import json
 import re
-import sqlite3
 import subprocess
 import sys
 from pathlib import Path
@@ -140,7 +139,12 @@ def _make_build_verify() -> bool:
 def _mark_matched_in_db(names: list[str], db_path: Path = DB_PATH) -> None:
     if not names or not db_path.is_file():
         return
-    conn = sqlite3.connect(db_path)
+    try:
+        from tools.fn_db import open_db
+    except ModuleNotFoundError:
+        from fn_db import open_db  # type: ignore[no-redef]
+
+    conn = open_db(db_path)
     try:
         with conn:
             for name in names:

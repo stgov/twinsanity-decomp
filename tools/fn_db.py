@@ -29,11 +29,18 @@ DEFAULT_TIMEOUT_MINUTES = 30
 VALID_STATUSES = ("pending", "claimed", "matched", "stuck", "skipped")
 
 
-def get_db(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
+def open_db(
+    db_path: Path = DEFAULT_DB_PATH, *, row_factory: Any = sqlite3.Row
+) -> sqlite3.Connection:
+    """Abre la base SQLite local de funciones (punto único de acceso)."""
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(db_path)
-    conn.row_factory = sqlite3.Row
+    conn.row_factory = row_factory
     return conn
+
+
+def get_db(db_path: Path = DEFAULT_DB_PATH) -> sqlite3.Connection:
+    return open_db(db_path)
 
 
 def init_db(conn: sqlite3.Connection) -> None:
