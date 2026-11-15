@@ -1,4 +1,4 @@
-.PHONY: setup split lint fmt hooks test check info build verify status doctor clean help infra-up infra-down
+.PHONY: setup split lint fmt hooks test check info build verify nonmatching status doctor clean help infra-up infra-down
 YAML := config/SLUS_209.09.yaml
 
 setup:
@@ -25,6 +25,7 @@ test:
 
 check: lint hooks test
 	uv run python tools/sync_skills.py --check
+	uv run python tools/check_symbols.py
 
 info:
 	bash tools/elf_info.sh extern/SLUS_209.09
@@ -35,6 +36,11 @@ build:
 
 verify: build
 	uv run python tools/verify.py
+	uv run python tools/check_map.py
+
+nonmatching:
+	NON_MATCHING=1 uv run python configure.py
+	ninja
 
 status:
 	uv run python tools/status.py

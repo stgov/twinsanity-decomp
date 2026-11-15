@@ -39,6 +39,9 @@ jobs:
       - name: Run tests (pytest)
         run: uv run pytest
 
+      - name: Check symbol and source consistency
+        run: uv run python tools/check_symbols.py
+
   postgres-tests:
     name: PostgreSQL Claims Integration (Optional)
     runs-on: ubuntu-latest

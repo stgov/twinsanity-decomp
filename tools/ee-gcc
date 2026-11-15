@@ -18,6 +18,7 @@ if [ ! -f "$LIBINODE" ]; then
 fi
 
 out_file=""
+dep_file=""
 is_compile_only=0
 s_args=()
 e_args=()
@@ -33,6 +34,10 @@ for ((i=1; i<=$#; i++)); do
         out_file="${!next_idx:-}"
         s_args+=("-o")
         e_args+=("-o")
+    elif [ "$arg" = "-MD" ]; then
+        next_idx=$((i+1))
+        dep_file="${!next_idx:-}"
+        i=$((i+1))
     else
         s_args+=("$arg")
         e_args+=("$arg")
@@ -51,7 +56,13 @@ if [ "$is_compile_only" -eq 1 ] && [ -n "$out_file" ]; then
         fi
     done
     if [ -x "$WIBO_BIN" ] && [ -f "$CC1_2953_BIN" ]; then
-        LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${e_args[@]}"
+        if [ -n "$dep_file" ]; then
+            mkdir -p "$(dirname "$dep_file")"
+            LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" -Wp,-MD,"$dep_file" "${e_args[@]}"
+            sed -i "1s|^[^:]*:|${out_file}:|" "$dep_file"
+        else
+            LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${e_args[@]}"
+        fi
         "$WIBO_BIN" "$CC1_2953_BIN" -quiet -O2 -G8 -fopt-stack -mno-check-zero-division "$tmp_i" -o "$tmp_s"
     else
         LD_PRELOAD="$LIBINODE" "$EE_GCC_BIN" "${s_args[@]}"

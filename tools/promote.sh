@@ -61,8 +61,10 @@ fi
 make check
 verified="make check"
 if [ "${skip_verify}" -eq 0 ]; then
+    make clean
+    make split
     make verify
-    verified="make check, make verify"
+    verified="make check, make clean+split+verify"
     uv run python tools/fn_db.py sync || true
     uv run python tools/status.py >/dev/null || true
 else

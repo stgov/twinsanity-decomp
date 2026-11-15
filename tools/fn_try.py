@@ -49,7 +49,7 @@ def compile_words(name: str, source: str, tag: str = "t") -> tuple[list[tuple[st
     src = Path(f"build/{tag}_{name}.c")
     obj = Path(f"build/{tag}_{name}.o")
     src.write_text(source)
-    cmd = ["tools/ee-gcc", "-c", "-O2", "-G" + os.environ.get("GN", "8"), "-fopt-stack"]
+    cmd = ["tools/ee-gcc", "-c", "-O2", "-G" + os.environ.get("GN", "8"), "-Iinclude"]
     res = subprocess.run([*cmd, "-o", str(obj), str(src)], capture_output=True, text=True)
     if res.returncode:
         return [], res.stderr

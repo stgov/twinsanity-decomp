@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -86,11 +88,45 @@ def find_included_asms(c_file: Path) -> list[str]:
     return asms
 
 
+def generate_objdiff_config(objects: list[Path]) -> None:
+    """Genera objdiff.json con las unidades de traducción del proyecto."""
+    units: list[dict[str, object]] = []
+    for obj_path in objects:
+        rel_from_build = obj_path.relative_to(BUILD_DIR)
+        c_src = (ROOT / rel_from_build).with_suffix(".c")
+        if c_src.is_file():
+            name = rel_from_build.with_suffix("").as_posix()
+            if name.startswith("src/"):
+                name = name[4:]
+            units.append(
+                {
+                    "name": name,
+                    "base_path": rel(obj_path),
+                    "metadata": {
+                        "source_path": rel(c_src),
+                    },
+                }
+            )
+    payload = {
+        "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+        "custom_make": "ninja",
+        "custom_args": [],
+        "build_target": False,
+        "build_base": True,
+        "watch_patterns": ["src/**/*.c", "include/**/*.h"],
+        "units": units,
+    }
+    (ROOT / "objdiff.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
+
+
 def main() -> int:
     objects = parse_splat_depfile(DEPFILE_PATH)
     if not objects:
         print(f"Error: no se encontraron objetos en {rel(DEPFILE_PATH)}.", file=sys.stderr)
         return 1
+
+    non_matching = os.environ.get("NON_MATCHING", "0") == "1"
+    cflags = "-O2 -G8 -Iinclude" + (" -DNON_MATCHING" if non_matching else "")
 
     ninja_path = ROOT / "build.ninja"
     with ninja_path.open("w", encoding="utf-8", newline="\n") as fh:
@@ -99,7 +135,7 @@ def main() -> int:
         writer.newline()
 
         writer.variable("cc", "bash tools/ee-gcc")
-        writer.variable("cflags", "-O2 -G8 -Iinclude")
+        writer.variable("cflags", cflags)
         writer.variable("as", "mipsel-linux-gnu-as")
         writer.variable(
             "asflags",
@@ -117,8 +153,10 @@ def main() -> int:
 
         writer.rule(
             "cc",
-            command="$cc -c $cflags -o $out $in",
+            command="$cc -c $cflags -MD $out.d -o $out $in",
             description="CC $in",
+            depfile="$out.d",
+            deps="gcc",
         )
         writer.rule(
             "as",
@@ -198,6 +236,9 @@ def main() -> int:
         )
         writer.newline()
         writer.default(rel(ROM_PATH))
+
+    generate_objdiff_config(objects)
+    return 0
 
     print(f"Generado {rel(ninja_path)} ({len(obj_rel_paths)} objetos).")
     return 0

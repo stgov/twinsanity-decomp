@@ -32,6 +32,7 @@ mc1/
 debug_*.c
 debug_*.o
 build.ninja
+objdiff.json
 .ninja_deps
 .ninja_log
 .env

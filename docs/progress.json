@@ -77,16 +77,12 @@
     "c_source_files": 19,
     "fn_db": {
       "matched": {
-        "count": 3809,
-        "bytes": 186668
+        "count": 3790,
+        "bytes": 184124
       },
       "pending": {
-        "count": 5385,
-        "bytes": 1735632
-      },
-      "stuck": {
-        "count": 1,
-        "bytes": 208
+        "count": 5413,
+        "bytes": 1738328
       }
     }
   }

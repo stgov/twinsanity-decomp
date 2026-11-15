@@ -8,6 +8,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import shutil
@@ -167,12 +168,41 @@ def check_docker_image(root: Path = ROOT) -> CheckResult:
     return CheckResult("docker_image", "ok", f"twinsanity-decomp-dev ({img_created})")
 
 
+def check_toolchain(root: Path = ROOT) -> CheckResult:
+    manifest = root / "config" / "toolchain.sha256"
+    if not manifest.is_file():
+        return CheckResult("toolchain", "warn", "sin config/toolchain.sha256")
+    mismatches: list[str] = []
+    missing: list[str] = []
+    for raw in manifest.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        expected_hash, rel_path = line.split(None, 1)
+        target = root / rel_path.strip()
+        if not target.is_file():
+            missing.append(rel_path.strip())
+            continue
+        digest = hashlib.sha256()
+        with target.open("rb") as fh:
+            for chunk in iter(lambda: fh.read(65536), b""):
+                digest.update(chunk)
+        if digest.hexdigest().lower() != expected_hash.lower():
+            mismatches.append(rel_path.strip())
+    if missing:
+        return CheckResult("toolchain", "fail", f"faltan binarios: {', '.join(missing)}")
+    if mismatches:
+        return CheckResult("toolchain", "fail", f"SHA256 distinto en: {', '.join(mismatches)}")
+    return CheckResult("toolchain", "ok", "SHA256 del toolchain verificado")
+
+
 def run_all_checks(root: Path = ROOT) -> list[CheckResult]:
     return [
         check_environment(root),
         check_hooks(root),
         check_remotes(root),
         check_assets(root),
+        check_toolchain(root),
         check_git_state(root),
         check_claims(root),
         check_skills(root),

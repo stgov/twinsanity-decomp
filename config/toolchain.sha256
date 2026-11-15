@@ -1,0 +1,5 @@
+# SHA256 esperados del toolchain retail (tools/compilers/)
+64d0a50fef499da0b98177eb5e79e41dfb066ad44246b137c78a266ef97ee265  tools/compilers/ee-gcc2.9-991111-01/bin/ee-gcc
+82e98546816d6d97ede5cda29deff86bb0c93b9fa456dd6a50520475bee39ff3  tools/compilers/ee-gcc2.9-991111/ee/bin/as
+0393bcd31f91a6b9f0255db97f1cc99eba78ee8fc003e9a04dfabed1ae1d522e  tools/compilers/ee-gcc2.95.3-136/lib/gcc-lib/ee/2.95.3/cc1.exe
+8a8490a6172aa4f0f6ddcadb144ca96f51da6e90e6648ce9adaf4f6babb6e00b  tools/compilers/wibo
