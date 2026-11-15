@@ -231,19 +231,98 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011B910);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BC10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BE48);
+struct Vec4_11BE48 {
+    float x, y, z, w;
+};
+struct Vec2_11BE48 {
+    float x, y;
+};
+struct Sub_11BE48 {
+    int a, b;
+};
+extern int D_0030A120;
+extern struct Vec2_11BE48 D_0030A128;
+extern struct Sub_11BE48 D_0030A130;
+extern int D_0030A138;
+extern struct Vec4_11BE48 D_0030AB10;
+extern char D_0030B720[];
+
+void func_00101218(void *, float, float, float, float);
+void func_0011BFA0(int *, int, float);
+void func_001FFDC0(void *);
+
+static __inline__ void init_vec4_11BE48(
+    struct Vec4_11BE48 *v, float x, float y, float z, float w
+) {
+    v->x = x;
+    v->y = y;
+    v->z = z;
+    v->w = w;
+}
+
+static __inline__ void init_vec2_11BE48(struct Vec2_11BE48 *v, float x, float y) {
+    v->x = x;
+    v->y = y;
+}
+
+void func_0011BE48(int arg0, int arg1) {
+    if (arg1 == 0xFFFF && arg0 != 0) {
+        int i;
+        D_0030A120 = 0;
+        init_vec4_11BE48(&D_0030AB10, 0.0f, 1.0f, 0.0f, 1.0f);
+        init_vec2_11BE48(&D_0030A128, 0.01f, 0.01f);
+        func_00101218(&D_0030A130, 0.0f, 0.0f, 0.0f, 0.5f);
+        func_0011BFA0(&D_0030A138, 0, 0.7853981852531433f);
+        i = 0x2F;
+        while (i-- != 0) {
+        }
+        func_001FFDC0(D_0030B720);
+    }
+    __asm__ volatile ("");
+}
 
 extern int D_002E6FA8[]; void func_0011BF10(int *a, int i) { *a = D_002E6FA8[i]; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BF30);
+void func_00101728(char *, float);
+void func_00101748(char *, float);
+void func_00101768(char *, float);
+void func_00101788(char *, float);
+
+void func_0011BF30(void *self, float r, float g, float b) {
+    func_00101748(self, r);
+    func_00101768(self, g);
+    func_00101788(self, b);
+    func_00101728(self, 1.0f);
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BF98);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011BFA0);
+void func_0011BFA0(int *out, int mode, float angle) {
+    switch (mode) {
+    case 1:
+        *out = (int)(angle * 182.04445f);
+        break;
+    case 2:
+        *out = (int)(angle * 65536.0f);
+        break;
+    default:
+        *out = (int)(angle * 10430.378f);
+        break;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C008);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C030);
+float func_0011C030(float *v, float min_len_sq) {
+    float len_sq = v[0] * v[0] + v[1] * v[1] + v[2] * v[2];
+    float res;
+    if (!(min_len_sq < len_sq)) {
+        return 0.0f;
+    }
+    __asm__("nop\n\tnop\n\tsqrt.s %0, %1\n\tnop\n\tnop" : "=f"(res) : "f"(len_sq));
+    return 1.0f / res;
+}
 
 typedef int quadword_11C098 __attribute__((mode(TI)));
 void *func_0011C098(quadword_11C098 *dst, const quadword_11C098 *src) {
@@ -1856,7 +1935,21 @@ void func_0011EDC0(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EE18);
+typedef int qword_11EE18 __attribute__((mode(TI)));
+
+void func_0011EE18(char *a0, float *a1) {
+    qword_11EE18 q = *(qword_11EE18 *)a1;
+    unsigned long f = *(unsigned long *)(a0 + 0xC0) | 0x80000;
+    float x, y, z, sum, res;
+    *(qword_11EE18 *)(a0 + 0xA0) = q;
+    x = a1[0];
+    y = a1[1];
+    z = a1[2];
+    *(unsigned long *)(a0 + 0xC0) = f;
+    sum = x * x + y * y + z * z;
+    __asm__("nop\n\tnop\n\tsqrt.s %0, %1" : "=f"(res) : "f"(sum));
+    *(float *)(a0 + 0xD8) = res;
+}
 
 int func_00191E18();
 void func_0011EE68(void) {
@@ -1864,7 +1957,11 @@ void func_0011EE68(void) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EE88);
+void func_0011EE88(char *a0, char *a1) {
+    char *vt = *(char **)(a0 + 0x14);
+    (*(void (**)(char *))(vt + 0xC4))(a0 + *(short *)(vt + 0xC0));
+    *(int *)(a0 + 8) = *(int *)(a1 + 4);
+}
 
 void func_0011EED0(void) {
 }
@@ -1903,7 +2000,20 @@ int func_0011EFB8(int a0, int a1, int a2) {
     return 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EFE0);
+extern int D_003D1AE8[];
+extern int D_003D1B10[];
+extern int D_003D1B38[];
+extern unsigned char D_003D1B60[];
+
+void func_0011EFE0(void) {
+    unsigned char i;
+    for (i = 0; i < 9; i++) {
+        D_003D1AE8[i] = 0;
+        D_003D1B10[i] = 0;
+        D_003D1B38[i] = 0;
+        D_003D1B60[i] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011F048);
 
