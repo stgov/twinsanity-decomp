@@ -3294,7 +3294,13 @@ void func_001E63A8(void *a0, void *a1) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E63C8);
+void func_001E63C8(u8 *arg0, void **arg1) {
+    VCALL1(arg1, 0x78, arg0);
+    VCALL1(arg1, 0x78, arg0 + 2);
+    VCALL1(arg1, 0x78, arg0 + 4);
+    VCALL1(arg1, 0x78, arg0 + 6);
+    VCALL1(arg1, 0x78, arg0 + 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E6470);
 

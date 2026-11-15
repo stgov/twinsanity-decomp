@@ -13,7 +13,11 @@ void func_0027C570(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027C5A0);
+void func_0027C5A0(u8 *arg0, void **arg1) {
+    VCALL1(arg1, 0x88, arg0);
+    VCALL1(arg1, 0xB8, arg0 + 4);
+    VCALL1(arg1, 0xB8, arg0 + 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027C618);
 
@@ -92,7 +96,12 @@ void func_0027CD40(void *arg0, s128 *arg1) {
     *arg1 = (*(s128 *)((char *)(arg0) + (0x10)));
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027CD50);
+void func_0027CD50(u8 *arg0, void **arg1) {
+    VCALL1(arg1, 0x88, arg0);
+    VCALL1(arg1, 0xB8, arg0 + 4);
+    VCALL1(arg1, 0xB8, arg0 + 8);
+    VCALL3(arg1, 0x10, arg0 + 0x10, 0x10, 1);
+}
 
 extern u8 D_002F58A8[];
 extern u8 D_00304CB8[];
@@ -376,7 +385,36 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027E1C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027E2E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027E5D0);
+void func_0027E5D0(u8 *arg0, void **arg1) {
+    s16 sp;
+
+    *(f32 *)(arg0 + 0x18) = 1.0f;
+    *(f32 *)(arg0 + 0x1C) = 1.0f;
+    VCALL1(arg1, 0x88, arg0 + 0x8);
+    VCALL1(arg1, 0x78, arg0 + 0x60);
+    VCALL1(arg1, 0x78, arg0 + 0x68);
+    VCALL1(arg1, 0x78, arg0 + 0x6A);
+    VCALL1(arg1, 0x78, arg0 + 0x6E);
+    VCALL1(arg1, 0x78, arg0 + 0x70);
+    VCALL1(arg1, 0x78, arg0 + 0x62);
+    VCALL1(arg1, 0x78, arg0 + 0x64);
+    VCALL1(arg1, 0x78, arg0 + 0x72);
+    VCALL1(arg1, 0x78, arg0 + 0x6C);
+    VCALL1(arg1, 0x78, arg0 + 0x66);
+    VCALL1(arg1, 0x78, &sp);
+    VCALL1(arg1, 0xB8, arg0 + 0x74);
+    VCALL1(arg1, 0xB8, arg0 + 0x78);
+    VCALL1(arg1, 0xB8, arg0 + 0x7C);
+    VCALL1(arg1, 0xB8, arg0 + 0x80);
+    VCALL1(arg1, 0xB8, arg0 + 0x84);
+    VCALL1(arg1, 0xB8, arg0 + 0xC);
+    VCALL1(arg1, 0xB8, arg0 + 0x10);
+    VCALL1(arg1, 0xB8, arg0 + 0x14);
+    VCALL1(arg1, 0xB8, arg0 + 0x20);
+    VCALL1(arg1, 0xB8, arg0 + 0x24);
+    VCALL3(arg1, 0x10, arg0 + 0x30, 0x10, 1);
+    VCALL3(arg1, 0x10, arg0 + 0x40, 0x20, 1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027E860);
 

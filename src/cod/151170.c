@@ -342,7 +342,13 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251CA8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251E30);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251E48);
+void func_00251E48(u8 *arg0, void **arg1) {
+    VCALL1(arg1, 0x78, arg0);
+    VCALL1(arg1, 0x78, arg0 + 2);
+    VCALL1(arg1, 0x78, arg0 + 4);
+    VCALL1(arg1, 0x78, arg0 + 6);
+    VCALL1(arg1, 0x78, arg0 + 8);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251EF0);
 
@@ -5879,7 +5885,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00278F30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00278FB0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00279138);
+void func_00279138(u8 *arg0, void **arg1) {
+    VCALL1(arg1, 0x88, arg0);
+    VCALL1(arg1, 0xB8, arg0 + 4);
+    VCALL1(arg1, 0xB8, arg0 + 8);
+    VCALL3(arg1, 0x10, arg0 + 0x10, 0x40, 1);
+    VCALL3(arg1, 0x10, arg0 + 0x50, 0x40, 1);
+    VCALL3(arg1, 0x10, arg0 + 0x90, 0x10, 1);
+    VCALL1(arg1, 0xB0, arg0 + 0xA0);
+    VCALL1(arg1, 0xB8, arg0 + 0xA4);
+    VCALL1(arg1, 0xB8, arg0 + 0xA8);
+    VCALL1(arg1, 0xB8, arg0 + 0xAC);
+    VCALL1(arg1, 0xB8, arg0 + 0xB0);
+    VCALL1(arg1, 0xB0, arg0 + 0xD0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002792A0);
 
@@ -5887,7 +5906,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00279520);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00279728);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00279920);
+extern u8 D_002F58D8[];
+void func_00279920(u8 *arg0, void **arg1) {
+    u8 *p;
+    struct VEntry *e;
+    VCALL1(arg1, 0x88, arg0);
+    VCALL1(arg1, 0xB8, arg0 + 4);
+    VCALL1(arg1, 0xB8, arg0 + 8);
+    p = (u8 *)func_00181560(0x50);
+    *(s32 *)(p + 0x48) = -1;
+    *(void **)(p + 0x10) = D_002F58D8;
+    *(s32 *)(p + 4) = 0;
+    *(s32 *)(p + 0x14) = 0;
+    *(void **)(arg0 + 0x10) = p;
+    e = (struct VEntry *)(*(u8 **)(p + 0x10) + 0x10);
+    ((void (*)(void *, void *))e->fn)(p + e->delta, arg1);
+    VCALL1(arg1, 0x78, arg0 + 0x14);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002799F0);
 

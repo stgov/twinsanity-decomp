@@ -1472,9 +1472,29 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00168110);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001681F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001683D8);
+void func_00204260(void *, void *);
+void func_001683D8(u8 *arg0, void **arg1) {
+    VCALL3(arg1, 0x10, arg0, 8, 1);
+    VCALL1(arg1, 0xA8, arg0 + 8);
+    func_00204260(arg0 + 0xC, arg1);
+    VCALL1(arg1, 0x78, arg0 + 0x18);
+    VCALL3(arg1, 0x10, arg0 + 0x1C, 8, 1);
+    VCALL1(arg1, 0xB8, arg0 + 0x24);
+    VCALL1(arg1, 0xB8, arg0 + 0x28);
+    VCALL3(arg1, 0x10, *(void **)(arg0 + 0x2C), 0xF000, 1);
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001684D0);
+void func_00204320(void *, void *);
+void func_001684D0(u8 *arg0, void **arg1) {
+    VCALL2(arg1, 0x20, arg0, 8);
+    VCALL1_VAL(arg1, 0xF8, u32, *(u32 *)(arg0 + 8));
+    func_00204320(arg0 + 0xC, arg1);
+    VCALL1_VAL(arg1, 0xC8, u16, *(u16 *)(arg0 + 0x18));
+    VCALL2(arg1, 0x20, arg0 + 0x1C, 8);
+    VCALL1_VAL(arg1, 0x108, f32, *(f32 *)(arg0 + 0x24));
+    VCALL1_VAL(arg1, 0x108, f32, *(f32 *)(arg0 + 0x28));
+    VCALL2(arg1, 0x20, *(void **)(arg0 + 0x2C), 0xF000);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001685C0);
 
@@ -1882,14 +1902,12 @@ void func_001799C8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001799E8);
 
-void func_001683D8(char *);
-void func_00179A40(char *obj) {
-    func_001683D8(*(char **)(obj + 0x4C) + 0x594);
+void func_00179A40(char *obj, void **arg1) {
+    func_001683D8((u8 *)(*(char **)(obj + 0x4C) + 0x594), arg1);
 }
 
-void func_001684D0(char *);
-void func_00179A60(char *obj) {
-    func_001684D0(*(char **)(obj + 0x4C) + 0x594);
+void func_00179A60(char *obj, void **arg1) {
+    func_001684D0((u8 *)(*(char **)(obj + 0x4C) + 0x594), arg1);
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00179A80);
