@@ -1871,7 +1871,25 @@ int func_001796B8(unsigned int *arg0, int arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00179740);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00179748);
+s32 func_00179748(u32 *arg0, s32 arg1) {
+    s32 temp_2;
+    s32 temp_4;
+    u32 temp_6;
+
+    temp_6 = *arg0;
+    temp_4 = (temp_6 >> 0x1A) + arg1;
+    if (temp_4 < 0) {
+        *arg0 = temp_6 & 0x03FFFFFF;
+        return 1;
+    }
+    temp_2 = (temp_6 >> 0x14) & 0x3F;
+    if (temp_4 >= temp_2) {
+        *arg0 = (temp_6 & 0x03FFFFFF) | (temp_2 << 0x1A);
+        return 1;
+    }
+    *arg0 = (temp_6 & 0x03FFFFFF) | (temp_4 << 0x1A);
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_001797C0);
 
