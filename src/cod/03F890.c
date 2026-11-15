@@ -295,7 +295,10 @@ INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140668);
 
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_001406D8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_00140748);
+extern int func_00260E68(int, int, int, int, int);
+int func_00140748(int a0) {
+    return func_00260E68(a0, 0xB, 0, 0, 0);
+}
 
 void func_00141510();
 void func_00140770(void) {

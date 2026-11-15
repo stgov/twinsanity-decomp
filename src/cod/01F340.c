@@ -1471,7 +1471,12 @@ int func_00129B50(void) {
     return 148;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129B58);
+extern void func_0023DB78(char *, char *, void *);
+void func_00129B58(char *a0, void *a1, char *a2) {
+    char *p = *(char **)(a2 + 4);
+    *(unsigned int *)(p + 0x88) &= 0xFFFC7FFFU;
+    func_0023DB78(p, a0 + 0xC, a1);
+}
 
 void func_00207C10();
 void func_00129B98(void) {
@@ -1497,7 +1502,28 @@ int func_00129BF0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129BF8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00129CA8);
+struct UnkA_129CA8 {
+    unsigned char pad[12];
+    unsigned char start;
+    unsigned char end;
+};
+
+struct UnkB_129CA8 {
+    unsigned char pad[0x18];
+    unsigned int flags;
+    unsigned int pad2;
+    unsigned char *arr[1];
+};
+
+int func_00129CA8(struct UnkA_129CA8 *a, struct UnkB_129CA8 *b) {
+    unsigned int i = (a->start == 0xFF) ? 0 : (a->start - 1);
+    unsigned int end = (a->end == 0xFF) ? (b->flags & 0x1F) : a->end;
+    int count = 0;
+    for (; i < end; i++) {
+        count += b->arr[i][5] & 1;
+    }
+    return count;
+}
 
 void func_00207C10();
 void func_00129D20(void) {
