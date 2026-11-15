@@ -93,7 +93,20 @@ while (func_00208088(&sp) == 0) {
     sp.vt = (void *)D_002EFF00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F798);
+void *func_00192118(int, int);
+struct BF_0011F798 {
+    u32 pad : 6;
+    u32 val : 8;
+};
+void func_0011F798(char *arg0, void *arg1, char **arg2) {
+    char *t8 = *(char **)(*(char **)((char *)func_00192118(*(s32 *)(*(char **)(arg2 + 1)) + 0xD4, 0xF) + 0x18) + 0x10);
+    struct BF_0011F798 *bf = (struct BF_0011F798 *)(t8 + 0x14);
+    s32 t2 = bf->val - *(s32 *)(arg0 + 0xC);
+    if (t2 < 0) {
+        t2 = 0;
+    }
+    bf->val = t2;
+}
 
 extern char D_002EEBB8[]; int *func_0011F810(int *a) { a[0] = 0xFFFFFF; a[2] = (int)D_002EEBB8; a[1] = 0; a[3] = 0; return a; }
 
@@ -118,7 +131,6 @@ while (func_00208088(&sp) == 0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F8C0);
 
-extern int D_002EFF00[];
 void func_00208008();
 void func_00208068();
 int func_00208088();
@@ -353,13 +365,11 @@ void func_001209A8(char *arg0) {
     r.vt = (struct ReaderVt_func_001209A8 *)D_002EFF00;
 }
 
-extern int D_00309504;
 int func_001796B8();
 int func_00120A38(char *a0) {
     return func_001796B8((&D_00309504)[1] + 0x4F0, *(int *)(a0 + 0xC));
 }
 
-extern int D_00309504;
 int func_0017BAD0();
 int func_00120A60(void) {
     return func_0017BAD0((&D_00309504)[1]);
@@ -403,25 +413,21 @@ void func_00120C58(char *arg0) {
     r.vt = (struct ReaderVt_func_00120C58 *)D_002EFF00;
 }
 
-extern int D_00309504;
 int func_00179748();
 int func_00120CE8(char *a0) {
     return func_00179748((&D_00309504)[1] + 0x4F0, *(int *)(a0 + 0xC));
 }
 
-extern int D_00309504;
 int func_0017BB50();
 int func_00120D10(void) {
     return func_0017BB50((&D_00309504)[1]);
 }
 
-extern int D_00309504;
 int func_0017B7C8();
 int func_00120D38(void) {
     return func_0017B7C8((&D_00309504)[1]);
 }
 
-extern int D_00309504;
 int func_0017B768();
 int func_00120D60(void) {
     return func_0017B768((&D_00309504)[1]);
@@ -498,7 +504,6 @@ void func_00208008();
 void func_00208068();
 int func_00208088();
 void func_002080A0();
-extern int D_002EFF00[];
 
 struct Iter_func_001210A8 {
     void *vt;
@@ -886,13 +891,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00122AF8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00122B68);
 
-extern int D_00309504;
 int func_0017C0C8();
 int func_00122BE0(void) {
     return func_0017C0C8((&D_00309504)[1], 0);
 }
 
-extern int D_00309504;
 int func_0017C190();
 int func_00122C08(void) {
     return func_0017C190((&D_00309504)[1], 0);
@@ -3009,7 +3012,6 @@ float func_0012C208(void) {
     return var_f0;
 }
 
-extern void *D_00309580;
 static inline unsigned long get_f_func_0012C238(void *p) {
     unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 42;
     return c & 1;
@@ -3022,7 +3024,6 @@ float func_0012C238(int arg0, void *arg1) {
     return var_f0;
 }
 
-extern void *D_00309580;
 static inline unsigned long get_f_func_0012C268(void *p) {
     unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 43;
     return c & 1;
@@ -3035,7 +3036,6 @@ float func_0012C268(int arg0, void *arg1) {
     return var_f0;
 }
 
-extern void *D_00309580;
 static inline unsigned long get_f_func_0012C298(void *p) {
     unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 42;
     return c & 1;
@@ -3048,7 +3048,6 @@ float func_0012C298(int arg0, void *arg1) {
     return var_f0;
 }
 
-extern void *D_00309580;
 float func_0012C2C8(void) {
     float var_f0;
     var_f0 = 0.0f;
@@ -3058,7 +3057,6 @@ float func_0012C2C8(void) {
     return var_f0;
 }
 
-extern void *D_00309580;
 static inline unsigned long get_b1_12C2F8(unsigned long x) {
     unsigned char c = x >> 53;
     return c & 1;
@@ -3095,7 +3093,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C390);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C3C8);
 
-extern void *D_00309580;
 static inline unsigned long get_b_func_0012C450(void *p) {
     unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 37;
     return c & 1;
@@ -3115,7 +3112,6 @@ float func_0012C450(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C490);
 
-extern void *D_00309580;
 static inline unsigned long check_func_0012C4C8(void *p) {
     unsigned char c = *(unsigned char *)((char *)p + 0x10);
     unsigned char b = (c == 6 || c == 10);
@@ -3136,7 +3132,6 @@ float func_0012C4C8(void) {
     return var_f0;
 }
 
-extern void *D_00309580;
 static inline unsigned long check_func_0012C520(void *p) {
     unsigned char c = *(unsigned char *)((char *)p + 0x10);
     unsigned char b = (c == 8 || c == 12);
@@ -3157,7 +3152,6 @@ float func_0012C520(void) {
     return var_f0;
 }
 
-extern void *D_00309580;
 static inline unsigned long get_b_func_0012C578(void *p) {
     unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 33;
     return c & 1;
@@ -3222,7 +3216,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C818);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012C898);
 
-extern void *D_00309580;
 static inline unsigned long get_b_12C920(void *p) {
     unsigned char c = (*(unsigned long *)((char *)p + 0x18)) >> 57;
     return c & 1;
@@ -4258,7 +4251,6 @@ int func_0013EF98(void) {
     return 18;
 }
 
-extern int D_002F2858[16];
 void func_00262A98();
 void func_0013EFA0(a0, a1)
     char *a0;
@@ -4352,7 +4344,6 @@ void func_0013F0F0(char *self) {
 void func_0013F118(void) {
 }
 
-extern int D_002F2858[16];
 void func_00262A98();
 void func_0013F120(a0, a1)
     char *a0;

@@ -1210,7 +1210,6 @@ void func_001917E0(struct Item_917E0 *items) {
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191808);
 
 s32 func_00191648(s32, s32, f32);               /* extern */
-extern u8 D_002E6F88[];
 
 void func_00191838(s32 arg0, void *arg1) {
     f32 *var_18;
@@ -1294,7 +1293,6 @@ int func_00191D98(a0)
     return a0;
 }
 
-extern char D_002F5E30[];
 
 void func_00191DC8(self, flags)
     void *self;
@@ -1539,7 +1537,6 @@ int func_001958A0(int a0) {
     return a0;
 }
 
-extern char D_002F5C90[];
 void func_001966F8();
 void func_00191DC8();
 void func_001958E0(int a0, int a1) {
@@ -1669,7 +1666,17 @@ void func_00196DB8(void **arg0, unsigned char *arg1) {
     func_00191E30(arg0, arg1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00196E20);
+extern s32 func_00181560(s32);
+extern s32 func_001958A0(s32);
+extern void func_00197188(s32, s32, s32);
+s32 func_00196E20(s32 arg0) {
+    s32 tmp = (s32)func_00192118(arg0 + 0xD4, 6);
+    if (tmp == 0) {
+        tmp = func_001958A0(func_00181560(0x74));
+        func_00197188(arg0, 1, tmp);
+    }
+    return tmp;
+}
 
 void func_00196E88(void *arg0, s32 arg1) {
     u32 var_16 = 0;
@@ -1968,7 +1975,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00198DC8);
 
 extern int D_003097FC;
 
-extern int D_003097FC;
 void func_00198EA0(int arg0, int arg1) {
     func_001973F8(arg1, arg0);
     func_001999B0(arg1, &D_003097FC, 0x141, 0x145);
@@ -2498,7 +2504,6 @@ float func_0019FA08(void) {
     return out;
 }
 
-extern char *D_0030981C;
 int func_0019FA40(void) {
     int out;
     void **vt = *(void ***)D_0030981C;
@@ -2508,7 +2513,6 @@ int func_0019FA40(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019FA78);
 
-extern char *D_0030981C;
 signed char func_0019FAB8(void) {
     signed char out;
     void **vt = *(void ***)D_0030981C;
@@ -2800,7 +2804,21 @@ void *func_001A0BF8(int **self) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A0C10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A0C48);
+extern s32 func_001A1030(s32);
+extern s32 func_00298940(s32);
+extern s32 func_00298BD8(s32);
+s32 func_001A0C48(void *arg0, u32 arg1) {
+    switch (arg1) {
+    case 0x141E:
+        return func_001A1030(func_00181560(0x30));
+    case 0x1702:
+        return func_00298BD8(func_00181560(0x24));
+    case 0x1407:
+        return func_00298940(func_00181560(0x90));
+    default:
+        return 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A0CD8);
 

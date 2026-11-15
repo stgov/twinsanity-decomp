@@ -646,7 +646,18 @@ void func_00209048(int *arg0, int arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209098);
+extern s32 func_00181560(s32);
+extern void func_00209718(s32, char *);
+void func_00209098(char *arg0, void **arg1) {
+    s32 sp0;
+    void *vt = *arg1;
+    s32 tmp;
+    (*(void (**)(void *, s32 *))((char *)vt + 0x8C))((char *)arg1 + *(s16 *)((char *)vt + 0x88), &sp0);
+    *(s32 *)(arg0 + 4) = sp0;
+    tmp = func_00181560(4);
+    func_00209718(tmp, (char *)arg1);
+    *(s32 *)arg0 = tmp;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209108);
 
@@ -873,7 +884,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E820);
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E908);
 
 int func_0011C098();
-extern int D_003234D0[16];
 void func_0020E910(void *arg0) {
     void *temp_16;
     temp_16 = arg0 + 0x20;
@@ -1332,7 +1342,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021E838);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021E900);
 
-extern int D_002EFF00[];
 void func_0021EAD8(void *arg0) {
     struct Iter_func_0021EAD8 { void *vt; char pad[0xC]; } sp;
     u16 temp_3;
@@ -1789,7 +1798,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220A38);
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220A98);
 
 int func_0011C098();
-extern int D_003234D0[16];
 void func_00220B18(int arg0, int arg1, void *arg2) {
     void *temp_2;
     temp_2 = (*(int *)((char *)((*(void **)((char *)(arg2) + (4)))) + (0x84))) + 0x20;
@@ -1817,13 +1825,11 @@ int func_00220EA0(void) {
     return func_0029A1B8((&D_00309738)[1]);
 }
 
-extern int D_00309738;
 int func_0029E1E0();
 int func_00220EC8(void) {
     return func_0029E1E0((&D_00309738)[1]);
 }
 
-extern int D_002EFF00[];
 int func_00207D98();
 
 struct ReaderVt_func_00220EF0 {
@@ -1899,7 +1905,6 @@ void func_00221188(int a, int b, char *c) { *(int *)c |= 0x200; c[0x29] = c[0x28
 
 void func_002211A0(int a, int b, int *c) { c[0] &= ~0x200; *(unsigned char *)((char *)c + 0x29) = 0xFF; }
 
-extern int D_002EFF00[];
 
 struct ReaderVt_func_002211C0 {
     int pad[8];
@@ -2675,7 +2680,18 @@ while (func_00208088(&sp) == 0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00222870);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00222938);
+struct BF_00222938 {
+    u32 a : 5;
+    u32 pad : 2;
+    u32 b : 5;
+};
+void func_00222938(void *arg0, void *arg1, char **arg2) {
+    char *t2 = (char *)func_00192118(*(s32 *)(*(char **)(arg2 + 1)) + 0xD4, 6);
+    if (t2 != 0) {
+        struct BF_00222938 *bf = (struct BF_00222938 *)(t2 + 0x18);
+        bf->b = (bf->b == bf->a - 1) ? 0 : (bf->b + 1);
+    }
+}
 
 void func_002229A0(char *arg0) {
     struct Iter_func_002229A0 { void *vt; char pad[0xC]; } sp;
@@ -3797,13 +3813,11 @@ void func_00224A38(void *arg0, int arg1, void *arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00224A90);
 
-extern int D_00309738;
 int func_0029E088();
 int func_00224B10(void) {
     return func_0029E088((&D_00309738)[1]);
 }
 
-extern int D_00309738;
 int func_0029DD48();
 int func_00224B38(void) {
     return func_0029DD48((&D_00309738)[1]);

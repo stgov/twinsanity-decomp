@@ -118,7 +118,6 @@ void *func_002A7350(void *arg0) {
     return arg0;
 }
 
-extern char D_00306340[];
 void func_00203BA8();
 void func_00181590();
 void func_002A7398(int a0, int a1) {
@@ -190,7 +189,6 @@ void func_002A75E0(void *arg0, s32 arg1, s32 arg2)
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7640);
 
-extern char D_003061C0[];
 void func_00203BA8();
 void func_00181590();
 void func_002A76D8(int a0, int a1) {
@@ -716,7 +714,6 @@ void func_002AC590(void) {
 void func_002AC598(void) {
 }
 
-extern char D_00306868[];
 int *func_002AC5A0(int *a, int b) {
     a[0] = b;
     a[1] = (int)D_00306868;
@@ -867,7 +864,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD110);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD1A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD258);
+extern s32 func_00181560(s32);
+extern s32 func_00181620(void);
+extern s32 func_00204530(s32, s32, s32);
+struct BF_002AD258 {
+    u32 pad : 18;
+    u32 b18 : 1;
+};
+void func_002AD258(char *arg0, s32 arg1) {
+    s32 t17;
+    void **t2;
+    char *t3;
+    *(s32 *)(arg0 + 8) = arg1;
+    t17 = func_00204530(func_00181620(), *(s32 *)(arg0 + 8), 0x40);
+    t2 = (void **)func_002B5CB0(func_00181560(0x14), t17, *(s32 *)(arg0 + 8), 1, 0x40);
+    *(void ***)(arg0 + 0x14) = t2;
+    t3 = (char *)*t2;
+    (*(void (**)(void *))(t3 + 0x54))((char *)t2 + *(s16 *)(t3 + 0x50));
+    ((struct BF_002AD258 *)arg0)->b18 = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD2E8);
 
