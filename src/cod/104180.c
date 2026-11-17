@@ -1172,11 +1172,235 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002146C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002147E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00214940);
+typedef struct {
+    float x, y, z, w;
+} __attribute__((aligned(16))) Vec4_214CD0;
+
+typedef struct {
+    Vec4_214CD0 row[4];
+    Vec4_214CD0 v40;
+    char pad_50[0x10];
+    unsigned long flags_60;
+} Trans_214CD0;
+
+typedef struct {
+    int unk_0;
+    unsigned int flags_4;
+    Trans_214CD0 *trans_8;
+} Node_214CD0;
+
+struct Obj_214CD0;
+
+typedef struct {
+    char pad_0[0x120];
+    short adj120;
+    short pad_122;
+    Node_214CD0 *(*fn124)(char *, int);
+    short adj128;
+    short pad_12A;
+    int (*fn12C)(char *, int, Vec4_214CD0 *);
+    short adj130;
+    short pad_132;
+    void (*fn134)(char *, int, Vec4_214CD0 *);
+} Vt_214CD0;
+
+typedef struct Obj_214CD0 {
+    Node_214CD0 *sub_0;
+    char pad_4[0x10];
+    Vt_214CD0 *vt14;
+    char pad_18[0x18];
+    Node_214CD0 *target_30;
+    char pad_34[0x54];
+    union {
+        unsigned int flags;
+        unsigned char byte;
+    } u88;
+    char pad_8C[0xC];
+    Node_214CD0 **unk98;
+    char pad_9C[0x7C];
+    Node_214CD0 *unk118;
+} Obj_214CD0;
+
+typedef struct {
+    int unk_0;
+    Obj_214CD0 *obj_4;
+    char pad_8[0xC];
+    Node_214CD0 **unk14;
+} Ctx_214CD0;
+
+typedef struct {
+    char pad_0[0xC];
+    unsigned char bC;
+    unsigned char bD;
+    unsigned char bE;
+    unsigned char bF;
+    float f10;
+} Cmd_214CD0;
+
+float func_0011C030(float *v, float min_len_sq);
+
+static inline void set_vec4_214CD0(Vec4_214CD0 *dst, float x, float y, float z, float w) {
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+    dst->w = w;
+}
+
+static inline Vec4_214CD0 *get_pos_214CD0(Node_214CD0 *n) {
+    Trans_214CD0 *t = n->trans_8;
+    if (t->flags_60 & 4) {
+        set_vec4_214CD0(&t->v40, t->row[3].x, t->row[3].y, t->row[3].z, t->row[3].w);
+        t->flags_60 &= ~1UL;
+        t->flags_60 &= ~4UL;
+    }
+    return &t->v40;
+}
+
+static inline Node_214CD0 *find_node_214CD0(Obj_214CD0 *o, int i) {
+    return o->vt14->fn124((char *)o + o->vt14->adj120, i);
+}
+
+typedef struct {
+    char pad_0[0xC];
+    union {
+        unsigned int w;
+        unsigned char b;
+    } uC;
+} Cmd_214940;
+
+typedef struct {
+    char pad_0[0x18];
+    unsigned int u18;
+    int pad_1C;
+    Node_214CD0 *arr20[1];
+} Tbl_214940;
+
+void *func_00192118(int, int);
+void func_0023D1C8(Obj_214CD0 *, Vec4_214CD0 *);
+
+static inline Node_214CD0 *get_node118_214940(Obj_214CD0 *self) {
+    if (self->unk118 != 0 && (self->unk118->flags_4 & 1)) {
+        self->unk118 = 0;
+    }
+    return self->unk118;
+}
+
+void func_00214940(Cmd_214940 *cmd, int unused, Ctx_214CD0 *ctx) {
+    Vec4_214CD0 v;
+    Obj_214CD0 *obj = ctx->obj_4;
+    Node_214CD0 *base = 0;
+    Node_214CD0 *res = 0;
+    Node_214CD0 **p98 = obj->unk98;
+    Tbl_214940 *q;
+    char *data;
+
+    if (cmd->uC.w & 0x400) {
+        unsigned char b = obj->u88.byte ^ 1;
+        if (!(b & 1) && obj->target_30 != 0) {
+            if (obj->target_30->flags_4 & 1) {
+                obj->u88.flags &= ~2;
+                obj->u88.flags &= ~1;
+                obj->target_30 = 0;
+                base = 0;
+            } else {
+                base = obj->target_30;
+            }
+        }
+    } else if (cmd->uC.w & 0x800) {
+        base = get_node118_214940(obj);
+    } else if (p98 != 0) {
+        base = *p98;
+    } else {
+        base = obj->sub_0;
+    }
+    data = (char *)base + 0xD4;
+    if (cmd->uC.w & 0x100) {
+        q = func_00192118((int)data, 6);
+        if (q != 0) {
+            if (cmd->uC.w & 0x200) {
+                res = q->arr20[(q->u18 >> 7) & 0x1F];
+            } else if (cmd->uC.w & 0x8000) {
+                unsigned int n = q->u18 & 0x1F;
+                res = q->arr20[(unsigned char)(n - 1)];
+            } else if (cmd->uC.b < (q->u18 & 0x1F)) {
+                res = q->arr20[cmd->uC.b];
+            }
+        }
+    } else if (cmd->uC.b < 0xDE) {
+        if (ctx->unk14 != 0) {
+            res = *(Node_214CD0 **)((char *)ctx->unk14 + (cmd->uC.b << 2) + 4);
+        }
+    } else {
+        res = find_node_214CD0(obj, cmd->uC.b);
+    }
+    if (res != 0) {
+        switch ((cmd->uC.w >> 12) & 7) {
+        case 1:
+            obj->unk118 = res;
+            break;
+        case 0:
+            obj->target_30 = res;
+            obj->u88.flags |= 1;
+            obj->u88.flags &= ~2;
+            break;
+        case 3:
+            v = *get_pos_214CD0(res);
+            func_0023D1C8(obj, &v);
+            break;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00214BA0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00214CD0);
+static inline int find_point_214CD0(Obj_214CD0 *o, int i, Vec4_214CD0 *out) {
+    return o->vt14->fn12C((char *)o + o->vt14->adj128, i, out);
+}
+
+static inline void set_point_214CD0(Obj_214CD0 *o, int i, Vec4_214CD0 *v) {
+    o->vt14->fn134((char *)o + o->vt14->adj130, i, v);
+}
+
+static inline void normalize_214CD0(Vec4_214CD0 *out, Vec4_214CD0 *in) {
+    float s = func_0011C030(&in->x, 2.49999976e-9f);
+    set_vec4_214CD0(out, in->x * s, in->y * s, in->z * s, 1.0f);
+}
+
+void func_00214CD0(Cmd_214CD0 *cmd, int unused, Ctx_214CD0 *ctx) {
+    Vec4_214CD0 pos;
+    Vec4_214CD0 p1;
+    Vec4_214CD0 p2;
+    Vec4_214CD0 sum;
+    Vec4_214CD0 scaled;
+    Vec4_214CD0 nrm;
+    Vec4_214CD0 d;
+    Obj_214CD0 *obj = ctx->obj_4;
+    Node_214CD0 *n;
+    float f;
+
+    n = find_node_214CD0(obj, cmd->bD);
+    if (n == 0) {
+        if (find_point_214CD0(obj, cmd->bD, &p1) || (cmd->bF & 0xF) != 2) {
+            goto second;
+        }
+        n = obj->sub_0;
+    }
+    p1 = *get_pos_214CD0(n);
+second:
+    n = find_node_214CD0(obj, cmd->bE);
+    if (n != 0) {
+        p2 = *get_pos_214CD0(n);
+    } else {
+        find_point_214CD0(obj, cmd->bE, &p2);
+    }
+    set_vec4_214CD0(&d, p2.x - p1.x, p2.y - p1.y, p2.z - p1.z, 1.0f);
+    normalize_214CD0(&nrm, &d);
+    f = cmd->f10;
+    set_vec4_214CD0(&scaled, nrm.x * f, nrm.y * f, nrm.z * f, 1.0f);
+    set_vec4_214CD0(&sum, p1.x + scaled.x, p1.y + scaled.y, p1.z + scaled.z, 1.0f);
+    pos = sum;
+    set_point_214CD0(obj, cmd->bC, &pos);
+}
 
 void func_00214F50(void *arg0) {
     struct Iter_func_00214F50 { void *vt; char pad[0xC]; } sp;
@@ -1222,7 +1446,100 @@ void func_00214F50(void *arg0) {
     *(void * volatile *)&sp.vt = D_002EFF00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002150C0);
+typedef struct {
+    char pad_0[0xC];
+    float fC;
+    float f10;
+    float f14;
+    float f18;
+    float f1C;
+    float f20;
+    float f24;
+    unsigned int w28;
+} Cmd_2150C0;
+
+static inline void copy_vec4_2150C0(Vec4_214CD0 *dst, Vec4_214CD0 *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+    dst->w = src->w;
+}
+
+static inline void add3_2150C0(Vec4_214CD0 *dst, Vec4_214CD0 *src) {
+    dst->x += src->x;
+    dst->y += src->y;
+    dst->z += src->z;
+}
+
+static inline void scale3_2150C0(Vec4_214CD0 *dst, float s) {
+    dst->x *= s;
+    dst->y *= s;
+    dst->z *= s;
+}
+
+void func_002150C0(Cmd_2150C0 *cmd, int unused, Ctx_214CD0 *ctx) {
+    Vec4_214CD0 p;
+    Vec4_214CD0 a;
+    Vec4_214CD0 d;
+    Vec4_214CD0 t30;
+    Vec4_214CD0 t40;
+    Vec4_214CD0 t50;
+    Obj_214CD0 *obj = ctx->obj_4;
+
+    set_vec4_214CD0(&p, 0.0f, 0.0f, 0.0f, 1.0f);
+    set_vec4_214CD0(&a, 0.0f, 0.0f, 0.0f, 1.0f);
+    if (obj->u88.flags & 2) {
+        copy_vec4_2150C0(&p, (Vec4_214CD0 *)&obj->target_30);
+    }
+    if (cmd->w28 & 1) {
+        p.x = cmd->fC;
+    }
+    if (cmd->w28 & 2) {
+        p.y = cmd->f10;
+    }
+    if (cmd->w28 & 4) {
+        p.z = cmd->f14;
+    }
+    if (0.0f < cmd->f24) {
+        a = *get_pos_214CD0(ctx->obj_4->sub_0);
+        a.y = p.y;
+        set_vec4_214CD0(&t30, p.x - a.x, 0.0f, p.z - a.z, 1.0f);
+        d = t30;
+        scale3_2150C0(&d, func_0011C030(&d.x, 2.49999976e-9f));
+        set_vec4_214CD0(&t40, d.x * cmd->f24, d.y * cmd->f24, d.z * cmd->f24, 1.0f);
+        set_vec4_214CD0(&t30, a.x + t40.x, a.y + t40.y, a.z + t40.z, 1.0f);
+        p = t30;
+        if (cmd->w28 & 8) {
+            set_vec4_214CD0(&t30, 0.0f, 1.0f, 0.0f, 1.0f);
+            set_vec4_214CD0(&t40, t30.y * d.z - t30.z * d.y, t30.z * d.x - t30.x * d.z, t30.x * d.y - t30.y * d.x, 1.0f);
+            set_vec4_214CD0(&t50, t40.x * -cmd->f18, t40.y * -cmd->f18, t40.z * -cmd->f18, 1.0f);
+            add3_2150C0(&p, &t50);
+        }
+        if (cmd->w28 & 0x10) {
+            p.y += cmd->f1C;
+        }
+        if (cmd->w28 & 0x20) {
+            set_vec4_214CD0(&t30, d.x * -cmd->f20, d.y * -cmd->f20, d.z * -cmd->f20, 1.0f);
+            add3_2150C0(&p, &t30);
+        }
+    } else {
+        if (cmd->w28 & 8) {
+            p.x += cmd->f18;
+        }
+        if (cmd->w28 & 0x10) {
+            p.y += cmd->f1C;
+        }
+        if (cmd->w28 & 0x20) {
+            p.z += cmd->f20;
+        }
+    }
+    {
+        Obj_214CD0 *dst = ctx->obj_4;
+        copy_vec4_2150C0((Vec4_214CD0 *)&dst->target_30, &p);
+        dst->u88.flags |= 2;
+        dst->u88.flags &= ~1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002154D8);
 
@@ -1266,7 +1583,135 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00219380);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00219718);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00219890);
+typedef struct {
+    Vec4_214CD0 **arr;
+    char pad_4[0x3C];
+    union {
+        struct {
+            unsigned long f0 : 3;
+            unsigned long f3 : 1;
+        } bits;
+        struct {
+            unsigned char b40;
+            unsigned char n;
+            unsigned char pad_42[2];
+            unsigned char cur;
+        } b;
+    } u40;
+} Path_219890;
+
+typedef struct Obj_219890 {
+    Node_214CD0 *sub_0;
+    char pad_4[0x94];
+    struct Obj_219890 *unk98;
+    char pad_9C[0x88];
+    Path_219890 *unk124;
+} Obj_219890;
+
+typedef struct {
+    int unk_0;
+    Obj_219890 *obj_4;
+} Ctx_219890;
+
+typedef struct {
+    char pad_0[0xC];
+    union {
+        unsigned int w;
+        struct {
+            unsigned char bC;
+            unsigned char bD;
+            unsigned char bE;
+        } b;
+    } uC;
+} Cmd_219890;
+
+int func_0018C018(int);
+
+static inline void set_index_219890(Path_219890 *p, int idx) {
+    p->u40.bits.f3 = (idx == p->u40.b.n);
+    p->u40.b.cur = (idx < p->u40.b.n) ? idx : idx - p->u40.b.n;
+}
+
+static inline Vec4_214CD0 *get_point_219890(Path_219890 *p, int i) {
+    if (p->u40.b.n == 0) {
+        return 0;
+    }
+    if (!(i < p->u40.b.n)) {
+        return 0;
+    }
+    return *(Vec4_214CD0 **)((char *)p->arr + (i << 2));
+}
+
+static inline void init_pt_219890(Vec4_214CD0 *o, Vec4_214CD0 *s) {
+    *o = *s;
+    o->w = 1.0f;
+}
+
+void func_00219890(Cmd_219890 *cmd, int unused, Ctx_219890 *ctx) {
+    Vec4_214CD0 a;
+    Vec4_214CD0 v;
+    Obj_219890 *obj = ctx->obj_4;
+    Path_219890 *path;
+    long w;
+    int idx;
+
+    if (obj->unk98 != 0) {
+        path = obj->unk98->unk124;
+    } else {
+        path = obj->unk124;
+    }
+    if (cmd->uC.b.bC != 0xFF) {
+        set_index_219890(path, cmd->uC.b.bC);
+        return;
+    }
+    w = (int)cmd->uC.w;
+    if (cmd->uC.w & 0x8000000) {
+        if (cmd->uC.b.bD != 0xFF) {
+            int hi = path->u40.b.n - 1;
+            int range;
+            idx = 0;
+            if (!(hi < cmd->uC.b.bE)) {
+                hi = cmd->uC.b.bE;
+            }
+            range = hi - cmd->uC.b.bD + 1;
+            if (path->u40.b.n >= 2) {
+                do {
+                    idx = cmd->uC.b.bD + func_0018C018(range);
+                } while ((cmd->uC.w & 0x2000000) && idx == path->u40.b.cur);
+            }
+            set_index_219890(path, idx);
+            return;
+        }
+        if (cmd->uC.b.bE != 0xFF) {
+            set_index_219890(path, func_0018C018(cmd->uC.b.bE));
+            return;
+        }
+    }
+    if (w & 0x4000000) {
+        Node_214CD0 *node = obj->sub_0;
+        float best;
+        unsigned int i;
+        int bi;
+        if (cmd->uC.b.bD == 0xFF) {
+            cmd->uC.b.bD = 0;
+        }
+        a = *get_pos_214CD0(node);
+        best = 1e8f;
+        bi = 0;
+        for (i = cmd->uC.b.bD; i < path->u40.b.n && i < cmd->uC.b.bE; i++) {
+            float d;
+            init_pt_219890(&v, get_point_219890(path, i));
+            d = (a.x - v.x) * (a.x - v.x) + (a.y - v.y) * (a.y - v.y) + (a.z - v.z) * (a.z - v.z);
+            if (d < best) {
+                best = d;
+                bi = i;
+            }
+        }
+        set_index_219890(path, bi);
+    } else if (w & 0x10000000) {
+        set_index_219890(path, path->u40.b.n - 1);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00219BE8);
 

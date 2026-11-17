@@ -1127,7 +1127,108 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00128328);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001284C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001285F8);
+typedef struct {
+    float x, y, z, w;
+} __attribute__((aligned(16))) Vec4_1285F8;
+
+typedef struct {
+    char pad_0[0x30];
+    Vec4_1285F8 v30;
+    Vec4_1285F8 v40;
+    char pad_50[0x10];
+    unsigned long flags_60;
+} Trans_1285F8;
+
+typedef struct {
+    int unk_0;
+    unsigned int flags_4;
+    Trans_1285F8 *trans_8;
+} Node_1285F8;
+
+typedef struct {
+    char pad_0[0x30];
+    union {
+        Node_1285F8 *target;
+        Vec4_1285F8 pos;
+    } u30;
+    char pad_40[0x48];
+    unsigned int flags_88;
+} Self_1285F8;
+
+typedef struct {
+    char pad0[0x108];
+    Node_1285F8 **unk108;
+} Glob_1285F8;
+extern Glob_1285F8 D_0030A4A0 __attribute__((section(".sbss")));
+
+static inline void set_vec4_1285F8(Vec4_1285F8 *dst, float x, float y, float z, float w) {
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+    dst->w = w;
+}
+
+static inline void copy_vec4_1285F8(Vec4_1285F8 *dst, Vec4_1285F8 *src) {
+    dst->x = src->x;
+    dst->y = src->y;
+    dst->z = src->z;
+    dst->w = src->w;
+}
+
+static inline Vec4_1285F8 *get_pos_1285F8(Node_1285F8 *n) {
+    Trans_1285F8 *t = n->trans_8;
+    if (t->flags_60 & 4) {
+        set_vec4_1285F8(&t->v40, t->v30.x, t->v30.y, t->v30.z, t->v30.w);
+        t->flags_60 &= ~1UL;
+        t->flags_60 &= ~4UL;
+    }
+    return &t->v40;
+}
+
+static inline unsigned char get_target_1285F8(Self_1285F8 *self, Vec4_1285F8 *out, Node_1285F8 **tgt) {
+    *tgt = 0;
+    if (self->flags_88 & 1) {
+        if (self->u30.target == 0) {
+            return 0;
+        }
+        if (self->u30.target->flags_4 & 1) {
+            self->flags_88 &= ~2;
+            self->flags_88 &= ~1;
+            self->u30.target = 0;
+        } else {
+            *tgt = self->u30.target;
+            *out = *get_pos_1285F8(*tgt);
+            return 1;
+        }
+    } else if (self->flags_88 & 2) {
+        copy_vec4_1285F8(out, &self->u30.pos);
+        return 1;
+    }
+    return 0;
+}
+
+float func_001285F8(int unused, Self_1285F8 *self) {
+    Node_1285F8 *me;
+    Node_1285F8 *tgt;
+    Vec4_1285F8 a;
+    Vec4_1285F8 b;
+    float dx, dy, dz;
+
+    me = D_0030A4A0.unk108 ? *D_0030A4A0.unk108 : 0;
+    if (me != 0) {
+        a = *get_pos_1285F8(me);
+        if (get_target_1285F8(self, &b, &tgt)) {
+            if (tgt != 0) {
+                b = *get_pos_1285F8(tgt);
+            }
+            dx = b.x - a.x;
+            dy = b.y - a.y;
+            dz = b.z - a.z;
+            return dx * dx + dy * dy + dz * dz;
+        }
+    }
+    return 1e30f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00128810);
 

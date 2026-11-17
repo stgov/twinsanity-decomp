@@ -476,7 +476,131 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CDD10);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CE0D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CE490);
+/* Familia pkt744 (10 copias de plantilla, 744 B): escribe en `p` un paquete VIF/GIF y devuelve el
+   puntero avanzado. Las copias solo cambian el indice de clase (IDX, por gp) y la tabla (TBL).
+   - D_0030A4A0 se declara en ".sbss" para que gcc no divida la direccion y el ensamblador la
+     expanda como macro; D_0030A7F4 se lee como su campo +0x354 (declararlo aparte con tamano
+     grande rompe los accesos por $gp de otras funciones del archivo). Sale `lui r; lw r,%lo(X)(r)`
+     y `la` sin dividir, igual que el original.
+   - `if (base) p += 4; else p += 4;` es un truco: deja `base` viva desde la entrada (conflicto con
+     a0-a3) para que caiga en t0; el salto desaparece tras reload. No es el codigo original. */
+typedef int Quad_pkt744 __attribute__((mode(TI)));
+typedef struct {
+    char pad0[0x12];
+    unsigned short unk12[0x1D];
+} Ent_pkt744;
+typedef struct {
+    char pad0[0xD];
+    unsigned char unkD;
+    unsigned char unkE;
+    unsigned char unkF;
+    unsigned char unk10;
+    char pad11[3];
+    char *unk14;
+    char pad18[0x38];
+    float unk50;
+    float unk54;
+    int unk58;
+    int unk5C;
+} Obj_pkt744;
+typedef struct {
+    char pad0[0x354];
+    int unk354;
+} Mgr_pkt744;
+extern Ent_pkt744 D_003B0470[];
+extern Mgr_pkt744 D_0030A4A0 __attribute__((section(".sbss")));
+int func_001C0960(Mgr_pkt744 *, char *);
+unsigned int *func_001BC6A0(Mgr_pkt744 *, unsigned int *, char *, int *);
+
+extern int D_00309A0C;
+extern short D_002EBFB2[];
+unsigned int *func_001CE490(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A0C].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFB2[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A0C].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFB2[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CE778);
 
@@ -492,11 +616,187 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CF4F8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CF7F0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CFBD8);
+extern int D_00309A28;
+extern short D_002EBFCA[];
+unsigned int *func_001CFBD8(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A28].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFCA[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A28].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFCA[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CFEC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D02A8);
+extern int D_00309A2C;
+extern short D_002EBFCE[];
+unsigned int *func_001D02A8(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A2C].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFCE[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A2C].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFCE[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D0590);
 
@@ -516,27 +816,554 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D20B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D23F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D27E0);
+extern int D_00309A48;
+extern short D_002EBFDE[];
+unsigned int *func_001D27E0(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A48].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFDE[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A48].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFDE[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D2AC8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D2EB0);
+extern int D_00309A4C;
+extern short D_002EBFE2[];
+unsigned int *func_001D2EB0(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A4C].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFE2[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A4C].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFE2[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D3198);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D3580);
+extern int D_00309A50;
+extern short D_002EBFE6[];
+unsigned int *func_001D3580(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A50].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFE6[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A50].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFE6[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D3868);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D3C50);
+extern int D_00309A54;
+extern short D_002EBFEA[];
+unsigned int *func_001D3C50(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A54].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFEA[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A54].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFEA[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D3F38);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D42F8);
+extern int D_00309A58;
+extern short D_002EBFEE[];
+unsigned int *func_001D42F8(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A58].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFEE[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A58].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFEE[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D45E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D49C8);
+extern int D_00309A5C;
+unsigned int *func_001D49C8(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A5C].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EBFEA[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A5C].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EBFEA[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D4CB0);
 
@@ -568,7 +1395,95 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D7FC8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D81E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D85A0);
+extern int D_00309A94;
+extern short D_002EC02A[];
+unsigned int *func_001D85A0(Obj_pkt744 *self, unsigned int *p, int *cnt, int flag) {
+    int n;
+    int base;
+    int a;
+    int b;
+    unsigned int v;
+
+    if (flag != 0) {
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        v = D_003B0470[D_00309A94].unk12[D_0030A4A0.unk354];
+        n = *cnt + self->unk5C + 1;
+        if (self->unk14 != 0) {
+            n += func_001C0960(&D_0030A4A0, self->unk14 + 0xC);
+        }
+        p[0] = v;
+        p[1] = D_002EC02A[0] + v;
+        p[2] = n;
+        p[3] = 1;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        p += 4;
+        a = self->unk58;
+        *(Quad_pkt744 *)p = 0;
+        p[0] = self->unk5C | 0x30000000;
+        p[1] = a;
+        p[3] = (*cnt + 1) | (self->unk5C << 16) | 0x6C000000;
+        base = *cnt;
+        b = base + 1;
+        *cnt = b + self->unk5C;
+        p += 4;
+        if (self->unk14 != 0) {
+            p = func_001BC6A0(&D_0030A4A0, p, self->unk14 + 0xC, cnt);
+        } else {
+            *(Quad_pkt744 *)p = 0;
+            p[0] = 0x10000001;
+            p[3] = base | 0x6C010000;
+            p[2] = 0;
+            p += 4;
+            *(unsigned long *)&p[0] = (unsigned long)(unsigned int)((*cnt - base - 1) | 0x8000) | (1UL << 60);
+            *(unsigned long *)&p[2] = 0xE;
+            p += 4;
+        }
+    } else {
+        unsigned int w;
+
+        *(Quad_pkt744 *)p = 0;
+        p[0] = 0x10000003;
+        p[3] = *cnt | 0x6C030000;
+        p += 4;
+        *cnt += 3;
+        w = D_003B0470[D_00309A94].unk12[D_0030A4A0.unk354];
+        p[0] = w;
+        p[1] = D_002EC02A[0] + w;
+        p[2] = *cnt;
+        p[3] = 0;
+        p += 4;
+        *(Quad_pkt744 *)p = 0;
+        *(unsigned char *)&p[0] = self->unkD;
+        *(unsigned char *)&p[1] = self->unkE;
+        *(unsigned char *)&p[2] = self->unkF;
+        *(unsigned char *)&p[3] = self->unk10;
+        p += 4;
+        *(float *)&p[0] = self->unk50;
+        *(float *)&p[1] = self->unk54;
+        p[2] = 0;
+        p[3] = 0;
+        if (base) {
+            p += 4;
+        } else {
+            p += 4;
+        }
+    }
+    return p;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D8888);
 

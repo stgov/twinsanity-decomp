@@ -40,6 +40,9 @@ DEFAULT_TYPEDEFS = (
 )
 
 
+TI_TYPEDEF_RE = re.compile(r"typedef (?:unsigned )?int (\w+) __attribute__\(\(mode\(TI\)\)\);")
+
+
 def prepare_permuter_dir(
     func_name: str,
     out_dir: Path | None = None,
@@ -73,10 +76,20 @@ def prepare_permuter_dir(
     # 2. Generar compile.sh (decomp-permuter invoca: ./compile.sh input.c -o output.o)
     include_dir = (PROJECT_ROOT / "include").resolve()
     compile_sh = out_dir / "compile.sh"
+    # decomp-permuter (pycparser) descarta __attribute__((mode(TI))) de los typedef: sin esto los
+    # stores de 128 bits (sq) desaparecen del candidato. compile.sh lo restaura con sed.
+    ti_names = set(TI_TYPEDEF_RE.findall(DEFAULT_TYPEDEFS))
+    if src_file is not None:
+        ti_names |= set(TI_TYPEDEF_RE.findall(src_file.read_text(encoding="utf-8")))
+    ti_alt = "|".join(sorted(ti_names))
     compile_script_content = (
         "#!/usr/bin/env bash\n"
         "set -euo pipefail\n"
-        f'bash "{COMPILER_BIN}" -c -O2 -G8 -fopt-stack -I"{include_dir}" "$1" -o "$3"\n'
+        'tmp="$(mktemp --suffix=.c)"\n'
+        "trap 'rm -f \"$tmp\"' EXIT\n"
+        f"sed -E 's/^(typedef (unsigned )?int ({ti_alt}));/\\1 __attribute__((mode(TI)));/' "
+        '"$1" >"$tmp"\n'
+        f'bash "{COMPILER_BIN}" -c -O2 -G8 -fopt-stack -I"{include_dir}" "$tmp" -o "$3"\n'
     )
     compile_sh.write_text(compile_script_content, encoding="utf-8")
     st = os.stat(compile_sh)

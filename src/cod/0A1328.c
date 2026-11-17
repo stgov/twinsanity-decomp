@@ -1169,31 +1169,669 @@ void func_001A2F10(char *ptr) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A2F30);
+/* Familia tpl500 (9 copias identicas de plantilla, 500 B): inserta el par (*key, val) en la posicion
+   `idx` de un array dinamico de pares (new[]/delete[] con cookie en -0x10; crece `grow` elementos
+   cuando count == cap). El original es C++: los registros fijos (`register ... __asm__`), el
+   `move` en linea y las sumas "puntero entero + base" son trucos para reproducir la asignacion de
+   registros y el orden de operandos de cc1plus; no son el codigo original. */
+typedef struct {
+    int a;
+    int b;
+} Pair_tpl500;
+typedef struct {
+    Pair_tpl500 *arr;
+    unsigned short count;
+    unsigned short cap;
+    unsigned short grow;
+} Vec_tpl500;
+void func_001A2F30(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
+
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A3128);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A32A8);
+void func_001A32A8(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
+
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A34A0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A3620);
+void func_001A3620(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
+
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A3818);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A3998);
+void func_001A3998(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
+
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A3B90);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A3D10);
+void func_001A3D10(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
+
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A3F08);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4088);
+void func_001A4088(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
+
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4280);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A4400);
+void func_001A4400(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
+
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A45F8);
 
@@ -1964,9 +2602,187 @@ void func_001A52C0(self)
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5428);
+void func_001A5428(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5620);
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
+
+void func_001A5620(Vec_tpl500 *self, int idx, int *key, int val) {
+    int i;
+    register int cnt __asm__("$5");
+
+    if (self->count >= self->cap) {
+        Pair_tpl500 *na;
+        unsigned int n;
+        int *raw;
+        int j;
+        register char *p __asm__("$4");
+
+        self->cap += self->grow;
+        n = self->cap;
+        raw = (int *)func_001815C0(n * 8 + 0x10);
+        *raw = n;
+        na = (Pair_tpl500 *)(raw + 4);
+        for (j = n - 1; j != -1; j--) {
+        }
+        {
+            Pair_tpl500 *d;
+            int k;
+            Pair_tpl500 *s;
+            if (idx > 0) {
+                d = na;
+                k = idx;
+                s = self->arr;
+                do {
+                    d->a = s->a;
+                    d->b = s->b;
+                    d++;
+                    s++;
+                } while (--k);
+            }
+        }
+        cnt = self->count;
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)na);
+            d->a = *key;
+            d->b = val;
+        }
+        if (idx < cnt) {
+            Pair_tpl500 *d;
+            register int k __asm__("$6");
+            Pair_tpl500 *s;
+            int o;
+            o = idx * 8 + 8;
+            k = cnt - idx;
+            d = (Pair_tpl500 *)((char *)o + (int)na);
+            s = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            do {
+                d->a = s->a;
+                d->b = s->b;
+                s++;
+                d++;
+            } while (--k);
+        }
+        p = (char *)self->arr;
+        if (p) {
+            char *e = p + *(int *)(p - 0x10) * 8;
+            char *s = p;
+            if (p != e) {
+                do {
+                    e -= 8;
+                } while (s != e);
+            }
+            __asm__("" : "+r"(p));
+            func_001815F0(p - 0x10);
+        }
+        self->arr = na;
+        self->count++;
+    } else {
+        for (i = self->count - 1; i >= idx; i--) {
+            register Pair_tpl500 *s __asm__("$5");
+            Pair_tpl500 *d;
+            register int x __asm__("$3");
+            x = i * 8;
+            s = (Pair_tpl500 *)((char *)x + (int)self->arr);
+            __asm__("move %0,%1" : "=r"(d) : "r"(s));
+            d++;
+            d->a = s->a;
+            d->b = s->b;
+        }
+        {
+            Pair_tpl500 *d = (Pair_tpl500 *)((char *)(idx * 8) + (int)self->arr);
+            d->a = *key;
+            d->b = val;
+        }
+        self->count++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001A5818);
 
