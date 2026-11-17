@@ -92,7 +92,114 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00116F38);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00117070);
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00117268);
+typedef struct {
+    float x, y, z, w;
+} __attribute__((aligned(16))) Vec4_117268;
+
+typedef struct {
+    Vec4_117268 row[4];
+    Vec4_117268 v40;
+    char pad_50[0x10];
+    unsigned long flags_60;
+} Trans_117268;
+
+typedef struct {
+    int unk_0;
+    unsigned int flags_4;
+    Trans_117268 *trans_8;
+} Node_117268;
+
+typedef struct {
+    Node_117268 *sub_0;
+} Owner_117268;
+
+typedef struct {
+    int unk_0;
+    Owner_117268 *unk4;
+    char pad_8[4];
+    unsigned char bC;
+    char pad_D[0x663];
+    Node_117268 *unk670;
+    int w674;
+    float f678;
+    int pad_67C;
+    Vec4_117268 v680;
+} Self_117268;
+
+void func_00197048(Node_117268 *);
+
+static inline void set_vec4_117268(Vec4_117268 *dst, float x, float y, float z, float w) {
+    dst->x = x;
+    dst->y = y;
+    dst->z = z;
+    dst->w = w;
+}
+
+static inline Vec4_117268 *get_pos_117268(Node_117268 *n) {
+    Trans_117268 *t = n->trans_8;
+    if (t->flags_60 & 4) {
+        set_vec4_117268(&t->v40, t->row[3].x, t->row[3].y, t->row[3].z, t->row[3].w);
+        t->flags_60 &= ~1UL;
+        t->flags_60 &= ~4UL;
+    }
+    return &t->v40;
+}
+
+static inline int vec_eq3_117268(Vec4_117268 *p, Vec4_117268 *q) {
+    int r = 0;
+    if (p->x == q->x && p->y == q->y && p->z == q->z) {
+        r = 1;
+    }
+    return r;
+}
+
+static inline Vec4_117268 *trans_pos_117268(Trans_117268 *t) {
+    if (t->flags_60 & 4) {
+        set_vec4_117268(&t->v40, t->row[3].x, t->row[3].y, t->row[3].z, t->row[3].w);
+        t->flags_60 &= ~1UL;
+        t->flags_60 &= ~4UL;
+    }
+    return &t->v40;
+}
+
+static inline unsigned char trans_set_pos_117268(Trans_117268 *t, Vec4_117268 *v) {
+    unsigned char same = vec_eq3_117268(v, trans_pos_117268(t));
+    if (!same) {
+        t->flags_60 |= 1UL;
+        t->flags_60 &= ~4UL;
+        t->v40 = *v;
+        return 1;
+    }
+    return 0;
+}
+
+static inline unsigned char set_pos_117268(Node_117268 *n, Vec4_117268 *v) {
+    return trans_set_pos_117268(n->trans_8, v);
+}
+
+void func_00117268(Self_117268 *self) {
+    Vec4_117268 b;
+    Vec4_117268 a;
+    Node_117268 *other;
+    float d;
+    float res;
+
+    set_vec4_117268(&self->v680, 0.7f, 2.0f, 0.0f, 1.0f);
+    self->w674 = 0;
+    a = *get_pos_117268(self->unk670);
+    b = a;
+    a.y += 20.0f;
+    a.z += 3.0f;
+    other = self->unk4->sub_0;
+    if (set_pos_117268(other, &a)) {
+        func_00197048(other);
+    }
+    d = (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
+    __asm__("nop\n\tnop\n\tsqrt.s %0, %1" : "=f"(res) : "f"(d));
+    self->f678 = res;
+    self->unk4->sub_0->flags_4 |= 0x400;
+    self->bC = 1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_00117488);
 

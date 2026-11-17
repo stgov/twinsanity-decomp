@@ -89,6 +89,29 @@ def transform_included_asm(path: Path, seen_externs: set[str]) -> list[str]:
     return out
 
 
+FP_PLAIN_RE = re.compile(r"^\s*(s\.s|l\.s|swc1|lwc1)\s+\$f(\d+),\s*-?\d+\(\$\w+\)\s*$")
+
+
+def _pair_only_next(lines: list[str], idx: int, freg: str) -> str | None:
+    """Devuelve la línea siguiente si es un acceso FP simple al registro pareja de `freg`.
+
+    `ee/bin/as` trata $f(2n)/$f(2n+1) como un par: tras `mtc1 $1,$f0` inserta un `nop` si la
+    instrucción siguiente usa `$f1`. El binario original no lo tiene (func_00117268), así que
+    ese par de instrucciones se emite en `.set noreorder`.
+    """
+    if idx + 1 >= len(lines):
+        return None
+    nxt = lines[idx + 1]
+    m = FP_PLAIN_RE.match(nxt)
+    if m is None:
+        return None
+    n_next = int(m.group(2))
+    n_cur = int(freg[2:])
+    if n_next != n_cur and (n_next ^ 1) == n_cur:
+        return nxt
+    return None
+
+
 def process_s_file(s_path: Path) -> None:
     raw_text = s_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     lines = raw_text.splitlines(keepends=True)
@@ -111,7 +134,11 @@ def process_s_file(s_path: Path) -> None:
         for k in label_insn_count:
             label_insn_count[k] += n
 
-    for line in lines:
+    skip_next = False
+    for idx, line in enumerate(lines):
+        if skip_next:
+            skip_next = False
+            continue
         stripped = line.strip()
         m_lbl = LABEL_DEF_RE.match(stripped)
         if m_lbl:
@@ -126,6 +153,9 @@ def process_s_file(s_path: Path) -> None:
             u32_val = struct.unpack(">I", struct.pack(">f", val))[0]
             hi = u32_val >> 16
             lo = u32_val & 0xFFFF
+            pair_next = _pair_only_next(lines, idx, freg)
+            if pair_next is not None:
+                out.append("\t.set\tnoreorder\n")
             if lo == 0:
                 out.append(f"\tlui\t$1, 0x{hi:04x}\n\tmtc1\t$1, {freg}\n")
                 add_insns(2)
@@ -135,6 +165,12 @@ def process_s_file(s_path: Path) -> None:
                 )
                 add_insns(3)
             prev_instr = "mtc1"
+            if pair_next is not None:
+                out.append(pair_next)
+                out.append("\t.set\treorder\n")
+                add_insns(1)
+                prev_instr = pair_next.strip()
+                skip_next = True
             continue
         m_sym_off = SYM_OFFSET_MEM_RE.match(line)
         if m_sym_off:

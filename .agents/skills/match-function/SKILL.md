@@ -56,6 +56,10 @@ si lo dice un script, nunca por inspección visual. Para el flujo de ramas y rec
   cambió qué carga se reutiliza.
 - **Preferencia por `a0` de un valor que luego es argumento**: calcula `x = base + K` *antes* del `if` que contiene
   la llamada; si la suma va en el argumento, el registro puede salir distinto.
+- **`andi r,r,0xff` tras un inline booleano**: el inline devuelve `int` y el resultado se guarda en una variable
+  `unsigned char` (`unsigned char same = eq(...); if (!same)`); con retorno `unsigned char` el `andi` desaparece.
+- **Dos inlines sobre el mismo `->trans_8` que recargan el puntero**: hazlos recibir el `Trans *` (no el nodo) y
+  carga `n->trans_8` una sola vez en el llamador.
 - **Evitar tail call** (`jal` seguido de `jr` en vez de `j`): añade `__asm__ volatile ("");` al final.
 - **`nop` intermedio** en "store-cero + return N": `__asm__ volatile ("nop");`.
 - **Flags de 64 bits** (`ld/and/or/sd`, `dsll`, máscaras como -0xF1): usa structs con bitfields
