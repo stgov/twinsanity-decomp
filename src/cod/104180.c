@@ -4346,19 +4346,285 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00225338);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00225450);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00225568);
+typedef struct {
+    Node_214CD0 *sub_0;
+    char pad_4[0x2C];
+    union {
+        Node_214CD0 *target;
+        Vec4_214CD0 pos;
+    } u30;
+    char pad_40[0x48];
+    unsigned int flags_88;
+} Self_225568;
+
+void func_0018AFA8(Trans_214CD0 *);
+
+static inline unsigned char get_target_node_225568(Self_225568 *self, Vec4_214CD0 *out, Node_214CD0 **tgt) {
+    *tgt = 0;
+    if (self->flags_88 & 1) {
+        if (self->u30.target == 0) {
+            return 0;
+        }
+        if (self->u30.target->flags_4 & 1) {
+            self->flags_88 &= ~2;
+            self->flags_88 &= ~1;
+            self->u30.target = 0;
+        } else {
+            *tgt = self->u30.target;
+            *out = *get_pos_214CD0(*tgt);
+            return 1;
+        }
+    } else if (self->flags_88 & 2) {
+        copy_vec4_2150C0(out, &self->u30.pos);
+        return 1;
+    }
+    return 0;
+}
+
+static inline void sub3_225568(Vec4_214CD0 *dst, Vec4_214CD0 *src) {
+    dst->x -= src->x;
+    dst->y -= src->y;
+    dst->z -= src->z;
+}
+
+static inline void scale3_225568(Vec4_214CD0 *dst, float s) {
+    dst->x *= s;
+    dst->y *= s;
+    dst->z *= s;
+}
+
+float func_00225568(int unused, Self_225568 *self) {
+    Node_214CD0 *tgt;
+    Vec4_214CD0 b;
+    Vec4_214CD0 a;
+    Vec4_214CD0 fwd;
+    Trans_214CD0 *t;
+    Node_214CD0 *me;
+
+    if (get_target_node_225568(self, &b, &tgt)) {
+        if (tgt != 0) {
+            b = *get_pos_214CD0(tgt);
+        }
+        me = self->sub_0;
+        a = *get_pos_214CD0(me);
+        t = me->trans_8;
+        func_0018AFA8(t);
+        fwd = t->row[2];
+        b.y += 0.8f;
+        sub3_225568(&b, &a);
+        scale3_225568(&b, func_0011C030(&b.x, 2.49999976e-9f));
+        return fwd.x * b.x + fwd.y * b.y + fwd.z * b.z;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002257E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00225988);
+float func_00225988(int unused, Self_225568 *self) {
+    Node_214CD0 *tgt;
+    Vec4_214CD0 b;
+    Vec4_214CD0 a;
+    Vec4_214CD0 fwd;
+    Trans_214CD0 *t;
+    Node_214CD0 *me;
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00225BE8);
+    if (get_target_node_225568(self, &b, &tgt)) {
+        if (tgt != 0) {
+            b = *get_pos_214CD0(tgt);
+        }
+        me = self->sub_0;
+        a = *get_pos_214CD0(me);
+        t = me->trans_8;
+        func_0018AFA8(t);
+        fwd = t->row[2];
+        sub3_225568(&b, &a);
+        scale3_225568(&b, func_0011C030(&b.x, 2.49999976e-9f));
+        return fwd.x * b.x + fwd.z * b.z;
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00225E68);
+float func_00225BE8(int unused, Self_225568 *self) {
+    Node_214CD0 *tgt;
+    Vec4_214CD0 b;
+    Vec4_214CD0 fwd;
+    Vec4_214CD0 a;
+    Trans_214CD0 *t;
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00226090);
+    if (get_target_node_225568(self, &b, &tgt) && tgt != 0) {
+        b = *get_pos_214CD0(tgt);
+        t = tgt->trans_8;
+        func_0018AFA8(t);
+        fwd = t->row[2];
+        a = *get_pos_214CD0(self->sub_0);
+        a.y += 0.8f;
+        sub3_225568(&a, &b);
+        scale3_225568(&a, func_0011C030(&a.x, 2.49999976e-9f));
+        return fwd.x * a.x + fwd.y * a.y + fwd.z * a.z;
+    }
+    return 0.0f;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00226360);
+int func_00281ED8(int, Vec4_214CD0 *, Vec4_214CD0 *, int, int, Vec4_214CD0 *, int);
+
+float func_00225E68(int unused, Self_225568 *self) {
+    Node_214CD0 *tgt;
+    Vec4_214CD0 b;
+    Vec4_214CD0 a;
+    Vec4_214CD0 hit;
+
+    if (get_target_node_225568(self, &b, &tgt)) {
+        if (tgt != 0) {
+            b = *get_pos_214CD0(tgt);
+        }
+        a = *get_pos_214CD0(self->sub_0);
+        b.y += 0.8f;
+        a.y += 0.8f;
+        return func_00281ED8(*(int *)((char *)self->sub_0 + 0xA0), &a, &b, 0x80, 0, &hit, 0) ? 0.0f : 1.0f;
+    }
+    return 0.0f;
+}
+
+typedef struct {
+    Node_214CD0 *sub_0;
+    char pad_4[0x114];
+    Node_214CD0 *unk118;
+} Self_226360;
+
+typedef struct {
+    char pad_0[0x40];
+    Vec4_214CD0 v40;
+    Vec4_214CD0 v50;
+    char pad_60[0x40];
+    int unkA0;
+} NodeBB_226360;
+
+typedef struct {
+    char *buf;
+    short h4;
+    short h6;
+    float f8;
+    int wC;
+    int w10;
+    int w14;
+    int w18;
+    int w1C;
+    Node_214CD0 *hit;
+    char pad_24[0xC];
+} Ray_226360;
+
+typedef struct {
+    int v;
+    int pad[3];
+} Glob_226360;
+extern Glob_226360 D_00309D78 __attribute__((section(".sbss")));
+
+void func_001EFCC8(Ray_226360 *, NodeBB_226360 *);
+int func_00280958(int, Vec4_214CD0 *, Vec4_214CD0 *, int, Ray_226360 *, int);
+
+static inline Node_214CD0 *get_node118_226360(Self_226360 *self) {
+    if (self->unk118 != 0 && (self->unk118->flags_4 & 1)) {
+        self->unk118 = 0;
+    }
+    return self->unk118;
+}
+
+static inline void add3_226360(Vec4_214CD0 *dst, Vec4_214CD0 *src) {
+    dst->x += src->x;
+    dst->y += src->y;
+    dst->z += src->z;
+}
+
+static inline void ray_f8_226360(Ray_226360 *r, float v) {
+    r->f8 = v;
+}
+
+float func_00226090(float *cmd, Self_225568 *self) {
+    Vec4_214CD0 a;
+    Vec4_214CD0 c;
+    Vec4_214CD0 d;
+    char buf[0x200];
+    Ray_226360 ray;
+    Node_214CD0 *tgt;
+    NodeBB_226360 *me;
+    long r;
+
+    if (get_target_node_225568(self, &a, &tgt)) {
+        if (tgt != 0) {
+            a = *get_pos_214CD0(tgt);
+        }
+        me = (NodeBB_226360 *)self->sub_0;
+        c = me->v40;
+        add3_226360(&c, &me->v50);
+        scale3_225568(&c, 0.5f);
+        d = c;
+        sub3_225568(&d, &a);
+        ray.buf = buf;
+        ray.h6 = 0x80;
+        ray.h4 = 0;
+        ray_f8_226360(&ray, 1e30f);
+        ray.wC &= ~1;
+        ray.wC |= 2;
+        ray.w10 = 0x10;
+        ray.w14 = 1;
+        ray.w18 = 0;
+        ray.hit = 0;
+        ray.w1C = 0;
+        func_001EFCC8(&ray, me);
+        r = func_00280958(((NodeBB_226360 *)self->sub_0)->unkA0, &a, &d, 0x80, &ray, D_00309D78.v);
+        if (r != 0 && ray.hit == tgt) {
+            r = 0;
+        }
+        if (r != 0) {
+            return 0.0f;
+        }
+        return cmd[2] * 2.0f;
+    }
+    return 0.0f;
+}
+
+float func_00226360(float *cmd, Self_226360 *self) {
+    Vec4_214CD0 a;
+    Vec4_214CD0 c;
+    Vec4_214CD0 d;
+    char buf[0x200];
+    Ray_226360 ray;
+    Node_214CD0 *n;
+    NodeBB_226360 *me;
+    long r;
+
+    n = get_node118_226360(self);
+    if (n != 0) {
+        a = *get_pos_214CD0(n);
+        me = (NodeBB_226360 *)self->sub_0;
+        c = me->v40;
+        add3_226360(&c, &me->v50);
+        scale3_225568(&c, 0.5f);
+        d = c;
+        sub3_225568(&d, &a);
+        ray.buf = buf;
+        ray.h6 = 0x80;
+        ray.h4 = 0;
+        ray_f8_226360(&ray, 1e30f);
+        ray.wC &= ~1;
+        ray.wC |= 2;
+        ray.w10 = 0x10;
+        ray.w14 = 1;
+        ray.w18 = 0;
+        ray.hit = 0;
+        ray.w1C = 0;
+        func_001EFCC8(&ray, me);
+        r = func_00280958(((NodeBB_226360 *)self->sub_0)->unkA0, &a, &d, 0x80, &ray, D_00309D78.v);
+        if (r != 0 && ray.hit == n) {
+            r = 0;
+        }
+        if (r != 0) {
+            return 0.0f;
+        }
+        return cmd[2] * 2.0f;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00226560);
 
@@ -4382,7 +4648,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00227480);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002275B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00227758);
+int func_0023C900(Node_214CD0 *, int, Vec4_214CD0 *, Vec4_214CD0 *);
+
+float func_00227758(unsigned int *key, Self_225568 *self) {
+    Node_214CD0 *tgt;
+    Vec4_214CD0 b;
+    Vec4_214CD0 p;
+    Vec4_214CD0 dir;
+
+    if (get_target_node_225568(self, &b, &tgt)) {
+        if (tgt != 0) {
+            b = *get_pos_214CD0(tgt);
+        }
+        b.y += 0.8f;
+        if (func_0023C900(self->sub_0, (*key >> 17) & 0xFF, &p, &dir)) {
+            sub3_225568(&b, &p);
+            scale3_225568(&b, func_0011C030(&b.x, 2.49999976e-9f));
+            return dir.x * b.x + dir.y * b.y + dir.z * b.z;
+        }
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00227988);
 
@@ -4392,11 +4678,108 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00227DE8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00227F10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002280E8);
+float func_002280E8(unsigned int *key, Self_225568 *self) {
+    Node_214CD0 *tgt;
+    Vec4_214CD0 b;
+    Vec4_214CD0 p;
+    Vec4_214CD0 dir;
+    Vec4_214CD0 a;
+
+    if (get_target_node_225568(self, &b, &tgt) && tgt != 0 && func_0023C900(tgt, (*key >> 17) & 0xFF, &p, &dir)) {
+        a = *get_pos_214CD0(self->sub_0);
+        a.y += 0.8f;
+        sub3_225568(&a, &p);
+        scale3_225568(&a, func_0011C030(&a.x, 2.49999976e-9f));
+        return dir.x * a.x + dir.y * a.y + dir.z * a.z;
+    }
+    return 0.0f;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00228320);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002285C0);
+typedef struct {
+    char pad_0[0x14];
+    int mode14;
+    int side18;
+} Cmd_2285C0;
+
+typedef struct {
+    Node_214CD0 *sub_0;
+    char pad_4[0x2C];
+    union {
+        Node_214CD0 *target;
+        Vec4_214CD0 pos;
+    } u30;
+    char pad_40[0x48];
+    unsigned int flags_88;
+    char pad_8C[0x8C];
+    Node_214CD0 *unk118;
+} Self_2285C0;
+
+static inline unsigned char get_target_2285C0(Self_2285C0 *self, Vec4_214CD0 *out) {
+    if (self->flags_88 & 1) {
+        if (self->u30.target == 0) {
+            return 0;
+        }
+        if (self->u30.target->flags_4 & 1) {
+            self->flags_88 &= ~2;
+            self->flags_88 &= ~1;
+            self->u30.target = 0;
+            return 0;
+        }
+        *out = *get_pos_214CD0(self->u30.target);
+        return 1;
+    }
+    if (self->flags_88 & 2) {
+        copy_vec4_2150C0(out, &self->u30.pos);
+        return 1;
+    }
+    return 0;
+}
+
+static inline Node_214CD0 *get_node118_2285C0(Self_2285C0 *self) {
+    if (self->unk118 != 0 && (self->unk118->flags_4 & 1)) {
+        self->unk118 = 0;
+    }
+    return self->unk118;
+}
+
+float func_002285C0(Cmd_2285C0 *cmd, Self_2285C0 *self) {
+    Vec4_214CD0 a;
+    Vec4_214CD0 b;
+    Vec4_214CD0 d;
+    Vec4_214CD0 right;
+    Node_214CD0 *me = self->sub_0;
+    Node_214CD0 *n;
+    Trans_214CD0 *t;
+    float dot;
+
+    switch (cmd->mode14) {
+    case 0:
+        if (!get_target_2285C0(self, &b)) {
+            return 0.0f;
+        }
+        break;
+    case 1:
+        n = get_node118_2285C0(self);
+        if (n == 0) {
+            return 0.0f;
+        }
+        b = *get_pos_214CD0(n);
+        break;
+    }
+    a = *get_pos_214CD0(me);
+    set_vec4_214CD0(&d, b.x - a.x, b.y - a.y, b.z - a.z, 1.0f);
+    t = me->trans_8;
+    func_0018AFA8(t);
+    right = t->row[0];
+    scale3_225568(&d, func_0011C030(&d.x, 2.49999976e-9f));
+    dot = right.x * d.x + right.y * d.y + right.z * d.z;
+    if ((cmd->side18 == 1 && dot < 0.0f) || (cmd->side18 == 0 && 0.0f < dot)) {
+        dot = 0.0f;
+    }
+    return __builtin_fabsf(dot);
+}
 
 extern int D_0030A5B8;
 void func_002288D0(int arg0, int arg1) {
