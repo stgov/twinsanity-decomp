@@ -132,9 +132,90 @@ void func_0010CE60(struct Self_00CB68 *self) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010CF28);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010D060);
+struct Self_10D060 {
+    int pad[3];
+    unsigned int b0 : 2;
+    unsigned int b2 : 2;
+    unsigned int b4 : 2;
+    unsigned int b6 : 4;
+    unsigned int b10 : 2;
+};
+struct Target_10D060 {
+    int pad[4];
+    unsigned int p0 : 13;
+    unsigned int b13 : 1;
+    unsigned int b14 : 1;
+    unsigned int b15 : 1;
+    unsigned int b16 : 1;
+    unsigned int b17 : 1;
+    unsigned int b18 : 1;
+};
+void func_0010D060(struct Self_10D060 *a0, int a1, int a2) {
+    struct Target_10D060 *tgt = *(struct Target_10D060 **)(*(int *)(*(int *)(a2 + 4) + 0x84) + 0x10);
+    switch (a0->b0) {
+    case 1:
+        tgt->b16 = 1;
+        break;
+    case 2:
+        tgt->b16 = 0;
+        break;
+    }
+    switch (a0->b4) {
+    case 1:
+        tgt->b18 = 1;
+        break;
+    case 2:
+        tgt->b18 = 0;
+        break;
+    }
+    switch (a0->b10) {
+    case 1:
+        tgt->b13 = 1;
+        tgt->b14 = 1;
+        tgt->b15 = 1;
+        break;
+    case 2:
+        tgt->b15 = 0;
+        tgt->b14 = 0;
+        tgt->b13 = 0;
+        break;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010D160);
+int func_00207D60(struct Item_00CB68 *);
+struct Self_10D160 {
+    int pad[3];
+    unsigned int b0 : 2;
+    unsigned int b2 : 2;
+    unsigned int b4 : 2;
+    unsigned int b6 : 2;
+};
+void func_0010D160(struct Self_10D160 *self) {
+    struct Iter_00CB68 iter;
+    func_00208008(&iter);
+    func_00208068(&iter);
+    while (!func_00208088(&iter)) {
+        struct Item_00CB68 *item = (struct Item_00CB68 *)iter.vtbl[4].pfn(
+            (char *)&iter + iter.vtbl[4].delta
+        );
+        switch (item->type) {
+        case 0x220:
+            self->b0 = func_00207D60(item) ? 1 : 2;
+            break;
+        case 0x221:
+            self->b2 = func_00207D60(item) ? 1 : 2;
+            break;
+        case 0x222:
+            self->b4 = func_00207D60(item) ? 1 : 2;
+            break;
+        case 0x223:
+            self->b6 = func_00207D60(item) ? 1 : 2;
+            break;
+        }
+        func_002080A0(&iter);
+    }
+    *(struct VtblEntry_00CB68 * volatile *)&iter.vtbl = D_002EFF00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010D2C8);
 
@@ -251,7 +332,91 @@ INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010F2D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010F3F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010F510);
+float func_0018C130(float);
+struct Self_10F510 {
+    int pad[3];
+    float f0c;
+    float f10;
+    float f14;
+    float f18;
+    float f1c;
+    float f20;
+    float f24;
+    float f28;
+    float f2c;
+    float f30;
+    float f34;
+    float f38;
+    float f3c;
+    float f40;
+    float f44;
+    float f48;
+};
+void func_0010F510(struct Self_10F510 *self) {
+    struct Iter_00CB68 iter;
+    float one, half, two, tmp;
+    func_00208008(&iter);
+    func_00208068(&iter);
+    while (!func_00208088(&iter)) {
+        struct Item_00CB68 *item = (struct Item_00CB68 *)iter.vtbl[4].pfn(
+            (char *)&iter + iter.vtbl[4].delta
+        );
+        switch (item->type) {
+        case 0x0:
+            self->f0c = item->v.f;
+            break;
+        case 0x1:
+            self->f10 = item->v.f;
+            break;
+        case 0x2:
+            self->f14 = item->v.f;
+            break;
+        case 0x59:
+            self->f18 = item->v.f;
+            break;
+        case 0x65:
+            self->f1c = item->v.f;
+            break;
+        case 0xD9:
+            self->f20 = item->v.f;
+            break;
+        case 0xDA:
+            self->f24 = item->v.f;
+            break;
+        case 0x26:
+            self->f28 = item->v.f;
+            break;
+        case 0x27:
+            self->f2c = item->v.f;
+            break;
+        case 0x20:
+            self->f30 = item->v.f;
+            break;
+        case 0x21:
+            self->f34 = item->v.f;
+            break;
+        case 0xD8:
+            self->f38 = item->v.f;
+            break;
+        }
+        func_002080A0(&iter);
+    }
+    one = 1.0f;
+    self->f28 = func_0018C130(3.1415927f);
+    half = 0.5f;
+    self->f30 = func_0018C130(0.25f) + one;
+    self->f38 = func_0018C130(half) + half;
+    tmp = func_0018C130(one);
+    two = 2.0f;
+    self->f40 = tmp + two;
+    self->f20 = 150.0f;
+    self->f24 = 200.0f;
+    self->f18 *= half;
+    self->f48 = -two;
+    self->f1c = two;
+    self->f14 = func_0018C130(one) + 5.5f;
+    *(struct VtblEntry_00CB68 * volatile *)&iter.vtbl = D_002EFF00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010F778);
 
