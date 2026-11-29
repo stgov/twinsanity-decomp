@@ -25,7 +25,38 @@ void func_00204388(void *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002043D0);
+extern int func_001815C0();
+int func_001815F0();
+extern int func_002C71BC();
+extern int func_002C72D4();
+
+typedef struct {
+    char *data;
+    int len;
+    int cap;
+} Str_104180;
+
+void func_002043D0(Str_104180 *self, char *s) {
+    int n;
+    int cap;
+    if (s == 0 || *s == 0) {
+        if (self->data != 0) {
+            func_001815F0(self->data);
+        }
+        self->cap = 0;
+        self->data = 0;
+        self->len = 0;
+        return;
+    }
+    n = func_002C72D4(s);
+    cap = ((unsigned int)(n + 0x20) >> 5) << 5;
+    self->len = n;
+    if (self->cap < cap) {
+        self->cap = cap;
+        self->data = (char *)func_001815C0(cap);
+    }
+    func_002C71BC(self->data, s);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00204470);
 
@@ -892,7 +923,33 @@ void func_0020E910(void *arg0) {
     (*(int *)((char *)(arg0) + (0xC))) = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E960);
+extern int func_001815C0();
+extern void func_0020EA40();
+
+typedef struct {
+    int *data;
+    int count;
+    int cap;
+    int grow;
+} Arr_20E960;
+typedef struct {
+    Arr_20E960 a;
+    Arr_20E960 b;
+} Two_20E960;
+
+static inline void Arr_20E960_init(Arr_20E960 *a) {
+    a->cap = 10;
+    a->grow = 10;
+    a->count = 0;
+    a->data = (int *)func_001815C0(0x28);
+}
+
+Two_20E960 *func_0020E960(Two_20E960 *self) {
+    Arr_20E960_init(&self->a);
+    Arr_20E960_init(&self->b);
+    func_0020EA40(self);
+    return self;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E9D0);
 
@@ -902,9 +959,79 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020EAD8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020EB48);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020EBD0);
+extern void *Alloc_EBD0(unsigned int) __asm__("func_001815C0");
+int func_001815F0();
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_EBD0;
+typedef struct {
+    char pad0[0x10];
+    Arr_EBD0 arr;
+    char pad20[0x22];
+    unsigned char unk42;
+} Obj_EBD0;
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020ECB8);
+void func_0020EBD0(Obj_EBD0 *self, int v) {
+    Arr_EBD0 *a = &self->arr;
+    if (a->count == a->cap) {
+        unsigned int cap = a->count + a->grow;
+        int *p = (int *)Alloc_EBD0(cap << 2);
+        unsigned int i;
+        i = 0;
+        if (a->count != 0) {
+            int *s = self->arr.data;
+            int *d = p;
+            do {
+                *d++ = *s++;
+                i++;
+            } while (i < a->count);
+        }
+        if (a->data != 0) {
+            func_001815F0(a->data);
+        }
+        a->data = p;
+        a->cap = cap;
+    }
+    a->data[a->count++] = v;
+    self->unk42++;
+}
+
+extern void *malloc(unsigned int) __asm__("func_001815C0");
+int func_001815F0();
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_ECB8;
+typedef struct {
+    Arr_ECB8 arr;
+    char pad10[0x31];
+    unsigned char unk41;
+    char pad42[4];
+    unsigned char unk46;
+} Obj_ECB8;
+
+void func_0020ECB8(Obj_ECB8 *self, int v) {
+    if (self->arr.count == self->arr.cap) {
+        unsigned int cap = self->arr.count + self->arr.grow;
+        int *p = (int *)malloc(cap << 2);
+        unsigned int i;
+        for (i = 0; i < self->arr.count; i++) {
+            p[i] = self->arr.data[i];
+        }
+        if (self->arr.data != 0) {
+            func_001815F0(self->arr.data);
+        }
+        self->arr.data = p;
+        self->arr.cap = cap;
+    }
+    self->arr.data[self->arr.count++] = v;
+    self->unk46 = self->unk41++;
+}
 
 extern char D_002FCE90[];
 

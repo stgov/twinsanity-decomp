@@ -758,7 +758,40 @@ s32 func_00287B10(void *arg0) {
     return (s32)(arg0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00287BD8);
+void func_00181590();
+extern void *malloc(unsigned int) __asm__("func_001815C0");
+extern void *memcpy(void *, const void *, unsigned int) __asm__("func_002C6CE0");
+typedef struct {
+    s128 a;
+    s128 b;
+    s128 c;
+} Quad3_BD8;
+typedef struct {
+    int unk0;
+    void *unk4;
+    char pad8[8];
+    Quad3_BD8 unk10;
+    int unk40;
+} Obj_BD8;
+
+void func_00287BD8(Obj_BD8 *self, Quad3_BD8 *q, int a2, int *a3) {
+    void *t;
+    int n;
+    int size;
+
+    self->unk10 = *q;
+    t = (void *)func_00287968(a3);
+    n = *a3;
+    func_00181590(self->unk4);
+    self->unk0 = n;
+    size = 0x180;
+    if (!((unsigned int)(n - 0x16) < 2)) {
+        size = n << 4;
+    }
+    self->unk4 = malloc(size);
+    memcpy(self->unk4, t, size);
+    self->unk40 = a2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00287C90);
 
@@ -1198,7 +1231,29 @@ void func_00292588(int a0) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_002925A8);
+extern int func_001815C0();
+
+typedef struct {
+    int *unk0;
+    int unk4;
+    short *unk8;
+    int unkC;
+    int unk10;
+} Pool_2925A8;
+
+Pool_2925A8 *func_002925A8(Pool_2925A8 *self) {
+    int i;
+    self->unk4 = 200;
+    self->unk0 = (int *)func_001815C0(800);
+    self->unkC = 200;
+    self->unk8 = (short *)func_001815C0(400);
+    for (i = 0; i < 200; i++) {
+        *(int *)((char *)self->unk0 + (i << 2)) = 0;
+        *(short *)((char *)self->unk8 + (i << 1)) = i;
+    }
+    self->unk10 = 0;
+    return self;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00292630);
 

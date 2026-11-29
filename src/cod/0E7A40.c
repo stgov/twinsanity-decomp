@@ -3397,7 +3397,24 @@ int func_00203B38(int *ptr) {
     return ptr[2] + 8;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203B48);
+typedef struct {
+    void *unk0;
+    int pad4;
+    int unk8;
+} Buf_203B48;
+
+int func_00203B48(Buf_203B48 *self, unsigned int size) {
+    int n = ((size + 0x20) >> 5) << 5;
+    int r;
+    if (self->unk8 < n) {
+        self->unk8 = n;
+        self->unk0 = (void *)func_001815C0(n);
+        r = 1;
+    } else {
+        r = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203BA0);
 
@@ -3416,7 +3433,27 @@ void func_00203BA8(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203BE8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203C60);
+typedef struct { char *data; int len; int cap; } Str_c60;
+extern int func_001815C0();
+extern void func_00201768(Str_c60 *, float);
+
+Str_c60 *func_00203C60(Str_c60 *self, float f) {
+    self->data = 0;
+    self->len = 0;
+    self->cap = 0x20;
+    self->data = (char *)func_001815C0(0x20);
+    if (f < 0.0f) {
+        char *p = self->data;
+        int n = self->len;
+        p[n] = '-';
+        self->len = n + 1;
+        func_00201768(self, -f);
+    } else {
+        func_00201768(self, f);
+    }
+    self->data[self->len] = 0;
+    return self;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203D08);
 

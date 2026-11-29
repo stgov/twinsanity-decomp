@@ -48,7 +48,25 @@ INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181170);
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181258);
 
-INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_001812F0);
+extern int D_00309750;
+extern int D_00309758;
+extern int *D_00309768[2];
+extern void *alloc_2F0(unsigned int) __asm__("func_001815C0");
+
+void func_001812F0(unsigned int n, int b) {
+    unsigned int i;
+    unsigned int j;
+
+    D_00309758 = b;
+    D_00309750 = n;
+    for (i = 0; i < 2; i++) {
+        int **pp = &D_00309768[i];
+        *pp = (int *)alloc_2F0(n << 2);
+        for (j = 0; j < n; j++) {
+            D_00309768[i][j] = 0;
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181398);
 

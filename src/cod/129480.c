@@ -1566,7 +1566,33 @@ INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023B8D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023B958);
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023BA38);
+typedef struct {
+    int pad0;
+    void **data;
+    short pad8;
+    unsigned short count;
+} PtrArr_A38;
+extern void func_00181590(void *);
+extern void func_001815F0(void *);
+extern void *func_001815C0(unsigned int);
+
+void func_0023BA38(PtrArr_A38 *self, unsigned short n) {
+    unsigned short i;
+    unsigned int j;
+
+    for (i = 0; i < self->count; i++) {
+        func_00181590(self->data[i]);
+    }
+    if (self->data != 0) {
+        func_001815F0(self->data);
+    }
+    self->data = 0;
+    self->count = n;
+    self->data = (void **)func_001815C0(n << 2);
+    for (j = 0; j < n; j++) {
+        self->data[j] = 0;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023BAF8);
 

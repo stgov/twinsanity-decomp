@@ -3554,7 +3554,39 @@ void *func_001AC250(int **self) {
     return (char *)self[1][0] + ((int *)self)[2] * 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC268);
+extern void *malloc(unsigned int) __asm__("func_001815C0");
+extern void func_001815F0(void *);
+extern void *func_00181560(unsigned int);
+extern int func_001A9AF0(void *, int);
+extern void *func_001AC420(void *, int);
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_C268;
+
+int func_001AC268(Arr_C268 *self, int key) {
+    int o = func_001A9AF0(self, key);
+    if (o == 0) {
+        o = (int)func_001AC420(func_00181560(0x14), key);
+        if (self->count == self->cap) {
+            unsigned int cap = self->count + self->grow;
+            int *p = (int *)malloc(cap << 2);
+            unsigned int i;
+            for (i = 0; i < self->count; i++) {
+                p[i] = self->data[i];
+            }
+            if (self->data != 0) {
+                func_001815F0(self->data);
+            }
+            self->data = p;
+            self->cap = cap;
+        }
+        self->data[self->count++] = o;
+    }
+    return o;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC360);
 
@@ -3626,7 +3658,42 @@ void *func_001AC568(int **self) {
     return (char *)self[1][0] + ((int *)self)[2] * 4;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC580);
+extern void *Alloc_C580(unsigned int) __asm__("func_001815C0");
+extern void func_001815F0(void *);
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_C580;
+typedef struct {
+    char pad0[0x4];
+    Arr_C580 arr;
+} Obj_C580;
+
+void func_001AC580(Obj_C580 *self, int v) {
+    Arr_C580 *a = &self->arr;
+    if (a->count == a->cap) {
+        unsigned int cap = a->count + a->grow;
+        int *p = (int *)Alloc_C580(cap << 2);
+        unsigned int i;
+        i = 0;
+        if (a->count != 0) {
+            int *s = self->arr.data;
+            int *d = p;
+            do {
+                *d++ = *s++;
+                i++;
+            } while (i < a->count);
+        }
+        if (a->data != 0) {
+            func_001815F0(a->data);
+        }
+        a->data = p;
+        a->cap = cap;
+    }
+    a->data[a->count++] = v;
+}
 
 int func_001AC140();
 extern int D_002F67E0[16];

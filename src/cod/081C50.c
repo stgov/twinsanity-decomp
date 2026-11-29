@@ -1075,7 +1075,42 @@ void *func_00190FD8(int **self) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00190FF0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191098);
+extern void *Alloc_1098(unsigned int) __asm__("func_001815C0");
+extern void func_001815F0(void *);
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_1098;
+typedef struct {
+    char pad0[0x30];
+    Arr_1098 arr;
+} Obj_1098;
+
+void func_00191098(Obj_1098 *self, int v) {
+    Arr_1098 *a = &self->arr;
+    if (a->count == a->cap) {
+        unsigned int cap = a->count + a->grow;
+        int *p = (int *)Alloc_1098(cap << 2);
+        unsigned int i;
+        i = 0;
+        if (a->count != 0) {
+            int *s = self->arr.data;
+            int *d = p;
+            do {
+                *d++ = *s++;
+                i++;
+            } while (i < a->count);
+        }
+        if (a->data != 0) {
+            func_001815F0(a->data);
+        }
+        a->data = p;
+        a->cap = cap;
+    }
+    a->data[a->count++] = v;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191170);
 

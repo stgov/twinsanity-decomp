@@ -2119,7 +2119,43 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025B588);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025B680);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025B710);
+extern void *Alloc_B710(unsigned int) __asm__("func_001815C0");
+int func_001815F0();
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_B710;
+typedef struct {
+    char pad0[0x3C];
+    Arr_B710 arr;
+} Obj_B710;
+
+int func_0025B710(Obj_B710 *self, int v) {
+    Arr_B710 *a = &self->arr;
+    if (a->count == a->cap) {
+        unsigned int cap = a->count + a->grow;
+        int *p = (int *)Alloc_B710(cap << 2);
+        unsigned int i;
+        i = 0;
+        if (a->count != 0) {
+            int *s = self->arr.data;
+            int *d = p;
+            do {
+                *d++ = *s++;
+                i++;
+            } while (i < a->count);
+        }
+        if (a->data != 0) {
+            func_001815F0(a->data);
+        }
+        a->data = p;
+        a->cap = cap;
+    }
+    a->data[a->count++] = v;
+    return 1;
+}
 
 extern char D_003026B8[];
 
@@ -4205,7 +4241,37 @@ void *func_0026A278(int **self) {
     return (char *)self[1][0] + ((int *)self)[2] * 2;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026A290);
+extern void *Alloc_A290(unsigned int) __asm__("func_001815C0");
+int func_001815F0();
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_A290;
+typedef struct {
+    char pad0[0x14];
+    Arr_A290 arr;
+} Obj_A290;
+extern Obj_A290 *D_00309DAC;
+
+void func_0026A290(int a0, int a1, int a2, int v) {
+    Arr_A290 *a = &D_00309DAC->arr;
+    if (a->count == a->cap) {
+        unsigned int cap = a->count + a->grow;
+        int *p = (int *)Alloc_A290(cap << 2);
+        unsigned int i;
+        for (i = 0; i < a->count; i++) {
+            p[i] = a->data[i];
+        }
+        if (a->data != 0) {
+            func_001815F0(a->data);
+        }
+        a->data = p;
+        a->cap = cap;
+    }
+    a->data[a->count++] = v;
+}
 
 
 void *func_0023B7B0(int, int);
@@ -4257,9 +4323,112 @@ void func_0026A420(void *arg0, int arg1, int arg2, int arg3) {
     func_0023BE68((*(void **)((char *)(arg0) + (0x34))), arg1 & 0xFFFF, arg3);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026A4D8);
+extern void *Alloc_A4D8(unsigned int) __asm__("func_001815C0");
+int func_001815F0();
+int **func_00181560(int);
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_A4D8;
+typedef struct {
+    char pad0[0x2C];
+    Arr_A4D8 *unk2C;
+    unsigned int unk30;
+} Sub_A4D8;
+typedef struct {
+    int flags;
+    char pad4[4];
+    Sub_A4D8 *unk8;
+    char padC[0x2C];
+    Arr_A4D8 *unk38;
+} Obj_A4D8;
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026A618);
+void func_0026A4D8(Obj_A4D8 *self, int a1, unsigned int n, int v) {
+    Arr_A4D8 *a;
+    if (self->unk38 == 0) {
+        Sub_A4D8 *s = self->unk8;
+        if (s->unk2C == 0) {
+            a = (Arr_A4D8 *)func_00181560(0x10);
+            a->count = 0;
+            a->cap = n;
+            a->grow = n;
+            a->data = (int *)Alloc_A4D8(n << 2);
+            s->unk2C = a;
+        }
+        self->unk38 = s->unk2C;
+        if (self->flags & 2) {
+            self->unk8->unk30 = n;
+        }
+    }
+    a = self->unk38;
+    if (a->count == a->cap) {
+        unsigned int cap = a->count + a->grow;
+        int *p = (int *)Alloc_A4D8(cap << 2);
+        unsigned int i;
+        for (i = 0; i < a->count; i++) {
+            p[i] = a->data[i];
+        }
+        if (a->data != 0) {
+            func_001815F0(a->data);
+        }
+        a->data = p;
+        a->cap = cap;
+    }
+    a->data[a->count++] = v;
+}
+
+extern void *Alloc_A618(unsigned int) __asm__("func_001815C0");
+int func_001815F0();
+int **func_00181560(int);
+typedef struct {
+    int *data;
+    unsigned int count;
+    unsigned int cap;
+    int grow;
+} Arr_A618;
+typedef struct {
+    char pad0[0x34];
+    Arr_A618 *unk34;
+} Sub_A618;
+typedef struct {
+    char pad0[8];
+    Sub_A618 *unk8;
+    char padC[0x30];
+    Arr_A618 *unk3C;
+} Obj_A618;
+
+void func_0026A618(Obj_A618 *self, int a1, unsigned int n, int v) {
+    Arr_A618 *a;
+    if (self->unk3C == 0) {
+        Sub_A618 *s = self->unk8;
+        if (s->unk34 == 0) {
+            a = (Arr_A618 *)func_00181560(0x10);
+            a->count = 0;
+            a->cap = n;
+            a->grow = n;
+            a->data = (int *)Alloc_A618(n << 2);
+            s->unk34 = a;
+        }
+        self->unk3C = s->unk34;
+    }
+    a = self->unk3C;
+    if (a->count == a->cap) {
+        unsigned int cap = a->count + a->grow;
+        int *p = (int *)Alloc_A618(cap << 2);
+        unsigned int i;
+        for (i = 0; i < a->count; i++) {
+            p[i] = a->data[i];
+        }
+        if (a->data != 0) {
+            func_001815F0(a->data);
+        }
+        a->data = p;
+        a->cap = cap;
+    }
+    a->data[a->count++] = v;
+}
 
 extern char D_003BD890[];
 int func_00281A68();
