@@ -1092,9 +1092,42 @@ void func_00253FD8(void *a0, void *a1, char *a2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00254010);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00254080);
+void func_00254080(int a0, float *a1, float lim) {
+    float x = a1[0], y = a1[1], z = a1[2];
+    float sum = x * x + y * y + z * z;
+    float len;
+    __asm__("nop\n\tnop\n\tsqrt.s %0, %1" : "=f"(len) : "f"(sum));
+    if (lim < len) {
+        float scale;
+        __asm__("nop\n\tnop\n\tdiv.s %0, %1, %2" : "=f"(scale) : "f"(lim), "f"(len));
+        a1[0] *= scale;
+        a1[1] *= scale;
+        a1[2] *= scale;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002540E8);
+struct Sub_2540E8 {
+    char pad[0xF4];
+    float ff4;
+};
+struct Self_2540E8 {
+    char pad[0x94];
+    struct Sub_2540E8 *f94;
+};
+void func_002540E8(struct Self_2540E8 *a0, float *a1) {
+    float x = a1[0], y = a1[1], z = a1[2];
+    float sum = x * x + y * y + z * z;
+    float lim = a0->f94->ff4;
+    float len;
+    __asm__("nop\n\tnop\n\tsqrt.s %0, %1" : "=f"(len) : "f"(sum));
+    if (lim < len) {
+        float scale;
+        __asm__("nop\n\tnop\n\tdiv.s %0, %1, %2" : "=f"(scale) : "f"(lim), "f"(len));
+        a1[0] *= scale;
+        a1[1] *= scale;
+        a1[2] *= scale;
+    }
+}
 
 void func_00254158(void) {
 }
@@ -1504,15 +1537,141 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00256FD0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00257090);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00257150);
+struct Self_257150 {
+    char pad0[4];
+    unsigned char *f04;
+    char pad1[4];
+    unsigned char *f0c;
+    int f10;
+    struct {
+        unsigned int p0 : 12;
+        unsigned int b12 : 1;
+        unsigned int count : 5;
+        unsigned int bf18 : 6;
+        unsigned int b24 : 1;
+        unsigned int b25 : 1;
+        unsigned int b26 : 1;
+        unsigned int b27 : 1;
+        unsigned int bf28 : 3;
+        unsigned int b31 : 1;
+    } bf;
+    int f18;
+    int f1c[4];
+    int f2c[4];
+};
+void func_00257150(struct Self_257150 *a0) {
+    unsigned int i;
+    a0->bf.b24 = 1;
+    a0->bf.b25 = 1;
+    a0->bf.b26 = 1;
+    a0->bf.b27 = 1;
+    a0->bf.b12 = 1;
+    a0->bf.bf18 = 0x1F;
+    a0->bf.bf28 = 1;
+    a0->bf.b31 = 1;
+    a0->f18 = 0;
+    for (i = 0; i < a0->bf.count; i++) {
+        a0->f0c[i] = 0;
+        a0->f04[i] = 0;
+    }
+    for (i = 0; i < 4; i++) {
+        a0->f1c[i] = 0;
+        a0->f2c[i] = -1;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00257230);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00257310);
+struct VtblEntry_257 {
+    short delta;
+    short index;
+    void *(*pfn)(void *);
+};
+extern char D_00302660[];
+extern char D_003026B8[];
+struct Item_257 {
+    int f00;
+    struct {
+        unsigned int id : 12;
+    } bf;
+    unsigned char f08;
+};
+struct Arr_257 {
+    struct Item_257 **items;
+    int count;
+};
+struct Self_257 {
+    char pad0[0x3C];
+    struct Arr_257 arr;
+};
+struct Iter_257 {
+    struct VtblEntry_257 *vtbl;
+    struct Arr_257 *arr;
+    int idx;
+};
+static __inline__ int iter_done_257(struct Iter_257 *it) {
+    int done = 0;
+    if (it->idx < 0 || (unsigned int)it->idx >= (unsigned int)it->arr->count) {
+        done = 1;
+    }
+    return done;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002573E0);
+int func_00257310(a0, a1)
+struct Self_257 *a0;
+int a1;
+{
+    struct Iter_257 sp;
+    int count = 0;
+    sp.vtbl = (struct VtblEntry_257 *)D_00302660;
+    sp.arr = &a0->arr;
+    sp.idx = 0;
+    while (!(unsigned char)iter_done_257(&sp)) {
+        struct Item_257 **p = (struct Item_257 **)sp.vtbl[4].pfn((char *)&sp + sp.vtbl[4].delta);
+        if ((*p)->bf.id == a1) {
+            *(struct VtblEntry_257 * volatile *)&sp.vtbl = (struct VtblEntry_257 *)D_003026B8;
+            return count;
+        }
+        count++;
+        sp.idx++;
+    }
+    *(struct VtblEntry_257 * volatile *)&sp.vtbl = (struct VtblEntry_257 *)D_003026B8;
+    return -1;
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002574A0);
+struct Item_257 *func_002573E0(struct Self_257 *a0, int a1) {
+    struct Iter_257 sp;
+    sp.vtbl = (struct VtblEntry_257 *)D_00302660;
+    sp.arr = &a0->arr;
+    sp.idx = 0;
+    while (!(unsigned char)iter_done_257(&sp)) {
+        struct Item_257 **p = (struct Item_257 **)sp.vtbl[4].pfn((char *)&sp + sp.vtbl[4].delta);
+        struct Item_257 *item = *p;
+        if (item->bf.id == a1) {
+            *(struct VtblEntry_257 * volatile *)&sp.vtbl = (struct VtblEntry_257 *)D_003026B8;
+            return item;
+        }
+        sp.idx++;
+    }
+    *(struct VtblEntry_257 * volatile *)&sp.vtbl = (struct VtblEntry_257 *)D_003026B8;
+    return 0;
+}
+
+int func_002574A0(struct Self_257 *a0, int a1) {
+    struct Iter_257 sp;
+    int count = 0;
+    sp.vtbl = (struct VtblEntry_257 *)D_00302660;
+    sp.arr = &a0->arr;
+    sp.idx = 0;
+    while (!(unsigned char)iter_done_257(&sp)) {
+        struct Item_257 **p = (struct Item_257 **)sp.vtbl[4].pfn((char *)&sp + sp.vtbl[4].delta);
+        unsigned char f08 = (*p)->f08;
+        sp.idx++;
+        count += (f08 >> a1) & 1;
+    }
+    *(struct VtblEntry_257 * volatile *)&sp.vtbl = (struct VtblEntry_257 *)D_003026B8;
+    return count;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00257568);
 
@@ -1646,7 +1805,25 @@ void func_00259BC0(char *a0, unsigned long a1, int a2, int a3) {
         arr++;
     }
 }
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00259C60);
+extern char D_00302CC8[];
+struct Self_259C60 {
+    long f00;
+    long f08[64];
+    int f208[64];
+    void *f308;
+};
+struct Self_259C60 *func_00259C60(struct Self_259C60 *a0) {
+    unsigned int i;
+    a0->f00 = 0;
+    a0->f308 = D_00302CC8;
+    for (i = 0; i < 64; i++) {
+        a0->f208[i] = 0;
+    }
+    for (i = 0; i < 64; i++) {
+        a0->f08[i] = 0;
+    }
+    return a0;
+}
 
 extern char D_00302CC8[];
 
@@ -2365,7 +2542,29 @@ int func_0025BD40(struct Obj_func_0025BD40 *arg0, int arg1, int arg2) {
     return arg0->vt->fn((char *)arg0 + arg0->vt->off, arg1, arg2);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025BD68);
+struct VtblEntry_25BD68 {
+    short delta;
+    short index;
+    int (*pfn)();
+};
+struct Self_25BD68 {
+    char pad[0x10];
+    struct VtblEntry_25BD68 *vtbl;
+};
+int func_0025BD68(struct Self_25BD68 *a0, int a1, unsigned char *a2) {
+    int val;
+    if (a0->vtbl[9].pfn((char *)a0 + a0->vtbl[9].delta, a1, &val)) {
+        if (val == 0) {
+            *a2 = 0;
+            return 1;
+        }
+        if (val == 1) {
+            *a2 = 1;
+            return 1;
+        }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025BDD0);
 
@@ -3225,7 +3424,37 @@ void func_00262D40(int *arg0, int arg1, int arg2, int arg3, int arg4) {
     func_00196220(temp_4, *arg0, arg1, arg2, arg4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262DD8);
+typedef int qw __attribute__((mode(TI)));
+typedef struct {
+    union {
+        qw q;
+        float f[4];
+    } u;
+} Vec4_262DD8;
+struct Inner_262DD8 {
+    char pad[0x40];
+    Vec4_262DD8 v40;
+    Vec4_262DD8 v50;
+};
+struct Self_262DD8 {
+    struct Inner_262DD8 *p00;
+};
+void func_00262DD8(struct Self_262DD8 *a0, Vec4_262DD8 *a1) {
+    struct Inner_262DD8 *p = a0->p00;
+    float half;
+    float *f40 = p->v40.u.f;
+    *a1 = p->v50;
+    a1->u.f[0] -= p->v40.u.f[0];
+    a1->u.f[1] -= f40[1];
+    a1->u.f[2] -= f40[2];
+    half = 0.5f;
+    a1->u.f[0] *= half;
+    a1->u.f[1] *= half;
+    a1->u.f[2] *= half;
+    a1->u.f[0] += p->v40.u.f[0];
+    a1->u.f[1] += f40[1];
+    a1->u.f[2] += f40[2];
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262E60);
 
@@ -3370,7 +3599,39 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002643F0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00264948);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002650C8);
+struct VtblEntry_2650C8 {
+    short delta;
+    short index;
+    void (*pfn)();
+};
+struct Elem_2650C8 {
+    char pad[0x14];
+    struct VtblEntry_2650C8 *vtbl;
+};
+struct Self_2650C8 {
+    unsigned int count;
+    int pad;
+    struct Elem_2650C8 *f08;
+    struct Elem_2650C8 *f0c;
+    struct Elem_2650C8 *f10;
+    struct Elem_2650C8 *f14;
+    struct Elem_2650C8 *f18;
+    struct Elem_2650C8 *f1c;
+    struct Elem_2650C8 **f20;
+};
+void func_002650C8(struct Self_2650C8 *a0) {
+    unsigned int i;
+    a0->f08->vtbl[2].pfn((char *)a0->f08 + a0->f08->vtbl[2].delta);
+    a0->f0c->vtbl[2].pfn((char *)a0->f0c + a0->f0c->vtbl[2].delta);
+    a0->f10->vtbl[2].pfn((char *)a0->f10 + a0->f10->vtbl[2].delta);
+    a0->f14->vtbl[2].pfn((char *)a0->f14 + a0->f14->vtbl[2].delta);
+    a0->f18->vtbl[2].pfn((char *)a0->f18 + a0->f18->vtbl[2].delta);
+    a0->f1c->vtbl[2].pfn((char *)a0->f1c + a0->f1c->vtbl[2].delta);
+    for (i = 0; i < a0->count; i++) {
+        struct Elem_2650C8 *e = a0->f20[i];
+        e->vtbl[2].pfn((char *)e + e->vtbl[2].delta);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_002651C8);
 
@@ -3414,7 +3675,30 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00266EB8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00267080);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00267118);
+extern unsigned short D_003B6BA0[10];
+extern unsigned short D_003B77A0[10];
+extern unsigned short D_003B83A0[10];
+extern unsigned short D_003B8FA0[10];
+extern unsigned short D_003B9BA0[10];
+extern unsigned short D_003BA7A0[10];
+extern unsigned short D_003BB3A0[10];
+extern unsigned short D_003BBFA0[10];
+extern unsigned short D_003BCBA0[10];
+extern int D_0030A610;
+void func_00267118(int a0, int a1) {
+    if (a1 == 0xFFFF && a0 != 0) {
+        D_003B6BA0[0] = 0; D_003B6BA0[1] = 0;
+        D_003B77A0[0] = 0; D_003B77A0[1] = 0;
+        D_003B83A0[0] = 0; D_003B83A0[1] = 0;
+        D_003B8FA0[0] = 0; D_003B8FA0[1] = 0;
+        D_003B9BA0[0] = 0; D_003B9BA0[1] = 0;
+        D_003BA7A0[0] = 0; D_003BA7A0[1] = 0;
+        D_003BB3A0[0] = 0; D_003BB3A0[1] = 0;
+        D_003BBFA0[0] = 0; D_003BBFA0[1] = 0;
+        D_003BCBA0[0] = 0; D_003BCBA0[1] = 0;
+        D_0030A610 = 0;
+    }
+}
 
 extern int D_00304388[];
 void func_0025CB28();
@@ -3944,9 +4228,39 @@ void func_002689A0(int a0) {
 }
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268A20);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268AD8);
+struct VtblEntry_268AD8 {
+    short delta;
+    short index;
+    unsigned int (*pfn)();
+};
+struct Self_268AD8 {
+    struct VtblEntry_268AD8 *vtbl;
+};
+void func_00268AD8(struct Self_268AD8 *a0, unsigned int a1) {
+    unsigned int n = a0->vtbl[4].pfn((char *)a0 + a0->vtbl[4].delta);
+    if (a1 < n) {
+        unsigned int *arr = (unsigned int *)a0->vtbl[2].pfn((char *)a0 + a0->vtbl[2].delta);
+        arr[a1 >> 5] ^= 1 << (a1 & 0x1F);
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268B60);
+struct VtblEntry_268B60 {
+    short delta;
+    short index;
+    unsigned int (*pfn)();
+};
+struct Self_268B60 {
+    struct VtblEntry_268B60 *vtbl;
+};
+int func_00268B60(struct Self_268B60 *a0, unsigned int a1) {
+    unsigned int n = a0->vtbl[4].pfn((char *)a0 + a0->vtbl[4].delta);
+    unsigned int *arr;
+    if (a1 >= n) {
+        return 0;
+    }
+    arr = (unsigned int *)a0->vtbl[1].pfn((char *)a0 + a0->vtbl[1].delta);
+    return (arr[a1 >> 5] & (1 << (a1 & 0x1F))) != 0;
+}
 
 extern char D_002FBF60[];
 
@@ -4026,7 +4340,31 @@ int func_00268F28(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268F30);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00268F60);
+struct VtblEntry_268F60 {
+    short delta;
+    short index;
+    void (*pfn)();
+};
+struct Elem_268F60 {
+    char pad[0x18];
+    struct VtblEntry_268F60 *vtbl;
+};
+struct Self_268F60 {
+    struct {
+        unsigned int count : 14;
+    } bf;
+    struct Elem_268F60 **arr;
+};
+void func_00268F60(struct Self_268F60 *a0) {
+    unsigned int i;
+    for (i = 0; i < (unsigned int)a0->bf.count; i++) {
+        struct Elem_268F60 *e = a0->arr[i];
+        if (e != 0) {
+            e->vtbl[1].pfn((char *)e + e->vtbl[1].delta, 3);
+            a0->arr[i] = 0;
+        }
+    }
+}
 
 typedef struct {
     unsigned int count : 14;
@@ -4372,7 +4710,28 @@ void func_0026A100(char *ptr) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026A120);
+int memset(void *, int, int);
+struct Self_26A120 {
+    struct {
+        unsigned int b0 : 1;
+        unsigned int b1 : 1;
+    } bf;
+    int f04;
+    int f08;
+    int z[13];
+};
+struct Self_26A120 *func_0026A120(struct Self_26A120 *a0, int a1, int a2, int a3, int a4) {
+    a0->z[0] = 0; a0->z[1] = 0; a0->z[2] = 0; a0->z[3] = 0;
+    a0->z[4] = 0; a0->z[5] = 0; a0->z[6] = 0; a0->z[7] = 0;
+    a0->z[8] = 0; a0->z[9] = 0; a0->z[10] = 0; a0->z[11] = 0;
+    a0->z[12] = 0;
+    a0->f04 = a3;
+    a0->f08 = a4;
+    memset(a0, 0, 4);
+    a0->bf.b0 = a1;
+    a0->bf.b1 = a2;
+    return a0;
+}
 
 extern char D_00303798[];
 
@@ -6431,7 +6790,61 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026E9C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026E9D0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026EAD8);
+struct VtblEntry_26EAD8 {
+    short delta;
+    short index;
+    void (*pfn)();
+};
+struct Obj00_26EAD8 {
+    struct VtblEntry_26EAD8 *vtbl;
+};
+struct Obj64_26EAD8 {
+    int f00[4];
+    int f10[4];
+    int f20[4];
+    char pad[0x34];
+    struct VtblEntry_26EAD8 *vtbl;
+};
+struct Obj34_26EAD8 {
+    int f00[4];
+    int f10[4];
+    int f20[4];
+    int pad;
+    struct VtblEntry_26EAD8 *vtbl;
+};
+struct Self_26EAD8 {
+    int pad[2];
+    struct Obj00_26EAD8 *f08;
+    struct Obj00_26EAD8 *f0c;
+    struct Obj64_26EAD8 *f10;
+    struct Obj34_26EAD8 *f14;
+};
+void func_0026EAD8(struct Self_26EAD8 *a0, int a1) {
+    if (a0->f10 != 0) {
+        int *arg1;
+        int *arg2;
+        struct Obj00_26EAD8 *cb;
+        a0->f10->vtbl[2].pfn((char *)a0->f10 + a0->f10->vtbl[2].delta);
+        arg1 = a0->f10->f10;
+        arg2 = a0->f10->f20;
+        cb = a0->f08;
+        if (cb != 0) {
+            cb->vtbl[2].pfn((char *)cb + cb->vtbl[2].delta, arg1, arg2);
+        }
+    }
+    if (a0->f14 != 0) {
+        int *arg1;
+        int *arg2;
+        struct Obj00_26EAD8 *cb;
+        a0->f14->vtbl[2].pfn((char *)a0->f14 + a0->f14->vtbl[2].delta, a1, a0->f10);
+        arg1 = a0->f14->f10;
+        arg2 = a0->f14->f20;
+        cb = a0->f0c;
+        if (cb != 0) {
+            cb->vtbl[2].pfn((char *)cb + cb->vtbl[2].delta, arg1, arg2);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0026EB98);
 
@@ -6856,9 +7269,84 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B698);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B760);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B810);
+struct VtblEntry_27B810 {
+    short delta;
+    short index;
+    void (*pfn)();
+};
+struct Obj_27B810 {
+    char pad[0x30];
+    struct VtblEntry_27B810 *vtbl;
+};
+struct Self_27B810 {
+    int f00;
+    int f04;
+    int f08;
+    char pad[0x20];
+    struct Obj_27B810 *f2c;
+    struct Obj_27B810 *f30;
+};
+void func_0027B810(struct Self_27B810 *a0, int *a1) {
+    if (a0->f2c != 0) {
+        a0->f2c->vtbl[2].pfn((char *)a0->f2c + a0->f2c->vtbl[2].delta, a0->f00);
+    }
+    if (a0->f30 != 0) {
+        a0->f30->vtbl[2].pfn((char *)a0->f30 + a0->f30->vtbl[2].delta, a0->f00);
+    }
+    a0->f08 = a1[1];
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B888);
+struct VtblEntry_27B888 {
+    short delta;
+    short index;
+    void (*pfn)();
+};
+struct Obj_27B888 {
+    char pad[0x30];
+    struct VtblEntry_27B888 *vtbl;
+};
+struct Self_27B888 {
+    int f00;
+    int pad[5];
+    union {
+        unsigned int flags;
+        struct {
+            unsigned int p0 : 1;
+            unsigned int b1 : 1;
+            unsigned int b2 : 1;
+        } bf;
+    } u;
+    int pad2[4];
+    struct Obj_27B888 *f2c;
+    struct Obj_27B888 *f30;
+    int f34;
+};
+struct Obj_27B888 *func_0027B888(struct Self_27B888 *a0, struct Obj_27B888 *a1, int a2) {
+    if (a0->f2c != a1) {
+        if (a0->u.flags & 2) {
+            if (a0->f2c != 0) {
+                a0->f2c->vtbl[1].pfn((char *)a0->f2c + a0->f2c->vtbl[1].delta, 3);
+            }
+            a0->u.bf.b1 = 0;
+        }
+        a0->f2c = a1;
+        a0->u.bf.b1 = 0;
+    }
+    if (a0->u.flags & 4) {
+        if (a0->f30 != 0) {
+            a0->f30->vtbl[1].pfn((char *)a0->f30 + a0->f30->vtbl[1].delta, 3);
+        }
+        a0->u.bf.b2 = 0;
+    }
+    a0->f34 = 0;
+    a0->f30 = 0;
+    a0->u.bf.b2 = 0;
+    if (a2 != 0 && a0->f2c != 0) {
+        a0->f2c->vtbl[2].pfn((char *)a0->f2c + a0->f2c->vtbl[2].delta, a0->f00);
+    }
+    return a0->f2c;
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0027B9A8);
 
