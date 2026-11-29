@@ -42,7 +42,34 @@ int func_00181048(int arg0, int arg1, int arg2) {
     return func_002C9168(arg1, arg2, func_002C72D4(arg2)) == 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181090);
+typedef struct { char *data; int len; int cap; } Str_090;
+extern unsigned char D_003081A1[];
+extern unsigned int strlen(const char *) __asm__("func_002C72D4");
+extern int strncmp(const char *, const char *, unsigned int) __asm__("func_002C9168");
+extern Str_090 *func_00203F88(Str_090 *, const char *);
+
+int func_00181090(int unused, char *line, const char *key, Str_090 *out) {
+    int ok = 0;
+    int n = strlen(key);
+    int i;
+
+    if (strncmp(line, key, n) == 0) {
+        ok = line[n] == '=';
+    }
+    if (ok) {
+        func_00203F88(out, line + (n + 1));
+        for (i = 0; i < out->len; i++) {
+            char *p = out->data + i;
+            char c = *p;
+            int u = c - 0x20;
+            if (!(D_003081A1[c] & 2)) {
+                u = c;
+            }
+            *p = u;
+        }
+    }
+    return ok;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181170);
 

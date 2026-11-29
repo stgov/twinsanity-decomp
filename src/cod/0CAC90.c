@@ -3602,7 +3602,34 @@ int func_001E2B40(unsigned int a, int b, int c, int d, int e, int f) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E2DA8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E2DB0);
+int func_001E7A40(void);
+extern unsigned int strlen(const char *) __asm__("func_002C72D4");
+extern char *strcpy(char *, const char *) __asm__("func_002C71BC");
+
+int func_001E2DB0(int id, const char *s, unsigned int v) {
+    func_001E8268();
+    if (id == -1) {
+        id = func_001E7A40();
+    }
+    cmd_begin(0x1F);
+    if (D_00309BD0 != 1) {
+        char *p;
+        int n;
+        D_003B27E8[D_00309BF0++] = (unsigned int)id >> 16;
+        D_003B27E8[D_00309BF0++] = id;
+        D_003B27E8[D_00309BF0++] = v >> 16;
+        D_003B27E8[D_00309BF0++] = v;
+        p = (char *)&D_003B27E8[D_00309BF0];
+        strcpy(p, s);
+        n = strlen(s);
+        p[n] = 0;
+        n += 2;
+        D_00309BF0 += n / 2;
+    }
+    func_001E13B0();
+    func_001E8270();
+    return id;
+}
 
 static __inline__ void cmd_push32x3(unsigned int a, unsigned int b, unsigned int c) {
     if (D_00309BD0 != 1) {

@@ -2277,7 +2277,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F5318);
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F5358);
 
 int func_0019E1F8();
-int func_00203F88();
+struct Str_s *func_00203F88();
 extern int D_002FBDB0[16];
 void *func_001F5428(void *arg0, void **arg1) {
     void *temp_17;
@@ -3307,7 +3307,54 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00202748);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00202908);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_002029D8);
+typedef struct { int pad0; char *data; } Buf_9d8;
+typedef struct {
+    Buf_9d8 *src;
+    Buf_9d8 *dst;
+    unsigned int pos;
+    unsigned int end;
+    int state;
+} Copy_9d8;
+extern int D_00309CF4;
+extern int func_00202748(Copy_9d8 *);
+extern void func_00202908(Copy_9d8 *);
+extern void *memcpy(void *, const void *, unsigned int) __asm__("func_002C6CE0");
+
+static __inline__ unsigned char more_9d8(Copy_9d8 *self) {
+    if (self->pos == self->end) {
+        return 0;
+    }
+    return 1;
+}
+
+int func_002029D8(Copy_9d8 *self) {
+    switch (self->state) {
+    case 0: {
+        unsigned char ok = func_00202748(self);
+        if (ok) {
+            self->state = 1;
+            return 1;
+        }
+        return 0;
+    }
+    case 1: {
+        unsigned int n = self->end - self->pos;
+        unsigned char m;
+        if (n > 0x8000) {
+            n = 0x8000;
+        }
+        memcpy(self->dst->data + self->pos, self->src->data + self->pos, n);
+        D_00309CF4 += n;
+        self->pos += n;
+        m = more_9d8(self);
+        if (!m) {
+            func_00202908(self);
+        }
+        return 1;
+    }
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00202AC0);
 
@@ -3467,12 +3514,106 @@ int func_00203DC8(int arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203DF8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203EC8);
+typedef struct Str_s {
+    char *data;
+    int len;
+    int cap;
+} Str_s;
+extern unsigned int strlen(const char *) __asm__("func_002C72D4");
+extern char *strcpy(char *, const char *) __asm__("func_002C71BC");
+extern char *strcat(char *, const char *) __asm__("func_002C6F40");
+extern void *StrAlloc_s(unsigned int) __asm__("func_001815C0");
+extern void StrFree_s(void *) __asm__("func_001815F0");
+extern void StrCtor_s(Str_s *, const char *) __asm__("func_002043D0");
+extern void StrDtor_s(Str_s *) __asm__("func_00203BA8");
+extern int func_00201BD0(Str_s *, int, const char *);
+extern void func_00204150(Str_s *, int);
+Str_s *func_00204060(Str_s *, const char *);
+
+static __inline__ int Str_reserve(Str_s *self, unsigned int size) {
+    int n = ((size + 0x20) >> 5) << 5;
+    int r;
+    if (self->cap >= n) {
+        r = 0;
+    } else {
+        self->cap = n;
+        self->data = (char *)StrAlloc_s(n);
+        r = 1;
+    }
+    return r;
+}
+
+/* replace: sustituye la primera aparicion de a por b */
+int func_00203EC8(Str_s *self, const char *a, const char *b) {
+    int pos = func_00201BD0(self, 0, a);
+    int r = 0;
+
+    if (pos >= 0) {
+        Str_s tail;
+        int end = pos + strlen(a);
+        tail.data = 0;
+        tail.cap = 0;
+        StrCtor_s(&tail, self->data + end);
+        func_00204150(self, pos);
+        func_00204060(self, b);
+        if (tail.len != 0) {
+            func_00204060(self, tail.data);
+        }
+        StrDtor_s(&tail);
+        r = 1;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203F80);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00203F88);
+/* assign(const char *) */
+Str_s *func_00203F88(Str_s *self, const char *s) {
+    char *old = self->data;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00204060);
+    if (s != old) {
+        unsigned char grew;
+        int n = s ? strlen(s) : 0;
+        self->len = n;
+        grew = Str_reserve(self, n);
+        if (s == 0) {
+            self->data[0] = 0;
+        } else {
+            strcpy(self->data, s);
+        }
+        if (grew && old != 0) {
+            StrFree_s(old);
+            self->cap = 0;
+        }
+    }
+    return self;
+}
+
+/* append(const char *) */
+Str_s *func_00204060(Str_s *self, const char *s) {
+    int n = strlen(s);
+
+    if (n > 0) {
+        char *old = self->data;
+        unsigned char grew;
+        self->len += n;
+        grew = Str_reserve(self, self->len);
+        if (old == 0) {
+            strcpy(self->data, s);
+        } else {
+            if (grew) {
+                strcpy(self->data, old);
+            }
+            strcat(self->data, s);
+        }
+        if (grew) {
+            if (old != 0) {
+                StrFree_s(old);
+            }
+            self->cap = 0;
+        }
+    }
+    return self;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00204150);

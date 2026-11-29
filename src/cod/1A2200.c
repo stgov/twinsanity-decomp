@@ -405,7 +405,41 @@ int func_002A8628(char *a) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8638);
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8668);
+typedef struct { int a; int b; int c; } Slot_668;
+extern int D_00309FB4;
+extern int D_00309FC8;
+typedef struct { char s[0x40]; } Path_668;
+extern Path_668 D_0030A6F8 __attribute__((section(".sbss")));
+extern char D_003C6190[];
+extern Slot_668 D_003C6100[];
+extern char *strcpy_668(char *, const char *) __asm__("func_002C71BC");
+extern int sceMcInit(void);
+extern int func_002C5820(int, int, int *);
+
+int func_002A8668(const char *a, const char *b) {
+    int r;
+    int i;
+
+    if (D_00309FB4 != 0) {
+        return 1;
+    }
+    strcpy_668(D_0030A6F8.s, a);
+    strcpy_668(D_003C6190, b);
+    D_00309FC8 = sceMcInit();
+    if (D_00309FC8 == 0) {
+        func_002C5820(0, 0, &D_00309FC8);
+        r = 1;
+        D_00309FB4 = r;
+    } else {
+        r = 0;
+    }
+    for (i = 0; i < 12; i++) {
+        D_003C6100[i].a = -1;
+        D_003C6100[i].b = -1;
+        D_003C6100[i].c = 0;
+    }
+    return r;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8720);
 
@@ -421,7 +455,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8DF0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8FB8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8FC0);
+typedef struct { char s[5]; } Name_fc0;
+extern char D_00309FF0[];
+extern char *strcpy_fc0(char *, const char *) __asm__("func_002C71BC");
+
+void func_002A8FC0(char *self) {
+    Name_fc0 buf = *(Name_fc0 *)D_00309FF0;
+    strcpy_fc0(self, buf.s);
+    *(short *)(self + 4) = 0;
+    *(int *)(self + 8) = 0;
+    memset(self + 0x1C4, 0, 0x200);
+}
 
 void func_0025B680();
 void func_002A9020(void) {

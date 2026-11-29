@@ -2368,7 +2368,36 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025BFD8);
 
 void func_0025BFE0(char *a, int i, int v) { int *p = *(int **)(a + 0x48); p += i; *p = v; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025BFF8);
+typedef struct {
+    char pad0[0x14];
+    int unk14[8];
+    int unk34;
+    int unk38;
+    int pad3C;
+    char **unk40;
+    int unk44;
+    int *unk48;
+} Tbl_ff8;
+typedef struct { char **p; int pad[3]; } Names_ff8;
+extern Names_ff8 D_00309770 __attribute__((section(".sbss")));
+extern char *strcpy_ff8(char *, const char *) __asm__("func_002C71BC");
+
+int func_0025BFF8(Tbl_ff8 *self, int i, char *dst) {
+    int k;
+    char *src;
+
+    if (self->unk38 >= self->unk34) {
+        k = self->unk14[i];
+        if (self->unk44 != 0) {
+            src = *(char **)((char *)self->unk40 + (k << 2));
+        } else {
+            src = D_00309770.p[*(int *)((char *)self->unk48 + (k << 2))];
+        }
+        strcpy_ff8(dst, src);
+        return 1;
+    }
+    return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025C078);
 
