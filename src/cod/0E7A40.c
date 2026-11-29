@@ -320,9 +320,62 @@ short func_001E85E8(char *self) {
     return *(short *)(*(char **)(self + 0x8) + 0x4);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E85F8);
+extern char D_002FB238[];
+void func_0011C118(char *);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001E86A8);
+typedef struct {
+    int pad0;
+    int pad4;
+    void *buf;
+    char *arr;
+    void *vt;
+} Obj_5f8;
+
+void func_001E85F8(Obj_5f8 *self, int flags) {
+    self->vt = D_002FB238;
+    if (self->buf != 0) {
+        func_001815F0(self->buf);
+    }
+    if (self->arr != 0) {
+        char *e = self->arr + *(int *)(self->arr - 0x10) * 0x1C;
+        while (self->arr != e) {
+            e -= 0x1C;
+            func_0011C118(e);
+        }
+        func_001815F0(self->arr - 0x10);
+    }
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
+
+extern char D_002FB250[];
+
+typedef struct {
+    int pad0;
+    int pad4;
+    void *buf;
+    char *arr;
+    void *vt;
+} Obj_6a8;
+
+void func_001E86A8(Obj_6a8 *self, int flags) {
+    self->vt = D_002FB250;
+    if (self->buf != 0) {
+        func_001815F0(self->buf);
+    }
+    if (self->arr != 0) {
+        char *e = self->arr + *(int *)(self->arr - 0x10) * 0x1C;
+        while (self->arr != e) {
+            e -= 0x1C;
+            func_0011C118(e);
+        }
+        func_001815F0(self->arr - 0x10);
+    }
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 
 void func_001E4A40();
 
@@ -863,7 +916,35 @@ int func_001EF790(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF798);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF7A0);
+extern unsigned char D_002FB9B0[];
+extern char D_002FB8A8[];
+int *func_001EFBB8(int *);
+
+typedef struct {
+    char pad0[0x20];
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2C;
+    int unk30;
+    unsigned char unk34[0x10];
+    void *vt;
+} Obj_7a0;
+
+Obj_7a0 *func_001EF7A0(Obj_7a0 *self) {
+    unsigned int i;
+    self->vt = D_002FB9B0;
+    func_001EFBB8(&self->unk20);
+    func_001EFBB8(&self->unk24);
+    self->unk28 = 0;
+    self->unk2C = 0;
+    self->unk30 = 0;
+    for (i = 0; i < 0x10; i++) {
+        self->unk34[i] = 0;
+    }
+    self->vt = D_002FB8A8;
+    return self;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EF818);
 
@@ -1131,7 +1212,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F07D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F0880);
 
-int func_001F2EC8();
+struct Obj_ec8_s *func_001F2EC8();
 int func_001F2F40();
 extern int D_002FB640[16];
 void *func_001F0898(void *arg0) {
@@ -1147,9 +1228,37 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F0968);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F09B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F0A20);
+typedef void (*VFn_a20)(char *, int);
+void func_001E95D0(char *, int);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F0AA0);
+void func_001F0A20(char *self, int arg) {
+    char **pp = (char **)(self + 0x60);
+    unsigned int i;
+    for (i = 0; i < 8; i++, pp++) {
+        char *p = *pp;
+        if (p != 0) {
+            void **vt = *(void ***)(p + 0x44);
+            ((VFn_a20)vt[45])(p + *(short *)(vt + 44), arg);
+        }
+    }
+    func_001E95D0(self, arg);
+}
+
+typedef void (*VFn_aa0)(char *, int);
+void func_001E9668(char *, int);
+
+void func_001F0AA0(char *self, int arg) {
+    char **pp = (char **)(self + 0x60);
+    unsigned int i;
+    for (i = 0; i < 8; i++, pp++) {
+        char *p = *pp;
+        if (p != 0) {
+            void **vt = *(void ***)(p + 0x44);
+            ((VFn_aa0)vt[47])(p + *(short *)(vt + 46), arg);
+        }
+    }
+    func_001E9668(self, arg);
+}
 
 int func_001F0B20(void) {
     return 5642;
@@ -1565,7 +1674,39 @@ void func_001F2050(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2080);
+extern char D_002FB4B0[];
+extern char D_002FB4E8[];
+int func_001815F0();
+void func_00181590();
+
+typedef struct {
+    void *vt;
+    int unk4;
+    int count;
+    int unkC;
+    char **arr;
+} List_2080;
+
+void func_001F2080(List_2080 *self, int flags) {
+    int i;
+
+    self->vt = D_002FB4B0;
+    for (i = 0; i < self->count; i++) {
+        char *p = self->arr[i];
+        if (p != 0) {
+            void **vt = *(void ***)p;
+            void (*fn)(char *, int) = (void (*)(char *, int))vt[3];
+            fn(p + *(short *)(vt + 2), 3);
+        }
+    }
+    if (self->arr != 0) {
+        func_001815F0(self->arr);
+    }
+    self->vt = D_002FB4E8;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 
 
 void func_001F2140(void *arg0) {
@@ -1639,7 +1780,45 @@ void func_001F2238(struct Iter_001F2238 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F22B8);
+typedef struct {
+    void *vt;
+    int idx;
+    int count;
+    char *cur;
+    char **arr;
+} Iter_22b8;
+
+typedef int (*VFn_22b8)(char *);
+
+static __inline__ int vcall_22b8(char *p, int off) {
+    void **vt = *(void ***)p;
+    return ((VFn_22b8)vt[off + 1])(p + *(short *)(vt + off));
+}
+
+typedef void (*VVFn_22b8)(char *);
+
+static __inline__ void vcallv_22b8(char *p, int off) {
+    void **vt = *(void ***)p;
+    ((VVFn_22b8)vt[off + 1])(p + *(short *)(vt + off));
+}
+
+void func_001F22B8(Iter_22b8 *self) {
+    if (self->cur != 0) {
+        if (vcall_22b8(self->cur, 6) == 0) {
+            vcallv_22b8(self->cur, 10);
+            if (vcall_22b8(self->cur, 6) == 0) {
+                return;
+            }
+        }
+        self->idx++;
+        if (self->idx < self->count) {
+            self->cur = self->arr[self->idx];
+            vcallv_22b8(self->cur, 4);
+        } else {
+            self->cur = 0;
+        }
+    }
+}
 
 struct S_func_001F2388_Sub {
     int pad[3];
@@ -1679,7 +1858,37 @@ void func_001F2400(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2430);
+extern char D_002FB3F0[];
+extern char D_002FB428[];
+
+typedef struct {
+    void *vt;
+    int unk4;
+    int count;
+    int unkC;
+    char **arr;
+} List_2430;
+
+void func_001F2430(List_2430 *self, int flags) {
+    int i;
+
+    self->vt = D_002FB3F0;
+    for (i = 0; i < self->count; i++) {
+        char *p = self->arr[i];
+        if (p != 0) {
+            void **vt = *(void ***)p;
+            void (*fn)(char *, int) = (void (*)(char *, int))vt[3];
+            fn(p + *(short *)(vt + 2), 3);
+        }
+    }
+    if (self->arr != 0) {
+        func_001815F0(self->arr);
+    }
+    self->vt = D_002FB428;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 
 
 void func_001F24F0(void *arg0) {
@@ -1753,7 +1962,45 @@ void func_001F25E8(struct Iter_001F25E8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2668);
+typedef struct {
+    void *vt;
+    int idx;
+    int count;
+    char *cur;
+    char **arr;
+} Iter_2668;
+
+typedef int (*VFn_2668)(char *);
+
+static __inline__ int vcall_2668(char *p, int off) {
+    void **vt = *(void ***)p;
+    return ((VFn_2668)vt[off + 1])(p + *(short *)(vt + off));
+}
+
+typedef void (*VVFn_2668)(char *);
+
+static __inline__ void vcallv_2668(char *p, int off) {
+    void **vt = *(void ***)p;
+    ((VVFn_2668)vt[off + 1])(p + *(short *)(vt + off));
+}
+
+void func_001F2668(Iter_2668 *self) {
+    if (self->cur != 0) {
+        if (vcall_2668(self->cur, 6) == 0) {
+            vcallv_2668(self->cur, 10);
+            if (vcall_2668(self->cur, 6) == 0) {
+                return;
+            }
+        }
+        self->idx++;
+        if (self->idx < self->count) {
+            self->cur = self->arr[self->idx];
+            vcallv_2668(self->cur, 4);
+        } else {
+            self->cur = 0;
+        }
+    }
+}
 
 struct S_func_001F2738_Sub {
     int pad[3];
@@ -1795,7 +2042,37 @@ void func_001F2810(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2840);
+extern char D_002FB330[];
+extern char D_002FB368[];
+
+typedef struct {
+    void *vt;
+    int unk4;
+    int count;
+    int unkC;
+    char **arr;
+} List_2840;
+
+void func_001F2840(List_2840 *self, int flags) {
+    int i;
+
+    self->vt = D_002FB330;
+    for (i = 0; i < self->count; i++) {
+        char *p = self->arr[i];
+        if (p != 0) {
+            void **vt = *(void ***)p;
+            void (*fn)(char *, int) = (void (*)(char *, int))vt[3];
+            fn(p + *(short *)(vt + 2), 3);
+        }
+    }
+    if (self->arr != 0) {
+        func_001815F0(self->arr);
+    }
+    self->vt = D_002FB368;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 
 
 void func_001F2900(void *arg0) {
@@ -1869,7 +2146,45 @@ void func_001F29F8(struct Iter_001F29F8 *arg0) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2A78);
+typedef struct {
+    void *vt;
+    int idx;
+    int count;
+    char *cur;
+    char **arr;
+} Iter_2a78;
+
+typedef int (*VFn_2a78)(char *);
+
+static __inline__ int vcall_2a78(char *p, int off) {
+    void **vt = *(void ***)p;
+    return ((VFn_2a78)vt[off + 1])(p + *(short *)(vt + off));
+}
+
+typedef void (*VVFn_2a78)(char *);
+
+static __inline__ void vcallv_2a78(char *p, int off) {
+    void **vt = *(void ***)p;
+    ((VVFn_2a78)vt[off + 1])(p + *(short *)(vt + off));
+}
+
+void func_001F2A78(Iter_2a78 *self) {
+    if (self->cur != 0) {
+        if (vcall_2a78(self->cur, 6) == 0) {
+            vcallv_2a78(self->cur, 10);
+            if (vcall_2a78(self->cur, 6) == 0) {
+                return;
+            }
+        }
+        self->idx++;
+        if (self->idx < self->count) {
+            self->cur = self->arr[self->idx];
+            vcallv_2a78(self->cur, 4);
+        } else {
+            self->cur = 0;
+        }
+    }
+}
 
 struct S_func_001F2B48_Sub {
     int pad[3];
@@ -1921,7 +2236,33 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2DA8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2DB0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2EC8);
+extern char D_002FB760[];
+
+typedef struct Obj_ec8_s {
+    char pad0[0x20];
+    int unk20;
+    int unk24;
+    int unk28;
+    int unk2C;
+    int unk30;
+    unsigned char unk34[0x10];
+    void *vt;
+} Obj_ec8;
+
+Obj_ec8 *func_001F2EC8(Obj_ec8 *self) {
+    unsigned int i;
+    self->vt = D_002FB9B0;
+    func_001EFBB8(&self->unk20);
+    func_001EFBB8(&self->unk24);
+    self->unk28 = 0;
+    self->unk2C = 0;
+    self->unk30 = 0;
+    for (i = 0; i < 0x10; i++) {
+        self->unk34[i] = 0;
+    }
+    self->vt = D_002FB760;
+    return self;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F2F40);
 
@@ -2135,9 +2476,65 @@ int func_001F3B38(int a0) {
     return a0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F3B70);
+typedef struct {
+    short cap;
+    short pad2;
+    short n;
+    short n2;
+    short *next;
+    int pad[2];
+} Slot_b70;
+typedef struct {
+    Slot_b70 *arr;
+    int count;
+} Pool_b70;
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F3C20);
+void func_001F3B70(Pool_b70 *self) {
+    int i;
+
+    for (i = 0; i < self->count; i++) {
+        Slot_b70 *s = (Slot_b70 *)(i * 20 + (int)self->arr);
+        if (s->cap > 0 && s->n != 0) {
+            int j;
+            for (j = 0; j < s->cap - 1; j++) {
+                s->next[j] = j + 1;
+            }
+            s->next[j] = -2;
+            s->n = 0;
+            s->n2 = 0;
+        }
+    }
+}
+
+typedef struct {
+    short cap;
+    short pad2;
+    short n;
+    short n2;
+    short *next;
+    int pad[2];
+} Slot_c20;
+typedef struct {
+    Slot_c20 *arr;
+    int count;
+} Pool_c20;
+
+void func_001F3C20(Pool_c20 *self) {
+    int i;
+
+    for (i = 0; i < self->count; i++) {
+        Slot_c20 *s = (Slot_c20 *)(i * 20 + (int)self->arr);
+        if (s->cap > 0 && s->n != 0) {
+            int j;
+            for (j = 0; j < s->cap - 1; j++) {
+                s->next[j] = j + 1;
+            }
+            s->next[j] = -2;
+            s->n = 0;
+            s->n2 = 0;
+        }
+    }
+}
 
 int func_001815F0();
 void func_00181590();
