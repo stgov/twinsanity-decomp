@@ -2377,7 +2377,31 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D9F88);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D9FC8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D9FF0);
+typedef struct {
+    int unk0;
+    int unk4;
+    int unk8;
+    unsigned int unkC;
+    unsigned char unk10;
+    char pad11[0x3B];
+} Slot_9ff0;
+typedef struct {
+    char pad0[0x35C];
+    int unk35C;
+} MgrCur_9ff0;
+extern Slot_9ff0 Slots_9ff0[] __asm__("D_003B0470");
+extern MgrCur_9ff0 MgrCur_9ff0v __asm__("D_0030A4A0") __attribute__((section(".sbss")));
+extern int D_0030A7FC;
+
+void func_001D9FF0(int fn, int size, int i) {
+    int cur = MgrCur_9ff0v.unk35C;
+    Slots_9ff0[i].unk0 = fn;
+    Slots_9ff0[i].unk8 = (size + 1) & 0xFFFFFFFE;
+    Slots_9ff0[i].unk4 = cur;
+    Slots_9ff0[i].unk10 = 1;
+    Slots_9ff0[i].unkC = 0xFFFFFFFF;
+    D_0030A7FC = cur + Slots_9ff0[i].unk8;
+}
 
 int func_001CC778();
 void func_001DA060(void) {
