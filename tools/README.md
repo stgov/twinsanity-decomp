@@ -27,6 +27,9 @@
 - `diff_fn.py` / `diff_fn.sh`: diff por función con `asm-differ`.
 - `fn_try.py` / `apply_batch.py`: compilación aislada rápida y aplicación de lotes.
 - `permute_fn.py` / `permute_fn.sh`: preparación y ejecución de `decomp-permuter`.
+- `permute_queue.py`: cola compartida de permuter (`add`, `add-dir`, `add-stuck`, `work`, `status`,
+  `export`, `requeue`). `permute_night.ps1` lanza el worker nocturno desde Windows. Ver
+  `docs/AGENT_LOOP.md` ("Cola nocturna de permuter").
 - `asm_index.py` / `asm_patterns.py` / `gen_family.py` / `gen_trivial.py`: búsqueda de gemelas y generación masiva.
 
 ## Build, verificación y pistas PAL

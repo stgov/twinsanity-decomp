@@ -126,6 +126,8 @@ def prepare_permuter_dir(
             c_code = f"void {func_name}() {{\n}}\n"
         else:
             c_code = c_code.replace("? ", "void ")
+            # Parámetros de tipo desconocido en prototipos (`f(s32, ?);`): pycparser no los acepta.
+            c_code = re.sub(r"\?(?=\s*[,)])", "s32", c_code)
         base_c.write_text(DEFAULT_TYPEDEFS + c_code, encoding="utf-8")
 
     return out_dir
