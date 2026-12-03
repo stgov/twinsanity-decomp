@@ -3997,7 +3997,22 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4A40);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4BD0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4C80);
+struct BF_001E4C80 { u32 pad : 16; u32 b16 : 1; u32 b17 : 1; };
+void *func_001E4C80(char *arg0)
+{
+  char *t3 = arg0 + 0xC;
+  *(s16 *) arg0 = 0;
+  *((u32 *) (arg0 + 4)) = 0xFFFFFFFFU;
+  *((s32 *) (arg0 + 0xC)) = 0;
+  ((struct BF_001E4C80 *) arg0)->b16 = 0;
+  ((struct BF_001E4C80 *) arg0)->b17 = 0;
+  *((s32 *) (t3 + 4)) = 0;
+  *((s32 *) (t3 + 8)) = 0;
+  *((s32 *) (arg0 + 0x24)) = 0;
+  *((s32 *) (arg0 + 0x28)) = 0;
+  memset(arg0 + 8, 0, 4);
+  return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4D00);
 
@@ -4018,7 +4033,30 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4DF0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4E70);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4EA8);
+int func_00181560();
+struct BF_001E4EA8 { u32 pad : 16; u32 b16 : 1; u32 b17 : 1; };
+void *func_001E4EA8(void *arg0, s32 arg1)
+{
+  char *t2;
+  char *t3;
+  if (arg1 == 0x1E00)
+  {
+    t2 = (char *) func_00181560(0x2C);
+    *(s16 *) t2 = 0;
+    *((s32 *) (t2 + 0xC)) = 0;
+    *((u32 *) (t2 + 4)) = 0xFFFFFFFFU;
+    t3 = t2 + 0xC;
+    ((struct BF_001E4EA8 *) t2)->b16 = 0;
+    ((struct BF_001E4EA8 *) t2)->b17 = 0;
+    *((s32 *) (t3 + 4)) = 0;
+    *((s32 *) (t3 + 8)) = 0;
+    *((s32 *) (t2 + 0x24)) = 0;
+    *((s32 *) (t2 + 0x28)) = 0;
+    memset(t2 + 8, 0, 4);
+    return t2;
+  }
+  return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4F40);
 

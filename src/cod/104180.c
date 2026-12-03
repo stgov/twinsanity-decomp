@@ -3472,7 +3472,26 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002214A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00221558);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002215F0);
+void func_002215F0(char *arg0, void *arg1, char **arg2)
+{
+  char *t2 = func_00192118((*((s32 *) (*((char **) (arg2 + 1))))) + 0xD4, 3);
+  if (t2 != 0)
+  {
+    switch ((*((u32 *) (arg0 + 0xC))) & 0xF)
+    {
+      case 1:
+        *((s32 *) (t2 + 0x18)) |= 0x01000000;
+        break;
+      case 2:
+        *((s32 *) (t2 + 0x18)) |= 0x02000000;
+        break;
+      case 0:
+      default:
+        *((s32 *) (t2 + 0x18)) &= ~0x02000000;
+        break;
+    }
+  }
+}
 
 void func_00209188();
 void func_00207C10();
