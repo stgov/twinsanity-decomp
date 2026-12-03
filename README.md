@@ -125,4 +125,8 @@ Muestra el resumen del plan, porcentaje de funciones en C y estadísticas de `bu
 
 ## Licencia
 
-El código de este repositorio (herramientas, scripts y código C reconstruido) se distribuye bajo fines educativos y de preservación histórica. Crash Twinsanity es una marca registrada de sus respectivos titulares. No se incluye código propietario ni activos del juego en este repositorio.
+El trabajo original de este repositorio (herramientas, scripts, configuración, documentación y código C reconstruido) se distribuye bajo la licencia **MIT** (ver [`LICENSE`](LICENSE)): puedes usarlo, modificarlo y redistribuirlo libremente siempre que conserves el aviso de copyright y cites este proyecto.
+
+El proyecto tiene fines educativos y de preservación histórica. Crash Twinsanity es una marca registrada de sus respectivos titulares; la licencia no cubre el juego, su ejecutable ni sus activos, que no se incluyen en este repositorio.
+
+*English: original work in this repo is MIT-licensed (attribution required, see `LICENSE`); no game code or assets are included.*
