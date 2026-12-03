@@ -1,8 +1,23 @@
 # AGENT_LOOP.md — Guía y protocolo para agentes matcher
 
-Este documento define el protocolo autónomo, el prompt base y los patrones de descompilación
-para agentes que convierten funciones de Crash Twinsanity a C compatible byte a byte con
-el compilador original (`ee-gcc 2.9-ee-991111-01 -O2 -G8`).
+Este documento es la **única** definición del ciclo y del prompt del agente matcher para
+Crash Twinsanity (C compatible byte a byte con `ee-gcc 2.9-ee-991111-01 -O2 -G8`).
+`AGENTS.md` fija las reglas y el flujo de ramas; `docs/PLAN.md` y la skill `match-function`
+enlazan aquí en vez de repetir el ciclo. Si cambias el ciclo, cámbialo solo en este archivo.
+
+---
+
+## Prioridad: bytes, no número de funciones
+
+La métrica principal es `matched_bytes_percent` (`make status`). Las funciones pequeñas que
+quedan valen poco (las ~1.300 de menos de 64 B suman unos 29 KB); el grueso pendiente está
+en funciones de 256 B a 4 KB. Elige en este orden:
+
+1. Familias completas (`tools/fn_db.py families`, `tools/asm_index.py twins`): una plantilla
+   cierra muchos bytes.
+2. Funciones de 256 B o más con una vecina igualada de forma parecida
+   (`tools/asm_index.py query`, score ≥ 0.5).
+3. Lo demás. Las triviales solo en lote (skill `bulk-trivial`), nunca una por una.
 
 ---
 
@@ -10,34 +25,26 @@ el compilador original (`ee-gcc 2.9-ee-991111-01 -O2 -G8`).
 
 ```text
 Eres un agente de decompilación para Crash Twinsanity (PS2, NTSC-U, SLUS_209.09).
-Lee AGENTS.md. Tu meta es convertir UNA función a C que compile con el compilador del proyecto
-y reproduzca el ensamblado original byte a byte (diff = 0).
+Lee AGENTS.md y docs/AGENT_LOOP.md. Meta: convertir funciones a C que reproduzcan el
+ensamblado original byte a byte, priorizando bytes (familias y funciones medianas).
 
-1. Reclama la siguiente función pendiente:
-   `tools/next_function.sh` (devuelve nombre, tamaño en bytes y archivo C asignado).
-2. Genera un borrador inicial con m2c:
-   `tools/m2c_fn.sh <func>`
-3. Abre el archivo C correspondiente (`src/cod/XXXXXX.c`), busca la línea `INCLUDE_ASM(...)`
-   de esa función y reemplázala por tu implementación en C.
-4. Compila y compara:
-   `make build && tools/diff_fn.sh <func>`
-5. Ciclo de refinamiento (máximo 5 iteraciones):
-   - Si el diff es 0:
-     * Verifica integridad completa del binario: `make verify` (debe dar OK).
-     * Marca la función como completada: `tools/mark_done.sh <func>`.
-     * Realiza commit atómico: `git commit -m "match(<archivo>): <func>"`.
-     * Termina tu turno exitosamente.
-   - Si tras 2-3 iteraciones el diff persiste con permutaciones menores de registros o código:
-     * Ejecuta el permutador: `tools/permute_fn.sh <func> --run`.
-   - Si tras 5 iteraciones no coincide:
-     * Revierte tu cambio en el archivo C (`git restore <archivo>`).
-     * Marca la función como atascada: `tools/mark_stuck.sh <func> "<resumen de qué probaste>"`.
-     * Termina tu turno reportando el motivo.
+1. Reclama el objetivo: `tools/next_task.sh --family <nombre>` o `--target <func|0xLO-0xHI>`
+   (crea la rama agent/<slug> y el reclamo compartido).
+2. Busca vecinas igualadas: `tools/asm_index.py query <func>`. Si hay `← MISMA FORMA`,
+   copia su C y adáptalo. Si no, borrador con `tools/m2c_fn.sh <func> --valid-syntax`.
+3. Ciclo interno, sin build completo: `tools/fn_try.py try <func> borrador.c`
+   (máximo 5 ciclos; si queda cerca, `from fn_try import search` o `tools/permute_fn.py`).
+4. Si coincide: `tools/fn_try.py apply <func> borrador.c` (o junta varias y usa
+   `tools/apply_batch.py lote.json`).
+5. Al cerrar un lote (no después de cada función): `make build && make verify` (OK)
+   y `make check`. Luego `tools/mark_done.sh` por función y commit `match(<archivo>): ...`.
+6. Si tras 5 ciclos no coincide: `git restore` del C y
+   `tools/mark_stuck.sh <func> "<qué probaste>"`; si aprendiste algo, `tools/notes.py add`.
 
 Reglas críticas:
-- NUNCA marques done sin diff = 0 y make verify en OK.
-- NUNCA toques extern/, asm/ ni build/.
-- Preserva tipos C89: declaraciones de variables al inicio de cada bloque.
+- "MATCH" de fn_try es una pista; la verdad es `make verify`. Nunca done sin verify OK.
+- Si `make verify` falla tras aplicar un lote, bisecta el lote y quita la función culpable.
+- NUNCA toques extern/, asm/ ni build/. C89: declaraciones al inicio de cada bloque.
 ```
 
 ---
@@ -46,16 +53,16 @@ Reglas críticas:
 
 ```mermaid
 flowchart TD
-    A["tools/next_function.sh"] --> B["tools/m2c_fn.sh &lt;func&gt;"]
-    B --> C["Editar src/cod/XXXXXX.c"]
-    C --> D["make build && tools/diff_fn.sh &lt;func&gt;"]
-    D -- "diff == 0" --> E["make verify"]
-    E -- "OK" --> F["tools/mark_done.sh &lt;func&gt;"]
-    F --> G["git commit match(...)"]
-    D -- "diff != 0 (intentos &lt; 5)" --> H["Ajustar C o tools/permute_fn.sh"]
+    A["tools/next_task.sh (reclamo + rama)"] --> B["tools/asm_index.py query / m2c_fn.sh"]
+    B --> C["tools/fn_try.py try &lt;func&gt; borrador.c"]
+    C -- "MATCH" --> D["fn_try.py apply / apply_batch.py"]
+    C -- "diff (ciclos &lt; 5)" --> H["Ajustar C, search() o permute_fn.py"]
     H --> C
-    D -- "intentos >= 5" --> I["git restore src/cod/XXXXXX.c"]
-    I --> J["tools/mark_stuck.sh &lt;func&gt; &quot;motivo&quot;"]
+    C -- "ciclos >= 5" --> J["mark_stuck.sh + notes.py add"]
+    D -- "¿lote completo?" --> E["make build && make verify"]
+    E -- "OK" --> F["make check, mark_done.sh, commit match(...)"]
+    E -- "falla" --> K["bisectar el lote"]
+    K --> D
 ```
 
 ---
@@ -64,7 +71,10 @@ flowchart TD
 
 | Script | Descripción | Ejemplo de uso |
 |---|---|---|
-| `tools/next_function.sh` | Reclama la siguiente función pendiente (por defecto `size >= 8` en `src/`) | `tools/next_function.sh [--json]` |
+| `tools/next_task.sh` | Punto de entrada: reclama en `claims.py`, crea rama `agent/<slug>` y bitácora | `tools/next_task.sh --family dtor --slug match-dtor` |
+| `tools/fn_try.py try/apply` | Ciclo interno: compila solo la función y compara palabras; `apply` reemplaza el `INCLUDE_ASM` | `tools/fn_try.py try func_001014B8 borrador.c` |
+| `tools/asm_index.py twins <func>` | Pendientes con la misma forma (familia por cerrar) | `tools/asm_index.py twins func_0011B298` |
+| `tools/next_function.sh` | Siguiente función pendiente de la DB local (no usa el reclamo compartido) | `tools/next_function.sh [--json]` |
 | `tools/asm_index.py query <func>` | Funciones ya igualadas con asm más parecido, con su C (`build` primero) | `tools/asm_index.py query func_0011B298` |
 | `tools/m2c_fn.sh <func>` | Genera borrador C usando `m2c` | `tools/m2c_fn.sh func_001014B8` |
 | `tools/diff_fn.sh <func>` | Muestra diff de ensamblado con resaltado | `tools/diff_fn.sh func_001014B8` |

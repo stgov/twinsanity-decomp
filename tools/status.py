@@ -198,10 +198,13 @@ def print_report(data: dict[str, Any]) -> None:
     build_status = data["build_verify"]
 
     print("=== Estado del proyecto: Crash Twinsanity (SLUS_209.09) ===")
+    print(
+        f"PROGRESO     : {decomp['matched_bytes_percent']:.2f}% de bytes de .text igualados "
+        f"({decomp['matched_bytes']:,} / {decomp['text_total_bytes']:,} B)"
+    )
     print(f"Build verify : {build_status}")
     print(
-        f"Plan global  : {plan['completed_tasks']}/{plan['total_tasks']} tareas "
-        f"({plan['percent']:.1f}%)"
+        f"Plan (tareas): {plan['completed_tasks']}/{plan['total_tasks']} ({plan['percent']:.1f}%)"
     )
     print("\n--- Avance por fase ---")
     for phase in plan["phases"]:

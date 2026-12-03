@@ -170,21 +170,33 @@ Objetivo: `make build && make verify` reconstruye el binario y el SHA1 coincide.
 - [ ] 8.3 Estructuras del juego (headers en `include/`).
 - [ ] 8.4 Decidir qué hacer con el proyecto (mods, parches, etc.).
 
+## Fase 9 — Matching por bytes (fase activa)
+
+Métrica: `matched_bytes_percent` de `make status` / `docs/progress.json`. Punto de partida
+(2026-12-02): 13,9 % de bytes (269 KB de 1,94 MB), 45 % de funciones. El 77 % de lo
+pendiente está en funciones de 256 B a 4 KB. El ciclo está en `docs/AGENT_LOOP.md`.
+
+- [x] 9.1 Flujo: documentación con una sola fuente (`docs/AGENT_LOOP.md`) y verificación
+  por lote. CA: `AGENTS.md`, este plan y la skill `match-function` enlazan al ciclo único.
+- [ ] 9.2 Registro de intentos versionado (`config/attempts.tsv`): `stuck` y `best_score`
+  sobreviven a `make clean` y se comparten entre clones. CA: `fn_db.py sync` lo importa.
+- [ ] 9.3 Selección priorizada por bytes × similitud (`fn_db.py next --by bytes`,
+  `next_task.sh --auto`). CA: no propone stuck ni reclamadas.
+- [ ] 9.4 Cola de permuter desatendida sobre las casi igualadas (`tools/permute_queue.py`).
+- [ ] 9.5 Hito: 20 % de bytes igualados.
+- [ ] 9.6 Desbloqueo: `.rodata` por archivo para funciones con jumptable (adelanta 8.1).
+  CA: una función con `switch` igualada y `make verify` OK.
+- [ ] 9.7 Desbloqueo: partir las unidades de compilación grandes en sus límites originales
+  (empezar por `src/cod/151170.c`). CA: `make verify` OK y build incremental más rápido.
+- [ ] 9.8 Hito: 30 % de bytes igualados.
+- [ ] 9.9 Hito: 50 % de bytes igualados.
+
 ---
 
-## Prompt base para el agente matcher (Fase 6)
+## Prompt base para el agente matcher
 
-```
-Eres un agente de decompilación. Lee AGENTS.md. Tu tarea: convertir UNA función a C que
-compile con el compilador del proyecto y coincida byte a byte con el asm original.
-1. Obtén la función con `tools/fn_db.py next` (te la reclama).
-2. Genera borrador con `tools/m2c_fn.sh <func>` y guárdalo en src/.
-3. Compila y compara con `tools/diff_fn.py <func>`.
-4. Ajusta el C según el diff (máx. 5 ciclos). Si falta, usa `tools/permute_fn.sh`.
-5. Si coincide: `tools/fn_db.py done <func>` y commit `match(<archivo>): <func>`.
-   Si no: `tools/fn_db.py stuck <func> "<qué probaste>"`.
-Nunca marques matched sin que el diff sea 0. Nunca toques extern/, asm/ ni build/.
-```
+Vive solo en [`docs/AGENT_LOOP.md`](AGENT_LOOP.md#prompt-base-para-el-agente-matcher).
+No lo copies aquí.
 
 ## Riesgos conocidos
 

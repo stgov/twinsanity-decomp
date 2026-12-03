@@ -2,9 +2,9 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 38,
-    "total_tasks": 42,
-    "percent": 90.48,
+    "completed_tasks": 39,
+    "total_tasks": 51,
+    "percent": 76.47,
     "phases": [
       {
         "name": "Fase 0 — Higiene del repo y andamiaje para agentes",
@@ -59,6 +59,12 @@
         "completed": 0,
         "total": 4,
         "next_pending": "8.1"
+      },
+      {
+        "name": "Fase 9 — Matching por bytes (fase activa)",
+        "completed": 1,
+        "total": 9,
+        "next_pending": "9.2"
       }
     ]
   },

@@ -46,10 +46,16 @@ asm (checkpoint verde); luego se convierte función por función a C.
 | `make lint`    | ruff check + ruff format --check                                  |
 | `make fmt`     | Corrige formato y lint                                            |
 | `make hooks`   | Corre pre-commit sobre todos los archivos                         |
-| `make check`   | `lint` + `hooks` (obligatorio antes de cada commit)               |
+| `make check`   | `lint` + `hooks` + `test` + skills/símbolos (antes de cada commit) |
 | `make info`    | Inspecciona el ELF (`tools/elf_info.sh`)                          |
-| `make build`   | (Fase 1) Reconstruye el binario. Aún no implementado              |
-| `make verify`  | (Fase 1) Compara el SHA1 del resultado con el de la config        |
+| `make build`   | `configure.py` + `ninja`: reconstruye la ROM                      |
+| `make verify`  | `build` + SHA1 de la ROM + `check_map` (la única prueba de match) |
+| `make status`  | Progreso (métrica principal: % de bytes) y `docs/progress.json`   |
+| `tools/fn_try.py try <func> <c>` | Ciclo interno por función, sin build completo   |
+| `tools/asm_index.py query <func>` | Vecinas ya igualadas con asm parecido y su C   |
+
+El ciclo del agente matcher (qué elegir, en qué orden, cuándo verificar) está definido
+**solo** en `docs/AGENT_LOOP.md`.
 
 ## Flujo de trabajo por tarea
 
@@ -58,7 +64,7 @@ asm (checkpoint verde); luego se convierte función por función a C.
    (camino único de entrada: reclama en `claims.py` y crea `agent/<slug>` + bitácora;
    usa `tools/agent_start.sh <slug>` solo si el reclamo ya existe). Nunca commitees en `main`.
 3. Implementa el cambio mínimo que cumpla el criterio de aceptación de la tarea.
-4. Ejecuta `make check` (y `make verify` cuando exista). Deben pasar.
+4. Ejecuta `make check` y `make verify`. Deben pasar.
 5. Commit pequeño y atómico. Formato: `tipo(ámbito): resumen` con tipos
    `feat`, `fix`, `build`, `docs`, `chore`, `match` (función convertida a C).
 6. Marca la casilla en `docs/PLAN.md` y registra hallazgos nuevos con `tools/notes.py add` (`docs/notes/`).

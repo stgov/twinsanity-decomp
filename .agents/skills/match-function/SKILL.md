@@ -8,10 +8,12 @@ description: Igualar a mano una función del proyecto Crash Twinsanity (PS2) al 
 Meta: C que, con el compilador retail (ee-gcc 2.95.3, `-O2 -G8`), produzca exactamente las mismas
 instrucciones. Se valida con `make verify` (SHA1 de toda la ROM). Una función solo está "matched"
 si lo dice un script, nunca por inspección visual. Para el flujo de ramas y reclamos consulta `parallel-agent`.
+El ciclo canónico (prioridades, verificación por lote) está en `docs/AGENT_LOOP.md`; esto es el detalle técnico.
 
 ## Bucle
 
-1. Elige la función: `tools/next_function.sh` o `tools/fn_db.py` (`next`, `stats`). Las hojas de 36–100 B sin `jal` rinden más.
+1. Elige por **bytes**: familias (`tools/fn_db.py families`, `tools/asm_index.py twins`) y funciones de
+   256 B o más con vecina igualada parecida. Reclama con `tools/next_task.sh`. Las triviales, solo en lote (`bulk-trivial`).
 2. Lee el asm con `grep -n`/`sed -n` en `asm/nonmatchings/cod/<seg>/<func>.s`. Nunca `cat` de `asm/`.
 3. **Antes de escribir C, busca vecinas ya igualadas**: `tools/asm_index.py query func_X`
    (requiere `tools/asm_index.py build` tras cada `make build` + `fn_db.py import`; tarda ~5 s).
@@ -25,8 +27,9 @@ si lo dice un script, nunca por inspección visual. Para el flujo de ramas y rec
 4. Prueba rápida sin recompilar todo: `tools/fn_try.py try func_X archivo.c` (compara palabras
    ignorando reubicaciones y muestra el diff). Dentro del contenedor.
 5. Si casi coincide, prueba variantes en bloque con `from fn_try import search` (ver abajo).
-6. Si coincide: `tools/fn_try.py apply func_X archivo.c`, luego `make build && make verify`.
-   Solo entonces `make check`, commit `match(cod): ...` en una rama `agent/*`.
+6. Si coincide: `tools/fn_try.py apply func_X archivo.c` y sigue con la siguiente del lote. Al cerrar
+   el lote, `make build && make verify` (si falla, bisecta el lote); solo entonces `make check` y
+   commit `match(cod): ...` en una rama `agent/*`.
 7. Tope de 5 ciclos por función; después `tools/mark_stuck.sh` y pasa a otra.
 
 ## Qué cambia el código generado (aprendido)
