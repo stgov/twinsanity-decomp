@@ -38,11 +38,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A6E38);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A6F00);
 
+void func_002A00A0();
+void func_002A6F08(char *self) {
+    self[1] = 0;
+    func_002A00A0(*(int *)(self + 0x14));
+    __asm__ volatile ("");
+}
+
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A6F30);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A6FA8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7030);
+
+INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7038);
 
 void func_0025B680();
 void func_002A70B8(void) {
@@ -129,6 +138,11 @@ void func_002A7398(int a0, int a1) {
 }
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A73F0);
+
+void *memset(void *, int, unsigned int);
+void func_002A73F8(void *ptr) {
+    memset(ptr, 0, 8);
+}
 
 int func_00191C80();
 void func_002A7418(void *arg0) {
@@ -257,6 +271,18 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7B08);
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7B80);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7BF8);
+
+int func_002A7C00(char *self) {
+    char *p = *(char **)(self + 0x1C);
+    void *res;
+    if (p != 0) {
+        char *vt = *(char **)p;
+        ((void (*)(char *, int))*(void **)(vt + 0xC))(p + *(short *)(vt + 8), 3);
+    }
+    res = ((void *(*)(char *))*(void **)(*(char **)(self + 0x28) + 0xC))(self + *(short *)(*(char **)(self + 0x28) + 8));
+    *(void **)(self + 0x1C) = res;
+    return res != 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7C60);
 
@@ -671,6 +697,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ABA70);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ABB38);
 
+INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ABB40);
+
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ABC28);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002ABD08);
@@ -937,6 +965,15 @@ INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD388);
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD390);
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD4A0);
+
+extern char D_002F0098[];
+void func_002AD4A8(void *self, int flags) {
+    *(void **)self = D_002F0098;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD4D8);
 

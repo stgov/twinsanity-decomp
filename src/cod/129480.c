@@ -1101,6 +1101,14 @@ void func_0022B798(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0022B7C8);
 
+void func_0022B7D0(void *self, int flags) {
+    *(void **)((char *)self + 0x10) = D_002F0008;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
+
 void func_0022B800(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
     if (flags & 1) {
@@ -1554,6 +1562,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023B750);
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023B798);
 
 extern char D_00300F98[];
+void *func_0023B7B0(char *self, int a1) {
+    *(int *)(self + 0xC) = a1;
+    *(void **)(self + 0x10) = D_00300F98;
+    *(short *)(self + 8) = 0;
+    *(short *)(self + 0xA) = 0;
+    *(int *)(self + 0) = 0;
+    *(int *)(self + 4) = 0;
+    return self;
+}
+
+extern char D_00300F98[];
 void func_0023B830();
 void func_0023B8D8();
 void func_00181590();
@@ -1603,6 +1622,8 @@ void func_0023BA38(PtrArr_A38 *self, unsigned short n) {
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023BAF8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023BBB0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023BBB8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023BC80);
 
@@ -1794,7 +1815,11 @@ float func_0023C6B8(int a0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023C708);
 
+INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023C710);
+
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023C7B0);
+
+INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023C7B8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023C848);
 
@@ -2537,6 +2562,11 @@ void func_002403D8(void *arg0, int *arg1, float fparg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00240430);
 
+void func_00240438(void) {
+    func_0023B750(1, 0xFFFF);
+    __asm__ volatile ("");
+}
+
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00240458);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_002405F0);
@@ -3067,6 +3097,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00248D80);
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00248E88);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00249130);
+
+INCLUDE_ASM("asm/nonmatchings/cod/129480", func_00249138);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_002498E8);
 
