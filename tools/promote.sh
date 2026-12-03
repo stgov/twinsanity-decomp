@@ -82,3 +82,8 @@ trap - ERR
 git tag -f "archive/${slug}" "${tip}"
 git push agent "archive/${slug}" main
 echo "Promovido agent/${slug} -> main ($(git rev-parse --short HEAD)); archivado como archive/${slug}."
+
+# Higiene: muestra (sin borrar) las ramas ya archivadas. Borrar es decisión humana.
+echo ""
+bash tools/cleanup_branches.sh || true
+echo "Para borrarlas (los tags archive/* las conservan): tools/cleanup_branches.sh --apply"

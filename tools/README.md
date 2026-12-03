@@ -10,7 +10,9 @@
 
 ## Base de datos, notas y diagnóstico
 - `fn_db.py`: base local `build/functions.db` (`next`, `done`, `stuck`, `stats`, `sync`, `families`).
-- `notes.py`: notas por archivo en `docs/notes/` con búsqueda FTS5.
+- `notes.py`: notas por archivo en `docs/notes/` con búsqueda FTS5. Es el único camino para crear
+  notas (`notes.py add`, nombre `AAAA-MM-DD-slug.md`). Las notas antiguas con número
+  (`AAAA-MM-DD-NN-...`) se dejan como están para no romper enlaces.
 - `status.py`: resumen de progreso (`make status`, `docs/progress.json`).
 - `doctor.py`: diagnóstico de entorno (`make doctor`).
 - `docker_cleanup.sh`: limpieza selectiva de recursos Docker de `twinsanity-*` (dry-run por defecto).
