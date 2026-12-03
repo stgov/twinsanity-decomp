@@ -5,6 +5,7 @@ Comprueba:
 1. config/symbol_addrs.txt: sin nombres duplicados ni direcciones duplicadas.
 2. src/cod/*.c: sin definiciones de función duplicadas ni INCLUDE_ASM duplicados.
 3. src/cod/*.c: sin declaraciones `extern` de funciones con firmas conflictivas entre TUs.
+4. config/attempts.tsv: formato válido, orden por dirección y cada `name` existente.
 """
 
 from __future__ import annotations
@@ -17,6 +18,24 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_SYMS = ROOT / "config" / "symbol_addrs.txt"
 DEFAULT_SRC = ROOT / "src" / "cod"
+DEFAULT_ATTEMPTS = ROOT / "config" / "attempts.tsv"
+
+ATTEMPTS_COLUMNS = (
+    "addr",
+    "name",
+    "status",
+    "best_score",
+    "attempts",
+    "last_date",
+    "branch",
+    "note_slug",
+)
+ATTEMPTS_STATUSES = ("stuck", "matched")
+TAB = chr(9)
+ADDR_RE = re.compile(r"^0x[0-9A-F]{8}$")
+FUNC_NAME_RE = re.compile(r"^func_([0-9A-Fa-f]{8})$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+SLUG_RE = re.compile(r"^[A-Za-z0-9._/-]+$")
 
 SYM_LINE_RE = re.compile(r"^\s*([A-Za-z_.$][A-Za-z0-9_.$]*)\s*=\s*(0x[0-9A-Fa-f]+)\s*;")
 INCLUDE_ASM_RE = re.compile(r'INCLUDE_ASM\s*\(\s*"[^"]+"\s*,\s*([A-Za-z0-9_]+)\s*\)')
@@ -66,6 +85,78 @@ def check_symbol_addrs(path: Path) -> list[str]:
             )
         else:
             seen_addrs[addr] = (name, lineno)
+    return errors
+
+
+def load_symbol_names(path: Path) -> dict[str, int]:
+    names: dict[str, int] = {}
+    if not path.is_file():
+        return names
+    for raw in path.read_text(encoding="utf-8").splitlines():
+        m = SYM_LINE_RE.match(raw.split("//", 1)[0].strip())
+        if m:
+            names.setdefault(m.group(1), int(m.group(2), 16))
+    return names
+
+
+def load_src_function_names(src_dir: Path) -> set[str]:
+    names: set[str] = set()
+    if not src_dir.is_dir():
+        return names
+    for c_file in src_dir.glob("*.c"):
+        text = c_file.read_text(encoding="utf-8", errors="replace")
+        names.update(INCLUDE_ASM_RE.findall(text))
+        names.update(m.group(1) for m in FN_DEF_RE.finditer(text))
+    return names
+
+
+def check_attempts(path: Path, syms: dict[str, int], src_names: set[str]) -> list[str]:
+    """Valida config/attempts.tsv (lo escribe tools/fn_db.py: record_attempt)."""
+    if not path.is_file():
+        return []
+    errors: list[str] = []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    if not lines or tuple(lines[0].split(TAB)) != ATTEMPTS_COLUMNS:
+        return [f"{path.name}:1: cabecera esperada: {' '.join(ATTEMPTS_COLUMNS)} (tabuladores)"]
+
+    prev_addr = -1
+    for lineno, raw in enumerate(lines[1:], 2):
+        where = f"{path.name}:{lineno}"
+        fields = raw.split(TAB)
+        if len(fields) != len(ATTEMPTS_COLUMNS):
+            errors.append(f"{where}: {len(fields)} columnas, se esperaban {len(ATTEMPTS_COLUMNS)}")
+            continue
+        addr_s, name, status, best, attempts, date, branch, slug = fields
+        if not ADDR_RE.match(addr_s):
+            errors.append(f"{where}: addr '{addr_s}' no tiene formato 0xXXXXXXXX")
+            continue
+        addr = int(addr_s, 16)
+        if addr <= prev_addr:
+            errors.append(f"{where}: 0x{addr:08X} desordenada o duplicada (debe ir creciente)")
+        prev_addr = max(prev_addr, addr)
+
+        m = FUNC_NAME_RE.match(name)
+        if m and int(m.group(1), 16) != addr:
+            errors.append(f"{where}: '{name}' no corresponde a la dirección 0x{addr:08X}")
+        if name in syms and syms[name] != addr:
+            errors.append(
+                f"{where}: '{name}' está en symbol_addrs.txt con 0x{syms[name]:08X}, "
+                f"no 0x{addr:08X}"
+            )
+        if name not in syms and name not in src_names:
+            errors.append(f"{where}: la función '{name}' no existe en src/ ni en symbol_addrs.txt")
+
+        if status not in ATTEMPTS_STATUSES:
+            errors.append(f"{where}: status '{status}' inválido ({'/'.join(ATTEMPTS_STATUSES)})")
+        if best != "-" and not best.isdigit():
+            errors.append(f"{where}: best_score '{best}' debe ser entero >= 0 o '-'")
+        if not attempts.isdigit():
+            errors.append(f"{where}: attempts '{attempts}' debe ser entero >= 0")
+        if date != "-" and not DATE_RE.match(date):
+            errors.append(f"{where}: last_date '{date}' debe ser AAAA-MM-DD o '-'")
+        for col, val in (("branch", branch), ("note_slug", slug)):
+            if not SLUG_RE.match(val):
+                errors.append(f"{where}: {col} '{val}' vacío o con caracteres inválidos")
     return errors
 
 
@@ -119,6 +210,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--syms", type=Path, default=DEFAULT_SYMS)
     parser.add_argument("--src", type=Path, default=DEFAULT_SRC)
+    parser.add_argument("--attempts", type=Path, default=DEFAULT_ATTEMPTS)
     parser.add_argument(
         "--strict-externs",
         action="store_true",
@@ -129,6 +221,11 @@ def main(argv: list[str] | None = None) -> int:
     errors = check_symbol_addrs(args.syms)
     src_errors, warnings = check_src_consistency(args.src)
     errors.extend(src_errors)
+    errors.extend(
+        check_attempts(
+            args.attempts, load_symbol_names(args.syms), load_src_function_names(args.src)
+        )
+    )
 
     for w in warnings:
         prefix = "FAIL" if args.strict_externs else "WARN"

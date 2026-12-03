@@ -25,6 +25,20 @@ ASM_DIR = ROOT / "asm"
 SRC_DIR = ROOT / "src"
 DEFAULT_DB_PATH = ROOT / "build" / "functions.db"
 DEFAULT_TIMEOUT_MINUTES = 30
+# Registro versionado de intentos: sobrevive a `make clean` y se comparte entre clones.
+ATTEMPTS_PATH = ROOT / "config" / "attempts.tsv"
+ATTEMPTS_COLUMNS = (
+    "addr",
+    "name",
+    "status",
+    "best_score",
+    "attempts",
+    "last_date",
+    "branch",
+    "note_slug",
+)
+ATTEMPTS_STATUSES = ("stuck", "matched")
+EMPTY = "-"
 
 VALID_STATUSES = ("pending", "claimed", "matched", "stuck", "skipped")
 
@@ -267,6 +281,169 @@ def is_claim_expired(claimed_at: str | None, timeout_minutes: int) -> bool:
         return True
 
 
+def attempts_path(args: argparse.Namespace) -> Path:
+    """Ruta del TSV de intentos (`--attempts`, o la versionada por defecto)."""
+    return getattr(args, "attempts", None) or ATTEMPTS_PATH
+
+
+def _opt_int(value: str) -> int | None:
+    return None if value in ("", EMPTY) else int(value)
+
+
+def read_attempts(path: Path) -> dict[int, dict[str, Any]]:
+    """Lee config/attempts.tsv → {addr: fila}. Ignora cabecera, vacías y `#`."""
+    entries: dict[int, dict[str, Any]] = {}
+    if not path.is_file():
+        return entries
+    for lineno, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        if not raw.strip() or raw.startswith("#"):
+            continue
+        fields = raw.split("\t")
+        if tuple(fields) == ATTEMPTS_COLUMNS:
+            continue
+        if len(fields) != len(ATTEMPTS_COLUMNS):
+            raise ValueError(
+                f"{path.name}:{lineno}: se esperaban {len(ATTEMPTS_COLUMNS)} columnas, "
+                f"hay {len(fields)}"
+            )
+        row: dict[str, Any] = dict(zip(ATTEMPTS_COLUMNS, fields, strict=True))
+        row["addr"] = int(row["addr"], 16)
+        row["best_score"] = _opt_int(row["best_score"])
+        row["attempts"] = int(row["attempts"])
+        entries[row["addr"]] = row
+    return entries
+
+
+def write_attempts(path: Path, entries: dict[int, dict[str, Any]]) -> None:
+    """Escribe el TSV ordenado por dirección (orden fijo = menos conflictos al promover)."""
+    lines = ["\t".join(ATTEMPTS_COLUMNS)]
+    for addr in sorted(entries):
+        e = entries[addr]
+        lines.append(
+            "\t".join(
+                (
+                    f"0x{addr:08X}",
+                    e["name"],
+                    e["status"],
+                    EMPTY if e.get("best_score") is None else str(e["best_score"]),
+                    str(e.get("attempts", 0)),
+                    e.get("last_date") or EMPTY,
+                    e.get("branch") or EMPTY,
+                    e.get("note_slug") or EMPTY,
+                )
+            )
+        )
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def current_branch() -> str:
+    try:
+        out = subprocess.check_output(
+            ["git", "rev-parse", "--abbrev-ref", "HEAD"],
+            cwd=ROOT,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (OSError, subprocess.CalledProcessError):
+        return EMPTY
+    return out or EMPTY
+
+
+def record_attempt(
+    conn: sqlite3.Connection,
+    row: sqlite3.Row,
+    *,
+    status: str,
+    tsv_path: Path,
+    score: int | None = None,
+    notes: str | None = None,
+    note_slug: str | None = None,
+) -> dict[str, Any]:
+    """Registra un intento (stuck o matched) en la DB y en el TSV versionado.
+
+    `attempts` continúa desde el máximo entre DB y TSV, así una DB recién creada
+    no reinicia el contador. `best_score` conserva el mínimo (menor = mejor);
+    una función matched queda con score 0.
+    """
+    entries = read_attempts(tsv_path)
+    prev = entries.get(row["addr"], {})
+    attempts = max(row["attempts"] or 0, prev.get("attempts", 0)) + 1
+    if status == "matched":
+        best = 0
+    else:
+        scores = [s for s in (score, row["best_score"], prev.get("best_score")) if s is not None]
+        best = min(scores) if scores else None
+
+    with conn:
+        conn.execute(
+            """
+            UPDATE functions
+            SET status = ?,
+                claimed_by = NULL,
+                claimed_at = NULL,
+                attempts = ?,
+                best_score = ?,
+                notes = COALESCE(?, notes)
+            WHERE addr = ?
+            """,
+            (status, attempts, best, notes, row["addr"]),
+        )
+
+    entry = {
+        "addr": row["addr"],
+        "name": row["name"],
+        "status": status,
+        "best_score": best,
+        "attempts": attempts,
+        "last_date": datetime.now(UTC).date().isoformat(),
+        "branch": current_branch(),
+        "note_slug": note_slug or prev.get("note_slug") or EMPTY,
+    }
+    entries[row["addr"]] = entry
+    write_attempts(tsv_path, entries)
+    return entry
+
+
+def import_attempts(conn: sqlite3.Connection, tsv_path: Path) -> int:
+    """Vuelca el TSV a la DB: `attempts`/`best_score` y el estado stuck.
+
+    El estado de las fuentes manda: una línea stuck solo pasa a la DB si la función
+    sigue pending (no matched ni reclamada); las líneas matched no fuerzan estado.
+    """
+    init_db(conn)
+    entries = read_attempts(tsv_path)
+    updated = 0
+    with conn:
+        for addr, e in entries.items():
+            cur = conn.execute(
+                """
+                UPDATE functions
+                SET attempts = MAX(attempts, ?),
+                    best_score = CASE
+                        WHEN ? IS NULL THEN best_score
+                        WHEN best_score IS NULL OR ? < best_score THEN ?
+                        ELSE best_score
+                    END,
+                    status = CASE
+                        WHEN ? = 'stuck' AND status = 'pending' THEN 'stuck'
+                        ELSE status
+                    END
+                WHERE addr = ?
+                """,
+                (
+                    e["attempts"],
+                    e["best_score"],
+                    e["best_score"],
+                    e["best_score"],
+                    e["status"],
+                    addr,
+                ),
+            )
+            updated += cur.rowcount
+    return updated
+
+
 def cmd_init(args: argparse.Namespace) -> int:
     conn = get_db(args.db)
     init_db(conn)
@@ -406,21 +583,19 @@ def cmd_done(args: argparse.Namespace) -> int:
     conn = get_db(args.db)
     init_db(conn)
     row = resolve_func(conn, args.func)
-
-    with conn:
-        conn.execute(
-            """
-            UPDATE functions
-            SET status = 'matched',
-                claimed_by = NULL,
-                claimed_at = NULL,
-                attempts = attempts + 1,
-                notes = COALESCE(?, notes)
-            WHERE addr = ?
-            """,
-            (args.notes, row["addr"]),
-        )
-    print(f"Marcada como matched: {row['name']} (0x{row['addr']:08X}).")
+    tsv = attempts_path(args)
+    entry = record_attempt(
+        conn,
+        row,
+        status="matched",
+        tsv_path=tsv,
+        notes=args.notes,
+        note_slug=getattr(args, "note_slug", None),
+    )
+    print(
+        f"Marcada como matched: {row['name']} (0x{row['addr']:08X}), "
+        f"intento {entry['attempts']} registrado en {tsv.name}."
+    )
     return 0
 
 
@@ -428,22 +603,21 @@ def cmd_stuck(args: argparse.Namespace) -> int:
     conn = get_db(args.db)
     init_db(conn)
     row = resolve_func(conn, args.func)
-
-    with conn:
-        conn.execute(
-            """
-            UPDATE functions
-            SET status = 'stuck',
-                claimed_by = NULL,
-                claimed_at = NULL,
-                attempts = attempts + 1,
-                best_score = COALESCE(?, best_score),
-                notes = COALESCE(?, notes)
-            WHERE addr = ?
-            """,
-            (args.score, args.notes, row["addr"]),
-        )
-    print(f"Marcada como stuck: {row['name']} (0x{row['addr']:08X}).")
+    tsv = attempts_path(args)
+    entry = record_attempt(
+        conn,
+        row,
+        status="stuck",
+        tsv_path=tsv,
+        score=args.score,
+        notes=args.notes,
+        note_slug=getattr(args, "note_slug", None),
+    )
+    print(
+        f"Marcada como stuck: {row['name']} (0x{row['addr']:08X}), "
+        f"intento {entry['attempts']}, best_score {entry['best_score']}; "
+        f"registrado en {tsv.name}."
+    )
     return 0
 
 
@@ -550,8 +724,18 @@ def sync_functions(conn: sqlite3.Connection, src_dir: Path = SRC_DIR) -> tuple[i
 
 def cmd_sync(args: argparse.Namespace) -> int:
     conn = get_db(args.db)
+    init_db(conn)
+    if conn.execute("SELECT COUNT(*) FROM functions").fetchone()[0] == 0:
+        # DB recién creada (p. ej. tras `make clean`): poblarla antes de reconciliar.
+        count = import_functions(conn)
+        print(f"DB vacía: importadas {count} funciones.")
     matched_cnt, pending_cnt = sync_functions(conn, src_dir=SRC_DIR)
-    print(f"Sync completado: {matched_cnt} -> matched, {pending_cnt} -> pending.")
+    tsv = attempts_path(args)
+    imported = import_attempts(conn, tsv)
+    print(
+        f"Sync completado: {matched_cnt} -> matched, {pending_cnt} -> pending, "
+        f"{imported} líneas de {tsv.name} aplicadas."
+    )
     return 0
 
 
@@ -655,6 +839,12 @@ def build_parser() -> argparse.ArgumentParser:
         default=DEFAULT_DB_PATH,
         help="Ruta a la base de datos SQLite (defecto: build/functions.db)",
     )
+    parser.add_argument(
+        "--attempts",
+        type=Path,
+        default=None,
+        help="Registro versionado de intentos (defecto: config/attempts.tsv)",
+    )
 
     subparsers = parser.add_subparsers(dest="command", required=True)
 
@@ -716,6 +906,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_done = subparsers.add_parser("done", help="Marca una función como matched")
     p_done.add_argument("func", help="Nombre o dirección hex")
     p_done.add_argument("--notes", help="Notas adicionales")
+    p_done.add_argument("--note-slug", help="Slug de la nota en docs/notes/ (para el TSV)")
     p_done.set_defaults(_handler=cmd_done)
 
     # stuck
@@ -725,6 +916,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_stuck.add_argument("func", help="Nombre o dirección hex")
     p_stuck.add_argument("--score", type=int, help="Mejor score obtenido (p. ej. de diff)")
     p_stuck.add_argument("--notes", help="Descripción de lo probado")
+    p_stuck.add_argument("--note-slug", help="Slug de la nota en docs/notes/ (para el TSV)")
     p_stuck.set_defaults(_handler=cmd_stuck)
 
     # skip
@@ -739,7 +931,9 @@ def build_parser() -> argparse.ArgumentParser:
     p_stats.set_defaults(_handler=cmd_stats)
 
     # sync
-    p_sync = subparsers.add_parser("sync", help="Reconcilia build/functions.db contra INCLUDE_ASM")
+    p_sync = subparsers.add_parser(
+        "sync", help="Reconcilia build/functions.db contra INCLUDE_ASM y config/attempts.tsv"
+    )
     p_sync.set_defaults(_handler=cmd_sync)
 
     # families

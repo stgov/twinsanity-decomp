@@ -178,7 +178,7 @@ pendiente está en funciones de 256 B a 4 KB. El ciclo está en `docs/AGENT_LOOP
 
 - [x] 9.1 Flujo: documentación con una sola fuente (`docs/AGENT_LOOP.md`) y verificación
   por lote. CA: `AGENTS.md`, este plan y la skill `match-function` enlazan al ciclo único.
-- [ ] 9.2 Registro de intentos versionado (`config/attempts.tsv`): `stuck` y `best_score`
+- [x] 9.2 Registro de intentos versionado (`config/attempts.tsv`): `stuck` y `best_score`
   sobreviven a `make clean` y se comparten entre clones. CA: `fn_db.py sync` lo importa.
 - [ ] 9.3 Selección priorizada por bytes × similitud (`fn_db.py next --by bytes`,
   `next_task.sh --auto`). CA: no propone stuck ni reclamadas.

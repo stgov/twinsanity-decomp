@@ -2,9 +2,9 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 39,
+    "completed_tasks": 40,
     "total_tasks": 51,
-    "percent": 76.47,
+    "percent": 78.43,
     "phases": [
       {
         "name": "Fase 0 — Higiene del repo y andamiaje para agentes",
@@ -62,9 +62,9 @@
       },
       {
         "name": "Fase 9 — Matching por bytes (fase activa)",
-        "completed": 1,
+        "completed": 2,
         "total": 9,
-        "next_pending": "9.2"
+        "next_pending": "9.3"
       }
     ]
   },
@@ -81,6 +81,15 @@
     "c_subsegments": 19,
     "asm_subsegments": 12,
     "c_source_files": 19,
-    "fn_db": {}
+    "fn_db": {
+      "matched": {
+        "count": 4279,
+        "bytes": 269308
+      },
+      "pending": {
+        "count": 5045,
+        "bytes": 1652636
+      }
+    }
   }
 }

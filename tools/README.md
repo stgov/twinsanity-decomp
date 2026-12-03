@@ -10,6 +10,10 @@
 
 ## Base de datos, notas y diagnóstico
 - `fn_db.py`: base local `build/functions.db` (`next`, `done`, `stuck`, `stats`, `sync`, `families`).
+  `stuck` y `done` también escriben `config/attempts.tsv` (versionado: `addr name status best_score
+  attempts last_date branch note_slug`, ordenado por dirección; `--note-slug` enlaza `docs/notes/`);
+  `sync` lo reimporta, así `stuck`/`best_score` sobreviven a `make clean` y viajan entre clones.
+  Commitea los cambios del TSV en tu rama `agent/*`; `check_symbols.py` valida su formato.
 - `notes.py`: notas por archivo en `docs/notes/` con búsqueda FTS5. Es el único camino para crear
   notas (`notes.py add`, nombre `AAAA-MM-DD-slug.md`). Las notas antiguas con número
   (`AAAA-MM-DD-NN-...`) se dejan como están para no romper enlaces.
