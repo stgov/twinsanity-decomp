@@ -2319,7 +2319,16 @@ void func_0025A9F0(struct Self_25A9F0 *a0, int a1) {
     func_00259F08(a0, a1);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025AAA0);
+int func_001A8268();
+
+s32 func_0025AAA0(char *arg0, s32 arg1, s32 arg2) {
+    unsigned short new_var;
+    s32 *arr = *((s32 **) (arg0 + 0x90));
+    s32 t17 = (*((u8 *) (arg0 + 0x89))) * ((*((u8 *) (arg0 + 0x8A))) + 1);
+    new_var = (*((s32 **) (arg0 + 0x90)))[arg1];
+    arr[arg1] = func_001A8268(func_00181560(0x5C), t17, arg2);
+    return (*((s32 **) (arg0 + 0x90)))[arg1];
+}
 
 int func_001A83E8();
 void func_0025AB28(int a0, int a1) {

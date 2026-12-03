@@ -1112,7 +1112,20 @@ while (func_00208088(&sp) == 0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00122E18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_00122EE8);
+void func_00122EE8(char *arg0, void *arg1, char **arg2) {
+    char *t2;
+    char *t4;
+    s32 *p = *((s32 **) (arg2 + 1));
+    s32 new_var;
+    new_var = *p;
+    if ((*((s32 *) (arg0 + 0x10))) >= 0) {
+        t2 = (char *) func_00192118(new_var + 0xD4, 0xD);
+        if (t2 != 0) {
+            t4 = *((char **) ((*((char **) (t2 + 0x18))) + 0x10));
+            *((s32 *) (t4 + 0x14)) = ((*((s32 *) (t4 + 0x14))) & (~0x3FC)) | ((*((u8 *) (arg0 + 0x10))) << 2);
+        }
+    }
+}
 
 extern char D_002F0098[];
 void func_00181590();
@@ -2280,7 +2293,18 @@ void func_0012A790(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012A7C0);
+struct BF_0012A7C0 {
+    u32 pad : 6;
+    u32 val : 8;
+};
+
+f32 func_0012A7C0(void *arg0, s32 *arg1) {
+    char *p = *((char **) ((*((char **) (((char *) func_00192118((*arg1) + 0xD4, 0xF)) + 0x18))) + 0x10));
+    char *new_var;
+    u32 new_var2;
+    p = p;
+    return (f32) (new_var2 = ((struct BF_0012A7C0 *) (new_var = p + 0x14))->val);
+}
 
 void func_0012A830(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;

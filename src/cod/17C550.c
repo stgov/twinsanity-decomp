@@ -853,7 +853,7 @@ void func_00287BD8(Obj_BD8 *self, Quad3_BD8 *q, int a2, int *a3) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00287C90);
 
-s32 func_00288060(s32);
+void func_00288060();
 s32 func_00287DB0(s32 arg0) {
     s32 var_2_2;
     s32 var_2_4;
@@ -916,7 +916,28 @@ void func_00288058(void) {
     D_00309E71 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00288060);
+struct Elem_00288060 {
+    char pad[0xC];
+    f32 unkC;
+    char pad2[0x40];
+};
+
+void func_00288060(char *arg0) {
+    struct Elem_00288060 *arr = (struct Elem_00288060 *) (0x40 + arg0);
+    int new_var2;
+    s32 new_var;
+    s32 i;
+    new_var2 = 0x20;
+    *((s32 *) (arg0 + 0x1220)) = 0;
+    *((s32 *) (arg0 + 0x2430)) = 0;
+    for (i = 0; i < new_var2; i++) {
+        i++;
+        i--;
+        func_0011C098(&arr[i], D_003234D0);
+        new_var = i;
+        arr[new_var].unkC = 1.0f;
+    }
+}
 
 void func_00287900();
 
@@ -2056,7 +2077,17 @@ void *func_0029EC78(void *self) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0029ECA0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0029ECA8);
+void func_0029ECA8(char *arg0) {
+    char *t16 = arg0 + 0x10;
+    f32 tf20;
+    *((s32 *) (arg0 + 4)) = 0;
+    *((u32 *) arg0) = 0xFFFFFFFFU;
+    *((s32 *) (arg0 + 8)) = 0;
+    tf20 = *((f32 *) (t16 + 0xC));
+    func_0011C098(t16, D_003234D0);
+    *((f32 *) (t16 + 0xC)) = tf20;
+    *((f32 *) (arg0 + 0x20)) = -1.0f;
+}
 
 void func_0029ED18(void) {
 }
