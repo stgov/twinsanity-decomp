@@ -108,6 +108,17 @@ def prepare_permuter_dir(
         has_u8 = bool(re.search(r"\btypedef\b.*\bu8\b", c_code))
         if not has_common and not has_u8:
             c_code = DEFAULT_TYPEDEFS + c_code
+        if re.search(r'^\s*#\s*include\s+"', c_code, re.M):
+            # decomp-permuter preprocesa base.c con `cpp -nostdinc` sin `-I include`: los
+            # `#include "common.h"` de los borradores fallan. Se expanden aquí.
+            res_cpp = subprocess.run(
+                ["cpp", "-P", "-nostdinc", "-I", str(include_dir), "-"],
+                input=c_code,
+                capture_output=True,
+                text=True,
+            )
+            if res_cpp.returncode == 0:
+                c_code = res_cpp.stdout
         base_c.write_text(c_code, encoding="utf-8")
     elif not base_c.exists():
         cmd_m2c = [

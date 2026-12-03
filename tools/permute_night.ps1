@@ -20,8 +20,18 @@ $ErrorActionPreference = "Stop"
 
 docker start $Container | Out-Null
 $untilArg = ""
-if ($Until -ne "") { $untilArg = "--until $Until" }
-$cmd = "uv run python tools/permute_queue.py work --jobs $Jobs --timeout $Timeout $untilArg >> build/permute_worker.log 2>&1"
+if ($Until -ne "") {
+    # El contenedor corre en UTC: se convierte la hora local de Windows a UTC.
+    $local = [DateTime]::ParseExact($Until, "HH:mm", $null)
+    $utc = $local.ToUniversalTime().ToString("HH:mm")
+    $untilArg = "--until $utc"
+    Write-Output "Hasta las $Until locales ($utc UTC)"
+}
+# Log nuevo por corrida (el anterior queda en .prev). `exec` + Python del venv directo: `uv run`
+# no reenvía SIGTERM, y así `kill`/`docker stop` llegan al worker y guarda los resultados.
+$cmd = 'mv -f build/permute_worker.log build/permute_worker.log.prev 2>/dev/null; ' +
+    'PY=$(uv run python -c "import sys; print(sys.executable)"); ' +
+    "exec `$PY tools/permute_queue.py work --jobs $Jobs --timeout $Timeout $untilArg >> build/permute_worker.log 2>&1"
 docker exec -d -w /workspace $Container bash -lc $cmd
 Write-Output "Worker lanzado en $Container ($Jobs jobs). Log: build/permute_worker.log"
 

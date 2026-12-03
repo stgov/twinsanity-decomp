@@ -445,8 +445,7 @@ def work(
     recovered = recover_stale(main_conn, name)
     if recovered:
         log(f"recuperados {recovered} trabajos interrumpidos -> queued")
-    counts = {"matched": 0, "done": 0, "failed": 0}
-    counts_lock = threading.Lock()
+    started = now_s()
 
     def on_signal(signum: int, _frame: Any) -> None:
         log(f"señal {signum}: deteniendo; los trabajos en curso guardan su mejor resultado")
@@ -483,16 +482,6 @@ def work(
                     else "falló"
                 )
                 log(f"[{job['func']}] {state}")
-                if not result.interrupted:
-                    key = (
-                        "failed"
-                        if result.error and result.best_score is None
-                        else "matched"
-                        if result.best_score == 0
-                        else "done"
-                    )
-                    with counts_lock:
-                        counts[key] += 1
         finally:
             conn.close()
 
@@ -509,11 +498,18 @@ def work(
                 t.join(timeout=5)
     finally:
         unregister_worker(main_conn, name)
+        # Resumen desde la base (solo trabajos que este worker cerró en esta corrida).
+        rows = main_conn.fetchall(
+            "SELECT status, COUNT(*) AS n FROM permute_jobs "
+            "WHERE worker = ? AND finished_at >= ? GROUP BY status",
+            (name, started),
+        )
         main_conn.close()
+    counts = {r["status"]: r["n"] for r in rows}
     reason = "detenido" if runner.stop.is_set() else "cola vacía o --until"
     log(
-        f"worker terminado ({reason}): {counts['matched']} en 0, {counts['done']} terminados, "
-        f"{counts['failed']} fallidos"
+        f"worker terminado ({reason}): {counts.get('matched', 0)} en 0, "
+        f"{counts.get('done', 0)} terminados, {counts.get('failed', 0)} fallidos"
     )
     return 0
 
@@ -584,7 +580,10 @@ def cmd_add_stuck(args: argparse.Namespace) -> int:
 
 
 def cmd_work(args: argparse.Namespace) -> int:
-    return work(args.db, args.jobs, args.timeout, args.until, args.allow_concurrent)
+    def log(msg: str) -> None:  # con flush: el log se lee en vivo (tail, dashboard)
+        print(f"{datetime.now(UTC):%H:%M:%SZ} {msg}", flush=True)
+
+    return work(args.db, args.jobs, args.timeout, args.until, args.allow_concurrent, log=log)
 
 
 def cmd_status(args: argparse.Namespace) -> int:
