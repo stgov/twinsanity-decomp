@@ -2,7 +2,7 @@
 
 Decompilación *matching* (byte a byte) de **Crash Twinsanity** para PlayStation 2 (versión NTSC-U, ejecutable `SLUS_209.09`).
 
-El objetivo es reconstruir el código fuente en C (C89) que, al compilarse con el compilador original de la Emotion Engine (GCC 2.9-991111-01), genere un binario idéntico al original de Sony.
+El objetivo es reconstruir el código fuente en C (C89) que, al compilarse con el compilador original de la Emotion Engine (SN Systems ProDG `ee-gcc 2.95.3`, build 1.36), genere un binario idéntico al original de Sony.
 
 ---
 
@@ -10,7 +10,7 @@ El objetivo es reconstruir el código fuente en C (C89) que, al compilarse con e
 
 - **Ejecutable objetivo**: `SLUS_209.09` (PlayStation 2, NTSC-U)
 - **Hash SHA1 esperado**: `87610adfac9955e5987c611083e4db4a7d0a9738`
-- **Compilador**: `ee-gcc 2.9-991111-01` (`-O2 -G8`)
+- **Compilador**: SN Systems ProDG `ee-gcc 2.95.3` build 1.36 (`cc1` vía `wibo`), flags `-O2 -G8 -fopt-stack -mno-check-zero-division`; driver y ensamblador de `ee-gcc 2.9-991111`. Detalles en `docs/COMPILER.md`
 - **Build matching asm**: 100% OK (reensamblado y verificación continua con `make verify`)
 - **Progreso en C**: En progreso activo (`src/cod/000100.c` y siguientes). Consulta `make status` o `docs/progress.json`.
 
