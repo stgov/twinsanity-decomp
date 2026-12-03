@@ -8,17 +8,12 @@ services:
     image: twinsanity-decomp-dev
     pull_policy: never
     working_dir: /workspace
-    environment:
-      TWINSANITY_DB_URL: ${TWINSANITY_DB_URL:-}
     volumes:
       - .:/workspace
       # Repo git de servicio para agentes (remote 'agent', URL relativa ../git-auxiliares/...)
       - ../git-auxiliares:/git-auxiliares
       - uv-venv:/opt/venv
       - uv-cache:/home/dev/.cache/uv
-    networks:
-      - default
-      - twinsanity-net
     # Mantiene el contenedor vivo para entrar con `docker compose exec dev bash`
     # o para que VS Code (Dev Containers) se conecte.
     command: sleep infinity
@@ -28,7 +23,3 @@ services:
 volumes:
   uv-venv:
   uv-cache:
-
-networks:
-  twinsanity-net:
-    external: true

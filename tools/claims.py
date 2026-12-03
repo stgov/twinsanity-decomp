@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Reclamos compartidos entre agentes: quién trabaja en qué, para no pisarse.
 
-Usa PostgreSQL compartido si TWINSANITY_DB_URL está definida (y no se pasa --db),
-o SQLite local (`/git-auxiliares/claims.db` en contenedor, `../git-auxiliares/claims.db` en host).
+Base SQLite compartida (`/git-auxiliares/claims.db` en contenedor, `../git-auxiliares/claims.db`
+en host; `CLAIMS_DB` o `--db` la cambian).
 
 Un reclamo es un objetivo y un dueño (por defecto, la rama git actual):
   func_XXXXXXXX        una función
@@ -15,7 +15,6 @@ Uso:
   tools/claims.py check <objetivo>                            # código 1 si choca con otro dueño
   tools/claims.py release <objetivo> | --mine
   tools/claims.py sweep                                       # borra los caducados
-  tools/claims.py migrate-sqlite <ruta.db>                    # importa reclamos desde SQLite
 """
 
 from __future__ import annotations
@@ -24,7 +23,6 @@ import argparse
 import json
 import os
 import re
-import sqlite3
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -92,15 +90,14 @@ def current_owner() -> str:
 
 
 def ensure_schema(conn: DBConnection) -> None:
-    int_type = "BIGINT" if conn.backend == "postgres" else "INTEGER"
     with conn.transaction():
         conn.execute(
-            f"""
+            """
             CREATE TABLE IF NOT EXISTS claims (
                 target TEXT NOT NULL,
                 kind TEXT NOT NULL,
-                lo {int_type} NOT NULL,
-                hi {int_type} NOT NULL,
+                lo INTEGER NOT NULL,
+                hi INTEGER NOT NULL,
                 owner TEXT NOT NULL,
                 note TEXT,
                 claimed_at TEXT NOT NULL,
@@ -127,10 +124,8 @@ def ensure_schema(conn: DBConnection) -> None:
         )
 
 
-def connect(path: Path | None = None, db_url: str | None = None) -> DBConnection:
-    if path is None and db_url is None and not os.environ.get("TWINSANITY_DB_URL", "").strip():
-        path = default_db_path()
-    conn = db_connect(db_path=path, db_url=db_url)
+def connect(path: Path | None = None) -> DBConnection:
+    conn = db_connect(path or default_db_path())
     ensure_schema(conn)
     return conn
 
@@ -213,29 +208,6 @@ def claim_next_atomic(
             _upsert_claim(conn, cand, owner, note, claimed_s, expires_s)
             return cand.text
     return None
-
-
-def migrate_sqlite(conn: DBConnection, sqlite_path: Path) -> int:
-    if not sqlite_path.is_file():
-        raise FileNotFoundError(f"No existe {sqlite_path}")
-    src = sqlite3.connect(sqlite_path)
-    src.row_factory = sqlite3.Row
-    rows = src.execute("SELECT * FROM claims WHERE expires_at >= ?", (iso(now()),)).fetchall()
-    src.close()
-    count = 0
-    with conn.transaction():
-        for r in rows:
-            t = Target(r["kind"], r["target"], int(r["lo"]), int(r["hi"]))
-            _upsert_claim(
-                conn,
-                t,
-                r["owner"],
-                r["note"] or "",
-                r["claimed_at"],
-                r["expires_at"],
-            )
-            count += 1
-    return count
 
 
 def cmd_add(args: argparse.Namespace) -> int:
@@ -328,16 +300,6 @@ def cmd_sweep(args: argparse.Namespace) -> int:
         conn.close()
 
 
-def cmd_migrate_sqlite(args: argparse.Namespace) -> int:
-    conn = connect(args.db)
-    try:
-        count = migrate_sqlite(conn, args.sqlite_path)
-        print(f"migrados {count} reclamos activos desde {args.sqlite_path} ({conn.backend})")
-        return 0
-    finally:
-        conn.close()
-
-
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--db", type=Path, default=None)
@@ -361,9 +323,6 @@ def build_parser() -> argparse.ArgumentParser:
     rel.set_defaults(func=cmd_release)
     swp = sub.add_parser("sweep")
     swp.set_defaults(func=cmd_sweep)
-    mig = sub.add_parser("migrate-sqlite")
-    mig.add_argument("sqlite_path", type=Path)
-    mig.set_defaults(func=cmd_migrate_sqlite)
     return parser
 
 

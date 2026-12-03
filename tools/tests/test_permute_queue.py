@@ -10,7 +10,6 @@ from tools import permute_queue as pq
 
 @pytest.fixture
 def db(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
-    monkeypatch.delenv("TWINSANITY_DB_URL", raising=False)
     monkeypatch.setattr(pq, "lookup_size", lambda func: 400)
     monkeypatch.setattr(pq.claims, "current_owner", lambda: "agent/test")
     return tmp_path / "claims.db"

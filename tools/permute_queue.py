@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Cola masiva de decomp-permuter: los agentes encolan de día, un worker vacía la cola de noche.
 
-La cola vive en la base compartida de reclamos (`/git-auxiliares/claims.db`, o Postgres si
-`TWINSANITY_DB_URL` está definida), tabla `permute_jobs`: la ven todos los clones. Cada trabajo
+La cola vive en la base compartida de reclamos (`/git-auxiliares/claims.db`), tabla
+`permute_jobs`: la ven todos los clones. Cada trabajo
 guarda el borrador C (texto, no ruta) y el mejor resultado, así cualquier clone puede revisarlo.
 
 Encolar:
@@ -72,13 +72,12 @@ def default_jobs() -> int:
 
 
 def ensure_schema(conn: DBConnection) -> None:
-    int_type = "BIGINT" if conn.backend == "postgres" else "INTEGER"
     with conn.transaction():
         conn.execute(
-            f"""
+            """
             CREATE TABLE IF NOT EXISTS permute_jobs (
                 func TEXT PRIMARY KEY,
-                size {int_type} NOT NULL DEFAULT 0,
+                size INTEGER NOT NULL DEFAULT 0,
                 priority REAL NOT NULL DEFAULT 0,
                 status TEXT NOT NULL,
                 draft TEXT,
@@ -89,9 +88,9 @@ def ensure_schema(conn: DBConnection) -> None:
                 started_at TEXT,
                 heartbeat TEXT,
                 finished_at TEXT,
-                runs {int_type} NOT NULL DEFAULT 0,
-                base_score {int_type},
-                best_score {int_type},
+                runs INTEGER NOT NULL DEFAULT 0,
+                base_score INTEGER,
+                best_score INTEGER,
                 best_source TEXT,
                 error TEXT
             )

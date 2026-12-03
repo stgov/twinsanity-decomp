@@ -1,4 +1,4 @@
-.PHONY: setup split lint fmt hooks test check info build verify nonmatching status doctor clean help infra-up infra-down
+.PHONY: setup split lint fmt hooks test check info build verify nonmatching status doctor clean help
 YAML := config/SLUS_209.09.yaml
 
 setup:
@@ -61,9 +61,3 @@ help:
 	@echo "  status  - resumen de progreso y docs/progress.json"
 	@echo "  info    - inspecciona el ELF original"
 	@echo "Ver índice completo de scripts en tools/README.md"
-
-infra-up:
-	docker compose -f infra/compose.db.yaml up -d --wait
-
-infra-down:
-	docker compose -f infra/compose.db.yaml down

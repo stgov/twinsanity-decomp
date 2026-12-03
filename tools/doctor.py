@@ -10,7 +10,6 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
-import os
 import shutil
 import subprocess
 import sys
@@ -113,15 +112,6 @@ def check_git_state(root: Path = ROOT) -> CheckResult:
 
 
 def check_claims(root: Path = ROOT) -> CheckResult:
-    db_url = os.environ.get("TWINSANITY_DB_URL", "").strip()
-    if db_url:
-        try:
-            import psycopg  # type: ignore[import-not-found]
-
-            with psycopg.connect(db_url, connect_timeout=3):
-                return CheckResult("claims", "ok", "Postgres alcanzable (TWINSANITY_DB_URL)")
-        except Exception as exc:
-            return CheckResult("claims", "fail", f"TWINSANITY_DB_URL no conecta: {exc}")
 
     shared = Path("/git-auxiliares")
     db_dir = shared if shared.is_dir() else (root.parent / "git-auxiliares")
