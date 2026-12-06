@@ -1676,7 +1676,19 @@ void func_00129250(void *arg0, int arg1, void *arg2) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_001292D0);
+
+void func_00196738(s32, s32, s32, s32);
+
+void func_001292D0(int arg0, int arg1, void *arg2) {
+    int temp_2;
+    void *temp_16;
+    temp_16 = *(*(void ***)((char *)(arg2) + (4)));
+    temp_2 = func_00192118(temp_16 + 0xD4, 6);
+    if (temp_2 != 0) {
+        func_00196738(temp_2, 1, 1, 0);
+        (*(int *)((char *)(temp_16) + (4))) = (int) ((*(int *)((char *)(temp_16) + (4))) & ~0x80);
+    }
+}
 
 void func_00207C10();
 void func_00129328(void) {

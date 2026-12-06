@@ -3650,7 +3650,20 @@ void *func_001AC420(void *arg0, s32 arg1) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC468);
+void func_00181590();
+
+
+void func_001A9BA8();
+
+void func_001AC468(int a0, int a1) {
+    func_001A9BA8();
+    if (*(int *)((char *)(a0) + 4) != 0) {
+        func_001815F0(*(int *)((char *)(a0) + 4));
+    }
+    if (a1 & 1) {
+        func_00181590(a0);
+    }
+}
 
 extern char D_002F6868[];
 
@@ -3751,9 +3764,38 @@ void *func_001AC658(void *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC6C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC6C8);
+extern void func_00181590(void *);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC730);
+void func_00181590();
+
+void func_001AC0C0();
+
+
+void func_001AC730();
+
+
+void func_001AC6C8(int a0, int a1) {
+    *(int *)((char *)(a0) + 20) = (int)D_002F67E0;
+    func_001AC730();
+    *(int *)((char *)(a0) + 20) = (int)D_002F6C00;
+    func_001AC0C0(a0, 2);
+    if ((a1 & 0x1) != 0) {
+        func_00181590(a0);
+    }
+}
+
+int func_001C0A40();
+void func_001AC730(int a0)
+{
+  char *new_var;
+  int i = 0;
+  if ((*((int *) (((char *) a0) + 24))) > 0)
+  {
+    int p = a0 + 0x28;
+ do { do { i++; func_001BC080(*((int *) (((char *) p) - 0xC))); new_var = ((char *) p) - 0xC; *((int *) new_var) = 0; func_001C0A40(*((int *) p)); *((int *) p) = 0; p += 4; } while (i < (*((int *) (((char *) a0) + 24)))); } while (0);
+  }
+}
+__asm__(".set noreorder\nnop\n.set reorder");
 
 int func_001AA820();
 void func_001AC7A0(int a0) {
@@ -4127,7 +4169,23 @@ extern char D_00370380[]; int func_001B95A8(int i) { char *p = D_00370380 + i * 
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B95C8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B9660);INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B9668);
+INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B9660);
+
+void func_001B9668(int node, char *p[]) {
+    char *n;
+    int empty;
+    if (*p != 0) {
+        empty = 0;
+        do {
+            n = *p;
+            empty = *(int *)(n + 0x10) == 0;
+            p = (char **)(n + 0x10);
+        } while (!empty);
+    }
+    *p = (char *)node;
+    *(int *)(node + 0x10) = 0;
+}
+__asm__(".set noreorder\nnop\nnop\nnop\nnop\nnop\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B96B8);
 

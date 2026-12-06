@@ -372,7 +372,19 @@ void func_00251E48(u8 *arg0, void **arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251EF0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00251EF8);
+int func_00251EF8(int arg0) {
+    extern int D_00309D6C;
+    extern int D_00301DF8[16];
+    int var_2;
+    (*(int **)((char *)(arg0) + (0x1238))) = &D_00301DF8;
+    var_2 = 254;
+    do {
+        var_2 -= 1;
+    } while (var_2 != -1);
+    func_00251FC0(arg0);
+    D_00309D6C = 0;
+    return arg0;
+}
 
 extern int D_00301DF8[];
 struct Elem_251F58 {
@@ -808,7 +820,19 @@ void func_00252E80(char *arg0) {
     r.vt = (struct ReaderVt_func_00252E80 *)D_002EFF00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00252F10);
+int func_00192118(int, int);
+
+/* extern */
+int func_00289630(int, float, float, float, float);
+
+void func_00252F10(void *arg0, int arg1, void *arg2) {
+    int temp_2;
+    temp_2 = func_00192118(*(int *)((char *)(*(int *)((char *)(arg2) + 4)) + 0) + 0xD4, 5);
+    if (temp_2 != 0) {
+        func_00289630(temp_2, (*(float *)((char *)(arg0) + 0xC)), 1.0f, 1.0f, 1.0f);
+    }
+}
+__asm__(".set noreorder\nnop\n.set reorder");
 
 
 struct ReaderVt_func_00252F68 {
@@ -2200,6 +2224,9 @@ void func_0025A3E8(char *a0) {
         ((void (*)(int))(*(int *)(vt2 + 0x6C)))(p2 + *(short *)(vt2 + 0x68));
     }
 }
+
+extern int D_00302EB8[16];
+
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025A448);
 
 int func_0025A4A0(int arg0, int arg1) {
@@ -3691,7 +3718,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262600);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262608);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262728);
+extern int D_00303260[16];
+int func_00262728(int a0)
+{
+  *((int *) (((char *) a0) + 0x20)) = (int) D_00303260;
+ do { *((int *) (((char *) a0) + 0xC)) = 0; *((int *) (((char *) a0) + 8)) = 0; } while (0);
+  *((int *) (((char *) a0) + 0x14)) = 0;
+  *((int *) (((char *) a0) + 0x10)) = 0;
+  *((int *) (((char *) a0) + 0x1C)) = 0;
+  *((int *) (((char *) a0) + 0x18)) = 0;
+  func_002609C0(a0);
+  return a0;
+}
+__asm__(".set noreorder\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00262778);
 

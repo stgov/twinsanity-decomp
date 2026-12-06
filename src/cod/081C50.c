@@ -639,7 +639,17 @@ void func_0018BFF8(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018C018);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018C060);
+int func_002C8230();
+
+int func_0018C060(int arg0, int arg1) {
+    int var_2;
+    if (arg1 < 2) {
+        var_2 = 0;
+    } else {
+        var_2 = func_002C8230() % arg1;
+    }
+    return arg0 + var_2;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018C0B0);
 
@@ -1123,10 +1133,7 @@ void func_0018DE00(void *a0, void *a1, int *arg, void *a3) {
     }
 }
 
-__asm__(".set noreorder
-nop
-nop
-.set reorder");
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018DE78);
 
@@ -1692,7 +1699,25 @@ void func_00191098(Obj_1098 *self, int v) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191170);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191240);
+extern char D_002F0030[];
+
+extern void func_00181590(void *);
+
+void func_0018F798();
+
+void func_0011C118();
+
+extern char D_002F59C8[];
+
+void func_00191240(char *self, int flags) {
+    *(void **)(self + 0) = D_002F59C8;
+    func_0011C118(self + 0x60);
+    func_0018F798(self + 0x20, 2);
+    *(void **)(self + 0) = D_002F0030;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001912A8);
 
@@ -2263,7 +2288,26 @@ void func_001966F8(int a0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00196738);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00196948);
+int func_00195748();
+void func_00196948(void *arg0)
+{
+  unsigned int var_5;
+  var_5 = 0;
+  if ((*((int *) (((char *) arg0) + 0x18))) & 0x1F)
+  {
+    var_5 = 0;
+    do
+    {
+      var_5 = var_5;
+      if (func_00195748(arg0, var_5, 0) == 0)
+      {
+        var_5 = var_5 + 1;
+      }
+    }
+    while (var_5 < ((unsigned int) ((*((int *) (((char *) arg0) + 0x18))) & 0x1F)));
+  }
+}
+__asm__(".set noreorder\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001969B0);
 
@@ -2391,9 +2435,27 @@ void func_001973F8(a0) int a0; {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00197428);
+void func_00197B98();
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00197480);
+int func_00191FA8();
+
+void func_00197428(int a0, int a1, int a2) {
+    int t1;
+    t1 = ((unsigned char *)((char *)(a0) + 339))[0] * 12 + a1;
+    func_00197B98(a0);
+    func_00191FA8((a0 + 212), t1, a2);
+}
+
+int func_00197200();
+
+void func_001992B8();
+
+int func_00197480(char *a0, int a1) {
+    unsigned char c = func_00197200(a0, 1, a1) & 0xFF;
+    func_001992B8(a1);
+    return c;
+}
+__asm__(".set noreorder\nnop\n.set reorder");
 
 void func_001F19F8();
 int func_00196FF0();
@@ -2511,7 +2573,23 @@ void func_00198288(int arg0, void *arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001982C0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001983E8);
+extern unsigned int D_00309804;
+extern char D_003D3BA8[];
+int func_001983E8(int a0)
+{
+  unsigned int i;
+  int new_var;
+  new_var = a0 & 0xFF;
+  for (i = 0; i < D_00309804; i++)
+  {
+    if ((*((unsigned char *) (D_003D3BA8 + i))) == new_var)
+    {
+      return i;
+    }
+  }
+
+  return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00198430);
 
@@ -3103,10 +3181,7 @@ int func_0019A8F8(Self_0019A8F8 *self, int *arg) {
     return 1;
 }
 
-__asm__(".set noreorder
-nop
-nop
-.set reorder");
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 void func_00199AA8();
 
@@ -3198,11 +3273,29 @@ void func_0019F878(void *this, int flags) {
 }
 __asm__(".set noreorder\nnop\nnop\n.set reorder");
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019F8C8);
+float func_0019F8C8(float *a, float *b) {
+    return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+}
+__asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019F900);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019F908);
+void func_0019F908(char *a)
+{
+  *((int *) (a + 0x34)) = 0;
+  *((int *) a) = 0;
+  *((int *) (a + 8)) = 0;
+  *((int *) (a + 4)) = 0;
+  *((int *) (a + 0x10)) = 0;
+  *((long *) (a + 0x18)) = 0;
+  *((char *) (a + 0xc)) = 0;
+  *((char *) (a + 0xd)) = 0;
+  *((char *) (a + 0xe)) = 0;
+  *((int *) (a + 0x24)) = 0;
+  *((int *) (a + 0x28)) = 0;
+ do { *((int *) (a + 0x30)) = 0; } while (0);
+  *((int *) (a + 0x2c)) = 0;
+}
 
 void func_0019F940(void) {
 }

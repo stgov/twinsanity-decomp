@@ -1627,7 +1627,23 @@ int func_0011D4A0(int *p) {
     return 16;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D4B0);
+void func_00207C10();
+
+void func_0011D4B0(char *a0) {
+    char *p, *q;
+    p = a0 + 0x28;
+    if (p != 0) {
+        q = a0 + 0x2C;
+        while (p != q) q -= 2;
+    }
+    p = a0 + 0x20;
+    if (p != 0) {
+        q = a0 + 0x28;
+        while (p != q) q -= 2;
+    }
+    func_00207C10(a0);
+}
+__asm__(".set noreorder\nnop\n.set reorder");
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D530);
 
