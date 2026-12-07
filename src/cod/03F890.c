@@ -215,6 +215,8 @@ int func_0013FEF0(unsigned int a0) {
 }
 INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013FF58);
 
+INCLUDE_ASM("asm/nonmatchings/cod/03F890", func_0013FF60);
+
 s32 func_0013C758(s32 *);                       /* extern */
 
 s32 *func_0013FF70(s32 *arg0, s32 arg1) {
