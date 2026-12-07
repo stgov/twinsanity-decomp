@@ -84,49 +84,6 @@ flowchart TD
 | `tools/apply_batch.py <lote.json>` | Aplica candidatos en lote evitando `extern` duplicados y verifica `.o` + ROM | `uv run python tools/apply_batch.py lote.json` |
 | `tools/mark_done.sh <func>` | Marca la función como `matched` en `build/functions.db` | `tools/mark_done.sh func_001014B8` |
 | `tools/mark_stuck.sh <func> [nota]` | Marca como `stuck` con nota de lo probado | `tools/mark_stuck.sh func_001014D0 "residuo 4B"` |
-| `tools/permute_queue.py` | Cola compartida de permuter: encolar de día, worker de noche | ver abajo |
-
----
-
-## Cola nocturna de permuter (`tools/permute_queue.py`)
-
-El permuter es CPU puro y no necesita agente. En vez de correrlo dentro del ciclo de 5 intentos,
-**encola** y sigue con otra función. La cola vive en `claims.db` (tabla `permute_jobs`), la ven
-todos los clones, y guarda el borrador y el mejor resultado como texto.
-
-**De día (agentes), encolar en masa:**
-
-- Al rendirse con una función casi igualada: `tools/permute_queue.py add func_X borrador.c --note "residuo 2 regs"`
-  (además de `mark_stuck.sh`).
-- Una familia entera: genera los borradores (p. ej. con `tools/gen_family.py`) en un directorio y
-  `tools/permute_queue.py add-dir borradores/`.
-- Todas las stuck cercanas del registro: `tools/permute_queue.py add-stuck --max-score 100 [--drafts-dir DIR]`.
-  Sin borrador usa m2c, que a menudo no compila (queda `failed`); con borrador rinde mucho más.
-
-La cola se ordena por bytes × cercanía: una función de 600 B a score 20 va antes que una de 100 B
-a score 200. Encola solo lo que está cerca: el permuter no arregla tipos, structs ni inlines.
-
-**De noche (sin agente), un worker por máquina:**
-
-- Desde el host Windows: `powershell -ExecutionPolicy Bypass -File tools\permute_night.ps1 -KeepAwake`
-  (por defecto contenedor `twinsanity-w3-dev-1`, 7 procesos para 8 núcleos, hasta las 08:00, 45 min por trabajo).
-- Dentro de un contenedor: `tools/permute_queue.py work --jobs 7 --until 08:00`.
-- Corre una función por proceso (`-j 1` cada una): el paralelismo está entre funciones.
-- Para cuando la cola se vacía o llega `--until`. Si lo cortas (`docker stop`, Ctrl+C, apagón),
-  los trabajos vuelven a `queued` con su mejor resultado y el siguiente `work` sigue desde ahí.
-- Solo un worker a la vez (comparten núcleos); `--allow-concurrent` lo permite a propósito.
-- Para que avance de noche, Windows no debe suspenderse (`-KeepAwake` lo pide mientras trabaja)
-  y Docker Desktop debe estar abierto.
-
-**En la mañana (agentes), revisar:**
-
-1. `tools/permute_queue.py status`: en 0, mejoradas, sin avance, fallidas.
-2. `tools/permute_queue.py export borradores_ok/` escribe los score 0; prueba cada uno con
-   `tools/fn_try.py try`, aplica con `fn_try.py apply` y cierra el lote con `make verify`.
-3. `tools/permute_queue.py requeue --improved` vuelve a encolar las que mejoraron, desde su mejor
-   fuente; las demás pasan a revisión manual. `remove --finished` limpia lo ya revisado.
-
-El permuter nunca toca `src/` ni hace commits. Score 0 es una pista; la verdad es `make verify`.
 
 ---
 

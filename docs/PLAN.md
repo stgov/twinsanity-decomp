@@ -182,7 +182,8 @@ pendiente está en funciones de 256 B a 4 KB. El ciclo está en `docs/AGENT_LOOP
   sobreviven a `make clean` y se comparten entre clones. CA: `fn_db.py sync` lo importa.
 - [ ] 9.3 Selección priorizada por bytes × similitud (`fn_db.py next --by bytes`,
   `next_task.sh --auto`). CA: no propone stuck ni reclamadas.
-- [x] 9.4 Cola de permuter desatendida sobre las casi igualadas (`tools/permute_queue.py`).
+- [x] 9.4 ~~Cola de permuter desatendida~~: descartada (2026-12-07). En la práctica no rindió;
+  el permuter se usa solo a mano con `tools/permute_fn.py`.
 - [ ] 9.5 Hito: 20 % de bytes igualados.
 - [ ] 9.6 Desbloqueo: `.rodata` por archivo para funciones con jumptable (adelanta 8.1).
   CA: una función con `switch` igualada y `make verify` OK.
