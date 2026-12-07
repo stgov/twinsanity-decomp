@@ -18,6 +18,7 @@
   notas (`notes.py add`, nombre `AAAA-MM-DD-slug.md`). Las notas antiguas con número
   (`AAAA-MM-DD-NN-...`) se dejan como están para no romper enlaces.
 - `status.py`: resumen de progreso (`make status`, `docs/progress.json`).
+- `dashboard.py`: dashboard web en vivo (historial de `main`, ramas `agent/*`, reclamos); `python tools/dashboard.py`.
 - `doctor.py`: diagnóstico de entorno (`make doctor`).
 - `docker_cleanup.sh`: limpieza selectiva de recursos Docker de `twinsanity-*` (dry-run por defecto).
 

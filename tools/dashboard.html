@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Progreso Twinsanity</title>
+<style>
+:root {
+  --bg: #f4f4f2; --surface: #fcfcfb; --border: #e3e2de;
+  --text: #0b0b0b; --text-2: #52514e; --muted: #8a8984;
+  --series: #2a78d6; --series-soft: rgba(42,120,214,.10);
+  --grid: #ecebe7; --good: #0ca30c; --bad: #e34948; --warn: #c98500;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111110; --surface: #1a1a19; --border: #2c2c2a;
+    --text: #f0efec; --text-2: #c3c2b7; --muted: #8a8984;
+    --series: #3987e5; --series-soft: rgba(57,135,229,.14);
+    --grid: #262624; --good: #0ca30c; --bad: #e66767; --warn: #eda100;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111110; --surface: #1a1a19; --border: #2c2c2a;
+  --text: #f0efec; --text-2: #c3c2b7; --muted: #8a8984;
+  --series: #3987e5; --series-soft: rgba(57,135,229,.14);
+  --grid: #262624; --good: #0ca30c; --bad: #e66767; --warn: #eda100;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text);
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+header { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 20px; }
+h1 { font-size: 20px; margin: 0; font-weight: 650; letter-spacing: -.01em; }
+h1 small { color: var(--text-2); font-weight: 450; font-size: 14px; margin-left: 6px; }
+h2 { font-size: 13px; font-weight: 600; color: var(--text-2); margin: 0 0 12px; text-transform: uppercase; letter-spacing: .04em; }
+.live { color: var(--text-2); font-size: 13px; display: flex; align-items: center; gap: 8px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--good); box-shadow: 0 0 0 3px rgba(12,163,12,.18); }
+.dot.off { background: var(--bad); box-shadow: 0 0 0 3px rgba(227,73,72,.18); }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+.kpis { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 12px; margin-bottom: 12px; }
+.kpi .label { color: var(--text-2); font-size: 12.5px; }
+.kpi .value { font-size: 28px; font-weight: 650; letter-spacing: -.02em; font-variant-numeric: tabular-nums; margin-top: 2px; }
+.kpi.hero .value { font-size: 40px; }
+.kpi .sub { color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.bar { height: 6px; background: var(--grid); border-radius: 3px; margin-top: 10px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--series); border-radius: 3px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+#chart { position: relative; }
+#chart svg { display: block; width: 100%; height: 280px; overflow: visible; }
+.tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 8px 10px; font-size: 12.5px; box-shadow: 0 4px 16px rgba(0,0,0,.12);
+  max-width: 300px; display: none; z-index: 2; }
+.tip b { font-variant-numeric: tabular-nums; }
+.tip .s { color: var(--text-2); margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 500; font-size: 12px; padding: 0 8px 6px 0; border-bottom: 1px solid var(--border); }
+td { padding: 7px 8px 7px 0; border-bottom: 1px solid var(--grid); vertical-align: top; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+.mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: 12px; }
+.muted { color: var(--muted); }
+.subj { color: var(--text-2); }
+.pill { display: inline-block; font-size: 11px; padding: 1px 6px; border-radius: 999px; border: 1px solid var(--border); color: var(--text-2); margin-right: 4px; white-space: nowrap; }
+.pill.main { border-color: var(--series); color: var(--series); }
+.empty { color: var(--muted); font-size: 13px; padding: 6px 0; }
+.ok { color: var(--good); font-weight: 600; }
+.fail { color: var(--bad); font-weight: 600; }
+.new { animation: flash 2.5s ease-out; }
+@keyframes flash { from { background: var(--series-soft); } to { background: transparent; } }
+.phase { display: grid; grid-template-columns: 1fr 56px; gap: 4px 10px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+.phase .bar { grid-column: 1 / -1; margin-top: 0; height: 4px; }
+.phase .n { text-align: right; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.scroll { max-height: 380px; overflow: auto; }
+@media (max-width: 860px) {
+  .kpis { grid-template-columns: 1fr 1fr; }
+  .grid2 { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) { .kpis { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Crash Twinsanity <small>SLUS_209.09 · decompilación</small></h1>
+    <div class="live"><span class="dot" id="dot"></span><span id="status">conectando…</span></div>
+  </header>
+
+  <section class="kpis">
+    <div class="card kpi hero">
+      <div class="label">Bytes de .text igualados (main)</div>
+      <div class="value" id="k-pct">—</div>
+      <div class="sub" id="k-bytes">—</div>
+      <div class="bar"><span id="k-bar" style="width:0"></span></div>
+    </div>
+    <div class="card kpi">
+      <div class="label">Funciones igualadas</div>
+      <div class="value" id="k-fn">—</div>
+      <div class="sub" id="k-fn-sub">—</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">Avance en main, últimos 7 días</div>
+      <div class="value" id="k-week">—</div>
+      <div class="sub" id="k-week-sub">—</div>
+    </div>
+    <div class="card kpi">
+      <div class="label">En ramas sin promover</div>
+      <div class="value" id="k-flight">—</div>
+      <div class="sub" id="k-flight-sub">—</div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>% de bytes igualados en main</h2>
+    <div id="chart"><svg id="svg" role="img" aria-label="Porcentaje de bytes igualados en el tiempo"></svg><div class="tip" id="tip"></div></div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Ramas en curso</h2>
+      <div id="branches"></div>
+    </div>
+    <div class="card">
+      <h2>Reclamos activos</h2>
+      <div id="claims"></div>
+    </div>
+  </section>
+
+  <section class="grid2">
+    <div class="card">
+      <h2>Commits recientes</h2>
+      <div class="scroll" id="recent"></div>
+    </div>
+    <div class="card">
+      <h2>Plan</h2>
+      <div id="plan"></div>
+      <div class="muted" style="margin-top:10px;font-size:12.5px">Build verify en main: <span id="verify">—</span></div>
+    </div>
+  </section>
+</main>
+
+<script>
+const POLL_MS = 10000;
+const $ = (id) => document.getElementById(id);
+const fmt = (n) => n == null ? "—" : n.toLocaleString("es-CL");
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const rel = (iso) => {
+  const s = (Date.now() - new Date(iso)) / 1000;
+  if (s < 60) return "hace segundos";
+  if (s < 3600) return `hace ${Math.round(s / 60)} min`;
+  if (s < 86400) return `hace ${Math.round(s / 3600)} h`;
+  return `hace ${Math.round(s / 86400)} d`;
+};
+let lastHead = null, seen = new Set(), data = null;
+
+function kpis(d) {
+  const dec = d.current.decompilation || {};
+  $("k-pct").textContent = (dec.matched_bytes_percent ?? 0).toFixed(2) + " %";
+  $("k-bytes").textContent = `${fmt(dec.matched_bytes)} de ${fmt(dec.text_total_bytes)} B`;
+  $("k-bar").style.width = Math.min(100, dec.matched_bytes_percent || 0) + "%";
+  $("k-fn").textContent = fmt(dec.matched_functions);
+  $("k-fn-sub").textContent = `de ${fmt(dec.total_functions)} · ${(dec.matched_functions_percent ?? 0).toFixed(1)} %`;
+
+  const h = d.history, last = h[h.length - 1];
+  const cutoff = Date.now() - 7 * 86400e3;
+  const base = [...h].reverse().find((p) => new Date(p.date) < cutoff) || h[0];
+  if (last && base) {
+    const db = last.matched_bytes - base.matched_bytes, df = last.matched_functions - base.matched_functions;
+    $("k-week").textContent = "+" + fmt(db) + " B";
+    $("k-week-sub").textContent = `+${fmt(df)} funciones · +${(last.bytes_pct - base.bytes_pct).toFixed(2)} pp`;
+  }
+  const fl = d.branches.reduce((a, b) => a + b.declared_bytes, 0);
+  $("k-flight").textContent = "+" + fmt(fl) + " B";
+  $("k-flight-sub").textContent = `${d.branches.length} rama(s) activa(s), según “(+N B)” en commits`;
+  const v = d.current.build_verify;
+  $("verify").innerHTML = v === "OK" ? '<span class="ok">✓ OK</span>' : `<span class="fail">✕ ${esc(v || "?")}</span>`;
+}
+
+function chart(d) {
+  const svg = $("svg"), tip = $("tip"), pts = d.history;
+  const W = svg.clientWidth || 800, H = 280, m = { l: 44, r: 12, t: 12, b: 26 };
+  if (!pts.length) { svg.innerHTML = ""; return; }
+  const xs = pts.map((p) => +new Date(p.date)), ys = pts.map((p) => p.bytes_pct);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
+  const yMax = Math.max(1, Math.ceil(Math.max(...ys) / 2) * 2 + 2);
+  const X = (t) => m.l + (x1 === x0 ? 0.5 : (t - x0) / (x1 - x0)) * (W - m.l - m.r);
+  const Y = (v) => m.t + (1 - v / yMax) * (H - m.t - m.b);
+  let g = "";
+  const step = yMax <= 6 ? 1 : yMax <= 14 ? 2 : 5;
+  for (let v = 0; v <= yMax; v += step) {
+    g += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--grid)"/>`;
+    g += `<text x="${m.l - 8}" y="${Y(v) + 4}" text-anchor="end" font-size="11" fill="var(--muted)">${v}%</text>`;
+  }
+  const days = (x1 - x0) / 86400e3, ticks = 6;
+  for (let i = 0; i <= ticks; i++) {
+    const t = x0 + (x1 - x0) * i / ticks;
+    const lab = new Date(t).toLocaleDateString("es-CL", days > 2 ? { day: "numeric", month: "short" } : { hour: "2-digit", minute: "2-digit" });
+    g += `<text x="${X(t)}" y="${H - 6}" text-anchor="${i === 0 ? "start" : i === ticks ? "end" : "middle"}" font-size="11" fill="var(--muted)">${lab}</text>`;
+  }
+  // línea escalonada: el % solo cambia cuando se promueve un commit
+  let path = `M${X(xs[0])},${Y(ys[0])}`;
+  for (let i = 1; i < pts.length; i++) path += `H${X(xs[i])}V${Y(ys[i])}`;
+  const area = path + `V${Y(0)}H${X(xs[0])}Z`;
+  const last = pts.length - 1;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = g +
+    `<path d="${area}" fill="var(--series-soft)"/>` +
+    `<path d="${path}" fill="none" stroke="var(--series)" stroke-width="2" stroke-linejoin="round"/>` +
+    `<circle cx="${X(xs[last])}" cy="${Y(ys[last])}" r="4.5" fill="var(--series)" stroke="var(--surface)" stroke-width="2"/>` +
+    `<text x="${X(xs[last]) - 8}" y="${Y(ys[last]) - 10}" text-anchor="end" font-size="12" font-weight="600" fill="var(--text)">${ys[last].toFixed(2)}%</text>` +
+    `<line id="cross" y1="${m.t}" y2="${H - m.b}" stroke="var(--muted)" stroke-dasharray="3 3" visibility="hidden"/>` +
+    `<circle id="hov" r="5" fill="var(--series)" stroke="var(--surface)" stroke-width="2" visibility="hidden"/>` +
+    `<rect x="${m.l}" y="0" width="${W - m.l - m.r}" height="${H}" fill="transparent" id="hit"/>`;
+  const hit = svg.querySelector("#hit"), cross = svg.querySelector("#cross"), hov = svg.querySelector("#hov");
+  hit.addEventListener("mousemove", (e) => {
+    const r = svg.getBoundingClientRect(), mx = (e.clientX - r.left) * (W / r.width);
+    let i = 0, best = Infinity;
+    xs.forEach((t, k) => { const dd = Math.abs(X(t) - mx); if (dd < best) { best = dd; i = k; } });
+    const p = pts[i], cx = X(xs[i]), cy = Y(ys[i]);
+    cross.setAttribute("x1", cx); cross.setAttribute("x2", cx); cross.setAttribute("visibility", "visible");
+    hov.setAttribute("cx", cx); hov.setAttribute("cy", cy); hov.setAttribute("visibility", "visible");
+    const prev = pts[i - 1];
+    const delta = prev ? ` <span class="muted">(+${fmt(p.matched_bytes - prev.matched_bytes)} B)</span>` : "";
+    tip.innerHTML = `<b>${p.bytes_pct.toFixed(3)} %</b> · ${fmt(p.matched_bytes)} B${delta}<br>` +
+      `<span class="muted">${fmt(p.matched_functions)} funciones · ${new Date(p.date).toLocaleString("es-CL")}</span>` +
+      `<div class="s"><span class="mono">${p.sha}</span> ${esc(p.subject)}</div>`;
+    tip.style.display = "block";
+    const px = cx * (r.width / W), tw = tip.offsetWidth;
+    tip.style.left = Math.min(Math.max(0, px + 12), r.width - tw) + "px";
+    tip.style.top = Math.max(0, cy * (r.height / H) - 70) + "px";
+  });
+  hit.addEventListener("mouseleave", () => { tip.style.display = "none"; cross.setAttribute("visibility", "hidden"); hov.setAttribute("visibility", "hidden"); });
+}
+
+function tables(d) {
+  $("branches").innerHTML = d.branches.length
+    ? `<table><tr><th>Rama</th><th class="num">Commits</th><th class="num">+B</th><th class="num">Último</th></tr>` +
+      d.branches.map((b) => `<tr><td><span class="mono">${esc(b.slug)}</span><div class="subj">${esc(b.last_subject)}</div></td>` +
+        `<td class="num">${b.commits}</td><td class="num">${b.declared_bytes ? fmt(b.declared_bytes) : "—"}</td><td class="num muted">${rel(b.date)}</td></tr>`).join("") + "</table>"
+    : `<div class="empty">Ninguna rama agent/* activa en los últimos 3 días sin promover.</div>`;
+
+  $("claims").innerHTML = d.claims == null
+    ? `<div class="empty">No se encontró ../git-auxiliares/claims.db.</div>`
+    : d.claims.length
+      ? `<table><tr><th>Objetivo</th><th>Dueño</th><th class="num">Vence</th></tr>` +
+        d.claims.map((c) => `<tr><td><span class="mono">${esc(c.target)}</span><div class="subj">${esc(c.note)}</div></td>` +
+          `<td class="mono">${esc(c.owner.replace(/^agent\//, ""))}</td><td class="num muted">${new Date(c.expires_at).toLocaleTimeString("es-CL", { hour: "2-digit", minute: "2-digit" })}</td></tr>`).join("") + "</table>"
+      : `<div class="empty">Sin reclamos vigentes.</div>`;
+
+  const first = seen.size === 0;
+  $("recent").innerHTML = `<table>` + d.recent.map((c) => {
+    const names = new Set(c.refs.split(", ").filter(Boolean).filter((r) => !r.startsWith("tag:") && !r.includes("HEAD"))
+      .map((r) => r.replace(/^agent\/agent\//, "").replace(/^agent\//, "")));
+    const pills = [...names].map((r) => `<span class="pill${r === d.main_ref ? " main" : ""}">${esc(r)}</span>`).join("");
+    const isNew = !first && !seen.has(c.sha);
+    return `<tr class="${isNew ? "new" : ""}"><td class="mono muted">${c.sha}</td><td>${pills}<span class="subj">${esc(c.subject)}</span></td>` +
+      `<td class="num muted">${rel(c.date)}</td></tr>`;
+  }).join("") + `</table>`;
+  d.recent.forEach((c) => seen.add(c.sha));
+
+  const plan = d.current.plan;
+  $("plan").innerHTML = plan ? plan.phases.map((p) => {
+    const pct = p.total ? p.completed / p.total * 100 : 0;
+    return `<div class="phase"><span>${esc(p.name.replace(/^Fase \d+ — /, (s) => s))}</span><span class="n">${p.completed}/${p.total}</span>` +
+      `<div class="bar"><span style="width:${pct}%"></span></div></div>`;
+  }).join("") : `<div class="empty">Sin datos de plan.</div>`;
+}
+
+async function poll() {
+  try {
+    const r = await fetch("/api/data", { cache: "no-store" });
+    data = await r.json();
+    kpis(data); chart(data); tables(data);
+    const head = data.main_head.split("\t")[0];
+    if (lastHead && head !== lastHead) document.title = "● Progreso Twinsanity";
+    lastHead = head;
+    $("dot").classList.remove("off");
+    $("status").textContent = `en vivo · main ${head} · actualizado ${new Date().toLocaleTimeString("es-CL")}`;
+  } catch (e) {
+    $("dot").classList.add("off");
+    $("status").textContent = "sin conexión con tools/dashboard.py";
+  }
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { document.title = "Progreso Twinsanity"; poll(); } });
+window.addEventListener("resize", () => data && chart(data));
+poll();
+setInterval(poll, POLL_MS);
+</script>
+</body>
+</html>

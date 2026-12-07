@@ -1,4 +1,4 @@
-.PHONY: setup split lint fmt hooks test check info build verify nonmatching status doctor clean help
+.PHONY: setup split lint fmt hooks test check info build verify nonmatching status dashboard doctor clean help
 YAML := config/SLUS_209.09.yaml
 
 setup:
@@ -45,6 +45,9 @@ nonmatching:
 status:
 	uv run python tools/status.py
 
+dashboard:
+	python3 tools/dashboard.py --host 0.0.0.0
+
 doctor:
 	uv run python tools/doctor.py
 
@@ -59,5 +62,6 @@ help:
 	@echo "  verify  - verifica SHA1 del ROM"
 	@echo "  check   - ruff lint/format + pre-commit + pytest"
 	@echo "  status  - resumen de progreso y docs/progress.json"
+	@echo "  dashboard - progreso en vivo en http://localhost:8765"
 	@echo "  info    - inspecciona el ELF original"
 	@echo "Ver índice completo de scripts en tools/README.md"
