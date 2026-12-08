@@ -3983,7 +3983,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00200358);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00200360);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00200370);
+typedef struct { char pad[64]; } Buf_370;
+
+void func_0018E788(Buf_370 *);
+
+
+
+int func_00200370(int a0, int a1, void *a2, int a3) {
+    char b0[sizeof(Buf_370)];
+    char rbuf[sizeof(Buf_370)];
+    func_0018E788((Buf_370 *)b0);
+    func_0018E5A0(a3, (Buf_370 *)b0, rbuf);
+    return func_001FC0B0(a0, a2, rbuf) & 0xFF;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_002003E0);
 
@@ -4287,7 +4299,48 @@ INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00202560);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00202748);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_00202908);
+void func_00202AC0();
+int func_002051D8();
+int func_00204EF8();
+
+struct S202908 {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+    s32 f14;
+};
+
+void func_00202908(void *arg0_raw) {
+    struct S202908 *arg0 = (struct S202908 *)arg0_raw;
+    int temp_3;
+    void *temp_4;
+    void *temp_5;
+    void *temp_5_2;
+    (*(int *)((char *)(arg0->f4) + 0)) = (*(int *)((char *)(arg0->f0) + 0));
+    temp_4 = (void *)arg0->f4;
+    (*(int *)((char *)(temp_4) + 0x1C)) = (((*(int *)((char *)(temp_4) + 0x1C)) & ~0xF) | 2);
+    temp_5 = (void *)arg0->f4;
+    (*(void **)((char *)(arg0->f14) + ((*(int *)((char *)(temp_5) + 0)) << 2) + 0x58)) = temp_5;
+    (*(int *)((char *)(arg0->f0) + 0)) = -2;
+    temp_5_2 = (void *)arg0->f0;
+    temp_3 = (*(int *)((char *)(temp_5_2) + 0x1C));
+    if ((temp_3 >> 0x11) & 1) {
+        func_002051D8(arg0->f14, temp_5_2, 5, 0);
+        arg0->f10 = 0;
+    } else {
+        (*(int *)((char *)(temp_5_2) + 0x1C)) = (((*(int *)((char *)(temp_5_2) + 0x1C)) & ~0xF) | 1);
+        func_00204EF8(arg0->f14, (void *)arg0->f0);
+        func_00202AC0(arg0->f14, (void *)arg0->f0);
+        arg0->f10 = 0;
+    }
+    arg0->f0 = 0;
+    arg0->f4 = 0;
+    arg0->f8 = 0;
+    __asm__ volatile ("");
+    arg0->fC = 0;
+}
 
 typedef struct { int pad0; char *data; } Buf_9d8;
 typedef struct {
@@ -4299,7 +4352,6 @@ typedef struct {
 } Copy_9d8;
 extern int D_00309CF4;
 extern int func_00202748(Copy_9d8 *);
-extern void func_00202908(Copy_9d8 *);
 extern void *memcpy(void *, const void *, unsigned int) __asm__("func_002C6CE0");
 
 static __inline__ unsigned char more_9d8(Copy_9d8 *self) {

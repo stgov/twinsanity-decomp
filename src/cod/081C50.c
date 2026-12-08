@@ -2317,7 +2317,30 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00194C18);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00194C70);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00194CC0);
+int func_00193518();
+int func_001926A0();
+
+struct S194CC0 {
+    int arr[16];
+    u32 count : 5;
+};
+
+void func_00194CC0(struct S194CC0 *arg0, int arg1, int arg2) {
+    int temp_4;
+    u32 i;
+
+    if (arg2 != 0) {
+        func_00193518(arg0->arr[arg1]);
+    }
+    temp_4 = arg0->arr[arg1];
+    if (temp_4 != 0) {
+        func_001926A0(temp_4, 3);
+    }
+    for (i = arg1 + 1; i < arg0->count; i++) {
+        arg0->arr[i - 1] = arg0->arr[i];
+    }
+    arg0->count--;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00194D80);
 

@@ -1949,7 +1949,56 @@ INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00167590);
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00167850);
 
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00167A40);
+void *func_00181560();
+int memset(void *, int, int);
+s32 func_00167D38(void *, s32, s32);
+int func_0017A0F8();
+void *func_0017A638();
+
+void *func_00167A40(void *arg0) {
+    s32 *var_2;
+    s32 var_5;
+    s32 var_6;
+    void *temp_2;
+    void *temp_3;
+    void *temp_4;
+    void *var_4;
+
+    temp_2 = (char *)arg0 + 0x10;
+    temp_3 = (char *)arg0 + 0x1C;
+    temp_4 = (char *)arg0 + 0x28;
+    (*(s32 *)((char *)(arg0) + (0x10))) = 0;
+    var_6 = 0xF;
+    (*(s32 *)((char *)(temp_2) + (4))) = 0;
+    var_4 = (char *)arg0 + 0x34;
+    (*(s32 *)((char *)(temp_2) + (8))) = 0;
+    (*(s32 *)((char *)(arg0) + (0x1C))) = 0;
+    (*(s32 *)((char *)(temp_3) + (4))) = 0;
+    (*(s32 *)((char *)(temp_3) + (8))) = 0;
+    (*(s32 *)((char *)(arg0) + (0x28))) = 0;
+    (*(s32 *)((char *)(temp_4) + (4))) = 0;
+    (*(s32 *)((char *)(temp_4) + (8))) = 0;
+    do {
+        var_6 -= 1;
+        func_0017A0F8(var_4);
+        var_4 = (char *)var_4 + 4;
+    } while (var_6 != -1);
+    var_2 = (s32 *)((char *)arg0 + 0x80);
+    var_5 = 5;
+    do {
+        *var_2 = 0;
+        var_5 -= 1;
+        var_2 += 1;
+    } while (var_5 != -1);
+    memset(arg0, 0, 8);
+    (*(s32 *)((char *)(arg0) + (0xC))) = 0;
+    (*(s32 *)((char *)(arg0) + (8))) = 0;
+    (*(void **)((char *)(arg0) + (0x98))) = func_0017A638(func_00181560(0x80));
+    (*(void **)((char *)(arg0) + (0x9C))) = func_0017A638(func_00181560(0x80));
+    (*(void **)((char *)(arg0) + (0xA0))) = func_0017A638(func_00181560(0x80));
+    func_00167D38(arg0, 0, 0);
+    return arg0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_00167B60);
 

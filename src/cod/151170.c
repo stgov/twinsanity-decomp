@@ -3247,7 +3247,31 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025E360);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025E478);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025E780);
+typedef struct { short delta; short pad; void (*fn)(void *, int); } VE_25E780;
+
+void func_0025E780(char *self, int flags) {
+    char *p;
+    VE_25E780 *v;
+    if (*(unsigned char *)(self + 0x56) != 0) {
+        p = *(char **)(self + 0x4C);
+        if (p != 0) {
+            v = *(VE_25E780 **)(p + 0x20);
+            v[1].fn(p + v[1].delta, 3);
+        }
+    }
+    if (*(void **)(self + 0x3C) != 0) {
+        func_001815F0(*(void **)(self + 0x3C));
+    }
+    if (*(void **)(self + 0x2C) != 0) {
+        func_001815F0(*(void **)(self + 0x2C));
+    }
+    if (*(void **)(self + 0x1C) != 0) {
+        func_001815F0(*(void **)(self + 0x1C));
+    }
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_0025E828);
 

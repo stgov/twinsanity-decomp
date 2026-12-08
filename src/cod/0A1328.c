@@ -4711,7 +4711,42 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C1330);
 
 int *func_001C13F0(int *a) { a[0] = 0; a[1] = 0; a[2] = 0; a[3] = 0; *(char *)(a + 4) = 0; return a; }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C1410);
+void func_001C1410(void *arg0, int arg1) {
+    int temp_2;
+    int var_16;
+    void *temp_4;
+    void *temp_4_2;
+    void *temp_4_3;
+    void *temp_4_4;
+
+    temp_4 = (*(void **)((char *)(arg0) + (0xC)));
+    if (temp_4 != 0) {
+        func_001815F0(temp_4);
+    }
+    var_16 = 0;
+    if ((*(unsigned char *)((char *)(arg0) + (0x10))) != 0) {
+        do {
+            temp_2 = var_16 + 1;
+            func_00181590((*(void **)((char *)((*(void **)((char *)(arg0) + (0)))) + ((var_16 * 4)))));
+            var_16 = temp_2;
+        } while (var_16 < (int) (*(unsigned char *)((char *)(arg0) + (0x10))));
+    }
+    temp_4_2 = (*(void **)((char *)(arg0) + (0)));
+    if (temp_4_2 != 0) {
+        func_001815F0(temp_4_2);
+    }
+    temp_4_3 = (*(void **)((char *)(arg0) + (4)));
+    if (temp_4_3 != 0) {
+        func_001815F0(temp_4_3);
+    }
+    temp_4_4 = (*(void **)((char *)(arg0) + (8)));
+    if (temp_4_4 != 0) {
+        func_001815F0(temp_4_4);
+    }
+    if (arg1 & 1) {
+        func_00181590(arg0);
+    }
+}
 
 struct H_001C14D8 {
     unsigned short a;

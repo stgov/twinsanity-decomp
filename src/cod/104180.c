@@ -1000,7 +1000,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00208E58);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00208ED0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00208F80);
+
+typedef struct { short delta; short pad; void (*fn)(void *, void *); } VE_208F80;
+
+int func_00181560();
+
+void func_00209098();
+
+void func_00208F80(char *self, char *arr) {
+    unsigned int i;
+    ((VE_208F80 *)(*(char **)(arr + 0) + 0x88))->fn((char *)arr + *(short *)(*(char **)(arr + 0) + 0x88), self + 8);
+    *(unsigned int *)(self + 8) &= ~0x1000000U;
+    ((VE_208F80 *)(*(char **)(arr + 0) + 0x88))->fn((char *)arr + *(short *)(*(char **)(arr + 0) + 0x88), self + 0x1C);
+    for (i = 0; i < (unsigned char)self[0x1C]; i++) {
+        int obj = func_00181560(8);
+        func_00209098(obj, arr);
+        *(int *)(self + 0x20 + i * 4) = obj;
+    }
+}
 
 void func_00209048(int *arg0, int arg1) {
     int temp_4;
@@ -1032,7 +1049,11 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209110);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209140);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209148);
+int *func_00209148(int *arg0, float fparg0)
+{
+  *arg0 = (int) ((unsigned int) ((*(int *) (&fparg0)) & 0xFFFFFFF8) | 4);
+  return arg0;
+}
 
 int *func_00209170(int *a, int b) {
     *a = b << 3;
@@ -1704,7 +1725,22 @@ void func_0020F110(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020F138);
+void func_0020F138(void *arg0) {
+    void *temp_17;
+    void *temp_2;
+    temp_17 = arg0 + 0x20;
+    (*(int *)((char *)(arg0) + (0x40))) = 0;
+    (*(int *)((char *)(arg0) + (0x44))) = 0;
+    (*(int *)((char *)(arg0) + (0x48))) = 0;
+    (*(long *)((char *)(arg0) + (0x58))) = (long) (((*(long *)((char *)(arg0) + (0x58))) & ~0x3C) | 4);
+    func_0011C098(temp_17, &D_003234D0);
+    temp_2 = arg0 + 0x30;
+    (*(float *)((char *)(temp_17) + (0xC))) = 1.0f;
+    (*(int *)((char *)(temp_2) + (0xC))) = 0;
+    (*(int *)((char *)(temp_2) + (8))) = 0;
+    (*(int *)((char *)(temp_2) + (4))) = 0;
+    (*(int *)((char *)(arg0) + (0x30))) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020F1B8);
 
@@ -2808,7 +2844,55 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021D120);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021D2B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021D3F8);
+typedef struct { short delta; short pad; void *(*fn)(void *); } VE_21D3F8;
+
+
+s8 func_001CC360(s32);
+
+void func_0021D3F8(u8 *arg0) {
+    struct Iter_21D3F8 { void *vt; char pad[0xC]; } sp;
+    u16 temp_3;
+    void *temp_2;
+
+    func_00208008(&sp);
+    func_00208068(&sp);
+    while (func_00208088(&sp) == 0) {
+        temp_2 = (*(void *(**)(void *))((char *)sp.vt + 0x24))((char *)&sp + *(s16 *)((char *)sp.vt + 0x20));
+        temp_3 = (*(u16 *)(temp_2));
+        switch (temp_3) {
+        case 0x122:
+            {
+                s32 v = *(s32 *)((char *)temp_2 + 4);
+                __asm__ volatile ("");
+                *(u8 *)(arg0 + 0xC) = v;
+            }
+            break;
+        case 0x126:
+            *(u8 *)(arg0 + 0xE) = *(volatile s32 *)((char *)temp_2 + 4);
+            break;
+        case 0x127:
+            *(u8 *)(arg0 + 0xF) = *(volatile s32 *)((char *)temp_2 + 4);
+            break;
+        case 0xCD:
+            func_00207EF0(temp_2, arg0 + 0x10);
+            break;
+        case 0x29:
+            func_00207EF0(temp_2, arg0 + 0x14);
+            break;
+        case 0x2A:
+            func_00207EF0(temp_2, arg0 + 0x18);
+            break;
+        case 0x2B:
+            func_00207EF0(temp_2, arg0 + 0x1C);
+            break;
+        case 0xFFFF:
+            *(u8 *)(arg0 + 0xD) = func_001CC360(*(s32 *)((char *)temp_2 + 4));
+            break;
+        }
+        func_002080A0(&sp);
+    }
+    (&sp)->vt = (void *)D_002EFF00;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021D568);
 
@@ -3477,7 +3561,35 @@ while (func_00208088(&sp) == 0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220C58);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00220D48);
+void func_00220D48(void *arg0) {
+    struct Iter_func_00220D48 { void *vt; char pad[0xC]; } sp;
+    f32 temp_f0;
+    u16 temp_a0;
+    void *temp_2;
+
+    func_00208008(&sp);
+    func_00208068((int *)&sp);
+    while (func_00208088((char *)&sp) == 0) {
+        temp_2 = (*(void *(**)(void *))((char *)sp.vt + 0x24))((char *)&sp + *(s16 *)((char *)sp.vt + 0x20));
+        temp_a0 = *(u16 *)temp_2;
+        if (temp_a0 != 0x59) {
+            if (temp_a0 == 0x11A) {
+                *(s32 *)((u8 *)arg0 + 0xC) = *(s32 *)((u8 *)temp_2 + 4);
+            }
+        } else {
+            temp_f0 = *(f32 *)((u8 *)temp_2 + 4);
+            *(f32 *)((u8 *)arg0 + 0x10) = temp_f0;
+            if (*(f32 *)((u8 *)arg0 + 0x10) > 1.0f) {
+                *(f32 *)((u8 *)arg0 + 0x10) = -1.0f;
+            }
+            if (*(f32 *)((u8 *)arg0 + 0x10) < 0.01f) {
+                *(f32 *)((u8 *)arg0 + 0x10) = 0.01f;
+            }
+        }
+        func_002080A0((int *)&sp);
+    }
+    (&sp)->vt = (void *)D_002EFF00;
+}
 
 extern struct { int v; int pad[3]; } Mgr_220E38 __asm__("D_0030973C") __attribute__((section(".sbss")));
 extern int Find_220E38(void *) __asm__("func_0023C0E0");

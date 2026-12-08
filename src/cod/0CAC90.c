@@ -2141,7 +2141,14 @@ void func_001D9598(int *p) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D95A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001D95B0);
+int func_001D95B0(char *self, int flag) {
+    int res = *(int *)(self + 0x5C);
+    if (flag == 0) {
+        return res;
+    }
+    __asm__ volatile ("");
+    return res + 2;
+}
 
 
 void func_001D95C8(char *arg0, int arg1) {
