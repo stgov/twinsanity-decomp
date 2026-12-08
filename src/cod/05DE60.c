@@ -180,7 +180,18 @@ void func_0015E538(int a0) {
     func_0027D6F8(a0 + 0x80, a0 + 0xF0, a0 + 0x100);
     func_0027D6F8(a0 + 0xB0, a0 + 0x300, a0 + 0x310);
 }
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E5A0);
+void func_00141D98();
+
+int *func_0015E5A0(int *a0) {
+    int *r2;
+    func_00141D98(a0 + 8);
+    *a0 = 0;
+    r2 = a0;
+    *(unsigned long *)a0 |= 1UL;
+    *(unsigned long *)a0 |= 2UL;
+    *(unsigned long *)a0 |= 32UL;
+    return r2;
+}
 
 void func_0015E5F0(char *self, int flags) {
     char *p = self + 0x20;

@@ -19,7 +19,29 @@ void func_0027C5A0(u8 *arg0, void **arg1) {
     VCALL1(arg1, 0xB8, arg0 + 8);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027C618);
+static inline unsigned char get_b0_func_0027C618(unsigned int flags) {
+    return flags & 1;
+}
+
+void func_0027C618(int a0, int a1) {
+    int p;
+    int vt;
+    int p2;
+    int vt2;
+    p = *(int *)(a0 + 8);
+    if (p != 0) {
+        vt = *(int *)(p + 0xC);
+        (*(void (**)(int, int))(vt + 0xC))((p + *(short *)(vt + 8)), 3);
+    }
+    p2 = *(int *)(a0 + 0xC);
+    if (p2 != 0) {
+        vt2 = *(int *)(p2 + 0xC);
+        (*(void (**)(int, int))(vt2 + 0xC))((p2 + *(short *)(vt2 + 8)), 3);
+    }
+    if (get_b0_func_0027C618((unsigned int)a1)) {
+        func_00181590(a0);
+    }
+}
 
 void func_0027C698(void) {
 }
@@ -1201,7 +1223,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00291050);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00291058);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00291068);
+void func_0018E4B8();
+
+int func_002880F8();
+
+void func_00291068(int a0, int a1) {
+    int sp;
+    func_0018E4B8((*(int *)((char *)(a0) + 176) + 176), a1, &sp);
+    func_002880F8(a0, a1, &sp);
+    __asm__ volatile ("");
+}
 
 void func_002910B8(void *arg0, float fparg0) {
     void *temp_3;
@@ -1309,7 +1340,20 @@ void func_002913E8(char *arg0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00291460);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_002914B0);
+void func_0018E808();
+
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) Q_2914B0;
+
+void func_002914B0(char *self, Q_2914B0 *q) {
+    char *src = self + 0xB0;
+    char *dst = self + 0xF0;
+    *(Q_2914B0 *)(self + 0xE0) = *q;
+    *(Q_2914B0 *)(self + 0xF0) = *(Q_2914B0 *)(self + 0xB0);
+    *(Q_2914B0 *)(dst + 0x10) = *(Q_2914B0 *)(src + 0x10);
+    *(Q_2914B0 *)(dst + 0x20) = *(Q_2914B0 *)(src + 0x20);
+    *(Q_2914B0 *)(dst + 0x30) = *(Q_2914B0 *)(src + 0x30);
+    func_0018E808(dst);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00291500);
 
@@ -1875,7 +1919,18 @@ void func_002987B8(int a0, int a1, int a2) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00298808);
+static inline unsigned long check_func_00298808(void *p) {
+    return *(unsigned long *)((char *)p + 0x24);
+}
+
+void func_00298808(char *self, int a1) {
+    char *res = func_00192118(a1 + 0xD4, 3);
+    char *p;
+    if (res != 0 && (p = *(char **)(res + 0x24)) != 0) {
+        char *vt = *(char **)self;
+        ((void (*)(char *, char *))(*(int *)(vt + 0x14)))(self + *(short *)(vt + 0x10), p);
+    }
+}
 
 void *func_00192118(int, int);
 

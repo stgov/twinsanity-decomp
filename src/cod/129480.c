@@ -923,7 +923,26 @@ float Cond94_HeadTrackingFlag25_Check(int a0, void *a1)
   return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", Cond95_HeadTrackingFlag26_Check);
+inline static char get_b_cond95(void *p) {
+    unsigned long x = *((unsigned long *) (p + 0xA0));
+    return (x & 0x44000000) == 0x44000000;
+}
+
+float Cond95_HeadTrackingFlag26_Check(int a0, void *a1) {
+    float var_f0;
+    void *vt = *((void **) (((char *) a1) + 0x14));
+    if ((*((int (**)(void *)) (((char *) vt) + 0x7C)))(((char *) a1) + (*((short *) (((char *) vt) + 0x78)))) != 0) {
+        void *p = *((void **) (((char *) a1) + 0x10C));
+        if (p != 0) {
+            var_f0 = 0.0f;
+            if (get_b_cond95(p)) {
+                var_f0 = 1.0f;
+            }
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
 inline static char get_b_cond96(void *p)
 {
@@ -951,7 +970,26 @@ float Cond96_HeadTrackingFlag27_Check(int a0, void *a1)
   return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", Cond97_HeadTrackingFlag28_Check);
+inline static unsigned char get_b_cond97(void *p) {
+    unsigned long x = *((unsigned long *) (p + 0xA0));
+    return (x & 0x50000000) == 0x50000000;
+}
+
+float Cond97_HeadTrackingFlag28_Check(int a0, void *a1) {
+    float var_f0;
+    void *vt = *((void **) (((char *) a1) + 0x14));
+    if ((*((int (**)(void *)) (((char *) vt) + 0x7C)))(((char *) a1) + (*((short *) (((char *) vt) + 0x78)))) != 0) {
+        void *p = *((void **) (((char *) a1) + 0x10C));
+        if (p != 0) {
+            var_f0 = 0.0f;
+            if (get_b_cond97(p)) {
+                var_f0 = 1.0f;
+            }
+            return var_f0;
+        }
+    }
+    return 0.0f;
+}
 
 int func_0023F820();
 float Cond111_HasPerception0_Check(int arg0, void *arg1) {
@@ -2486,7 +2524,24 @@ INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023E290);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023E298);
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023E318);
+typedef struct { int arr[40]; } T_A_23E318;
+
+static inline unsigned int cond_func_0023E318(unsigned int i) {
+    return (i < 2U);
+}
+
+void func_0023E318(int a0) {
+    T_A_23E318 *p = (T_A_23E318 *)(a0 + 0xA0);
+    unsigned int i = 0;
+    do {
+        int x = p->arr[i];
+        if (x != 0) {
+            func_0020F310(x, 3);
+        }
+        p->arr[i] = 0;
+        i++;
+    } while (cond_func_0023E318(i));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023E370);
 
@@ -2774,7 +2829,16 @@ INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023FD38);
 
 INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023FDD8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/129480", func_0023FEB8);
+int func_001B97B0();
+
+void func_0023FEB8(int a0, int a1, int a2) {
+    unsigned int i;
+    for (i = 0; i < ((unsigned int)((*(int *)(a0 + 0x60)) & 0x1F)); i++) {
+        if (*(int *)((char *)a0 + 0x20 + (i << 2)) != -1) {
+            func_001B97B0(*(int *)((char *)a0 + 0x20 + (i << 2)), *(int *)((char *)a2 + 4));
+        }
+    }
+}
 
 void func_0023FF48(void *arg0, int arg1) {
     void *temp_4;

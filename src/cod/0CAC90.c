@@ -193,7 +193,13 @@ int func_001CB000(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB008);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB010);
+void func_001CB010(void *self, int flags) {
+    *(void **)((char *)self + 0x50) = D_002F9C10;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
 
 void func_001CB040(char *p) {
     p[0] = 5;
@@ -208,7 +214,13 @@ int func_001CB058(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB060);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB068);
+void func_001CB068(void *self, int flags) {
+    *(void **)((char *)self + 0x50) = D_002F9C10;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
 
 void func_001CB098(char *p) {
     p[0] = 6;
@@ -223,7 +235,13 @@ int func_001CB0B0(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB0B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB0C0);
+void func_001CB0C0(void *self, int flags) {
+    *(void **)((char *)self + 0x50) = D_002F9C10;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+    __asm__ volatile ("");
+}
 
 void func_001CB0F0(char *p) {
     p[0] = 8;
@@ -553,7 +571,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CC360);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CC420);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CC428);
+void *func_001CC428(void *arg0, int arg1, int arg2, float fparg0, float fparg1) {
+    (*(int *)((char *)(arg0) + (0x1C))) = 0;
+    (*(float *)((char *)(arg0) + (0x14))) = fparg0;
+    (*(float *)((char *)(arg0) + (0x18))) = fparg1;
+    memset(arg0 + 0x10, 0, 4);
+    (*(signed char *)((char *)(arg0) + (0x10))) = arg1;
+    (*(signed char *)((char *)(arg0) + (0x11))) = arg2;
+    func_0011C098(arg0, D_003234D0);
+    (*(float *)((char *)(arg0) + (0xC))) = 1.0f;
+    return arg0;
+}
 
 void func_001CC4A8(void *arg0, int arg1) {
     void *temp_4;
@@ -2616,7 +2644,16 @@ void func_001DA250(char *arg0, int arg1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DA2D8);
+extern char D_003D6B20[];
+
+void func_001DA2D8(void) {
+    *(long *)(D_003D6B20 + 0) = 0x44;
+    *(long *)(D_003D6B20 + 8) = 0x48;
+    *(long *)(D_003D6B20 + 0x10) = 0x42;
+    *(long *)(D_003D6B20 + 0x18) = 0x49;
+    *(long *)(D_003D6B20 + 0x20) = 0x46;
+    *(long *)(D_003D6B20 + 0x28) = 0x89;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DA318);
 
@@ -2784,7 +2821,15 @@ unsigned char func_001DAB28(char *self, int a1) {
     return vt->fn(self + vt->delta, a1) ^ 1;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DAB58);
+void func_001DAB58(int arg0, void **arg1) {
+    void *temp_2;
+    void *temp_2_2;
+    temp_2 = *arg1;
+    (*(void (**)(void *, int))(temp_2 + 0xBC))((char *)arg1 + *(short *)(temp_2 + 0xB8), (char *)arg0 + 0x174);
+    temp_2_2 = *arg1;
+    (*(void (**)(void *, int))(temp_2_2 + 0xBC))((char *)arg1 + *(short *)(temp_2_2 + 0xB8), (char *)arg0 + 0x178);
+    func_001CCF80(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DABC0);
 
@@ -2941,7 +2986,19 @@ int func_001DB2F0(struct Obj_func_001DB2F0 *arg0, int arg1) {
     return arg0->vt->fn((char *)arg0 + arg0->vt->off, arg1) != 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001DB320);
+int func_001DB320(char *a0, char *a1) {
+    int res = 0;
+    if (*(int *)(a0 + 0x274) == *(int *)(a1 + 0x274)) {
+        if (*(float *)(a0 + 0x278) == *(float *)(a1 + 0x278)) {
+            if (*(float *)(a0 + 0x27C) == *(float *)(a1 + 0x27C) &&
+                *(float *)(a0 + 0x280) == *(float *)(a1 + 0x280) &&
+                *(float *)(a0 + 0x284) == *(float *)(a1 + 0x284)) {
+                res = func_001CCDC0() != 0;
+            }
+        }
+    }
+    return res;
+}
 
 struct Vtbl_func_001DB3B8 {
     char pad[0x78];
@@ -4364,7 +4421,15 @@ int func_001E5290(int a0)
 }
 __asm__(".set noreorder\nnop\n.set reorder");
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E52D8);
+int func_001E52D8(int a0) {
+    int p = *(int *)(D_00309AB8 + (a0 << 2));
+    if (p == 0) {
+        return 0;
+    } else {
+        unsigned int v = (*(unsigned int *)p >> 1) & 0x1F;
+        return v == 3;
+    }
+}
 
 int func_001E5310(int a0) {
     int p = *(int *)(D_00309AB8 + ((a0 << 2) + 0x10));

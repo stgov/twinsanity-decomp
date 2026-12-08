@@ -2220,7 +2220,18 @@ float func_0012A380(float *a0, int *a1, int a2, int a3) {
     return 0.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012A418);
+float func_0012A418(unsigned char *a0, int *a1, int a2, int a3) {
+    float var_f0;
+    unsigned char *p = *(unsigned char **)(*(char **)((char *)func_00172338(*a1) + 0x18) + 0x10);
+    if (func_00262940((int)p, a3, (*(float *)((char *)(a0) + (4)))) != 0) {
+        var_f0 = 0.0f;
+        if ((*p ^ 9) == 0) {
+            var_f0 = 1.0f;
+        }
+        return var_f0;
+    }
+    return 0.0f;
+}
 
 void *func_00172338();
 int func_00262940(int, int, float);
@@ -3983,7 +3994,20 @@ void Cond640_SecondCharacterVehicleValue_Dtor(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CE48);
+float func_0012CE48(int a0, int *a1) {
+    float var_f0;
+    void *r = func_00192118(*a1 + 0xD4, 0xC);
+    if (!r) {
+        var_f0 = 0.0f;
+    } else {
+        char *p = *(char **)((char *)r + 0x18);
+        var_f0 = 0.0f;
+        if (*(int *)(p + 0xB8)) {
+            var_f0 = 1.0f;
+        }
+    }
+    return var_f0;
+}
 
 void func_00128CE8(int);
 void func_0012CE98(int a, int *b) {

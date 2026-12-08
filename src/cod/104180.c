@@ -1021,7 +1021,9 @@ void func_00209188(void *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002091B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209210);
+void func_00209210(int *arg0, float fparg0) {
+    *arg0 = (*arg0 & 6) | ((*(int *)(&fparg0)) & 0xFFFFFFF8);
+}
 
 void func_00209238(unsigned *a, int b) { *a = (*a & 6) | (b << 3); }
 
@@ -1097,7 +1099,14 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002094D8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002094E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002094E8);
+extern char D_002FCA90[];
+
+extern void func_0026E600(void *);
+
+void func_002094E8(char *a0) {
+    *(char **)(a0 + 0x50) = D_002FCA90;
+    func_0026E600(a0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209510);
 

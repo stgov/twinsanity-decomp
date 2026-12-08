@@ -3241,7 +3241,24 @@ void *func_001AB2A8(void *arg0, s32 arg1, s32 arg2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AB2F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AB368);
+typedef struct { float x, y, z, w; } __attribute__((aligned(16))) Vec_1ab368;
+
+static inline void cp_1ab368(Vec_1ab368 *dst, const Vec_1ab368 *src) {
+    *dst = *src;
+}
+
+void *func_001AB368(char *self, int p1, char *p2, int p3) {
+    char *t = self + 0x40;
+    cp_1ab368((Vec_1ab368 *)self, (Vec_1ab368 *)p2);
+    cp_1ab368((Vec_1ab368 *)(self + 0x10), (Vec_1ab368 *)(p2 + 0x10));
+    cp_1ab368((Vec_1ab368 *)(self + 0x20), (Vec_1ab368 *)(p2 + 0x20));
+    cp_1ab368((Vec_1ab368 *)(self + 0x30), (Vec_1ab368 *)(p2 + 0x30));
+    *(int *)(self + 0x48) = p1;
+    *(int *)(self + 0x4C) = 0;
+    *(int *)(self + 0x44) = p3;
+    memset(t, 0, 4);
+    return self;
+}
 
 void func_001AB3D0(void *arg0, int arg1) {
     void *temp_4;
