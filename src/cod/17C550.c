@@ -1968,7 +1968,27 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_002989E8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00298A28);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00298AD8);
+void func_001C1588();
+
+void func_001C10E0();
+
+void func_001C0E08();
+
+void func_00298AD8(int a0) {
+    int p;
+    unsigned int i;
+    p = *(int *)(a0 + 0x78);
+    if (p != 0) {
+        func_001C1588(p);
+    }
+    p = *(int *)(a0 + 0x7C);
+    if (p != 0) {
+        func_001C10E0(p);
+    }
+    for (i = 0; i < *(unsigned char *)(a0 + 0x45); i++) {
+        func_001C0E08(*(int *)((i << 2) + *(int *)(a0 + 0x80)));
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00298B60);
 

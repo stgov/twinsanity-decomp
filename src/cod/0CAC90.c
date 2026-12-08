@@ -4594,11 +4594,37 @@ extern float D_00309AC0, D_00309AC4; void func_001E6118(float f) { D_00309AC0 = 
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E6130);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E6190);
+extern int D_00309AC8;
+
+
+void func_001E6190(int a0) {
+    D_00309AC8 = a0;
+    {
+        unsigned int i;
+        for (i = 0; i < 3; i++) {
+            char *p = (char *)D_00309AB8 + 0x20 + (i * 0x40);
+            unsigned int v = *(unsigned int *)p;
+            if (((((v >> 1) & 0x1F) ^ 1) != 0)) {
+                func_001E6680(p);
+            }
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E61F8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E6230);
+void func_001E6230(void) {
+    int var_16;
+    unsigned int var_17;
+
+    var_17 = 0;
+    var_16 = 0x20;
+    do {
+        var_17 += 1;
+        func_001E6540((int)D_00309AB8 + var_16, 0);
+        var_16 += 0x40;
+    } while (var_17 < 3U);
+}
 
 int func_001E65B8(s32, int *);              /* extern */
 int func_002AB160(int *, s32);              /* extern */

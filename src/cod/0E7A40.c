@@ -1174,7 +1174,17 @@ void func_001EFC40(int a0, int a1) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EFC70);
+void func_001EFC70(char **arg0) {
+    char *temp_3;
+    void *temp_5;
+    if (*arg0 != 0) {
+        do {
+            temp_3 = *arg0;
+            temp_5 = (*(void **)((char *)(temp_3) + (0xA4)));
+            (*(int (**)(void *))((char *)(temp_5) + (0x24)))(temp_3 + (*(short *)((char *)(temp_5) + (0x20))));
+        } while (*arg0 != 0);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001EFCC0);
 
@@ -1437,7 +1447,25 @@ void func_001F08D8(char *self, int a1) {
     }
     func_001F2FC0(self, a1);
 }
-INCLUDE_ASM("asm/nonmatchings/cod/0E7A40", func_001F0968);
+int func_001F0968(char *a0) {
+    char *p;
+    int v;
+    if (*(int *)(a0 + 0x2C) != 0 || (p = a0 + 0x60, *(int *)(a0 + 0x20) != 0)) {
+        return 0;
+    }
+    v = 0;
+    do {
+        v++;
+        if (*(int *)p == 0) {
+            p += 4;
+            if (v >= 8) {
+                return 1;
+            }
+        } else {
+            return 0;
+        }
+    } while (1);
+}
 
 void func_001F09B0(int arg0, int arg1) {
     int *var_16 = arg0 + 0x60;

@@ -22,7 +22,22 @@ void func_0011F438(void) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F440);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0011F4F8);
+void func_0023F250();
+
+void func_0011F4F8(int a0, int a1, int a2) {
+    void *temp_2;
+    void *temp_5;
+    temp_2 = (*(void **)((char *)(a2) + (4)));
+    if (temp_2 != 0) {
+        temp_5 = (*(void **)((char *)(temp_2) + (0x120)));
+        if (temp_5 != 0) {
+            *(int *)((char *)(temp_5) + (0x6C)) = (int) (((*(int *)((char *)(temp_5) + (0x6C))) & ~0x2000) | (((*(unsigned char *)((char *)(a0) + (0xC))) & 1) << 0xD));
+            if (!((*(int *)((char *)(a0) + (0xC))) & 1)) {
+                func_0023F250(temp_5, temp_5, a0);
+            }
+        }
+    }
+}
 
 void func_00208008();
 void func_00208068();
@@ -5262,6 +5277,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013F658);
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013F6E0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013F7D8);
+int func_0013F7D8(void *arg0, int arg1)
+{
+  int *temp_4;
+  int temp_6;
+  int var_2;
+  temp_6 = (*((long *) (((char *) arg0) + 0x70))) & 0xF00;
+  if ((((*((long *) (((char *) arg0) + 0x70))) & 0xF00) == 0x200) || (((*((long *) (((char *) arg0) + 0x70))) & 0xF00) == 0x300))
+  {
+    temp_4 = *((int **) (((char *) arg0) + 0x200));
+    var_2 = 0;
+    if (temp_4 != 0)
+    {
+      var_2 = *temp_4;
+    }
+    return arg1 == var_2;
+  }
+  return 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013F820);

@@ -1108,7 +1108,24 @@ void func_002094E8(char *a0) {
     func_0026E600(a0);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00209510);
+void func_0026E330();
+
+void func_00209510(int arg0, void **arg1) {
+    void *temp_2;
+    void *temp_3;
+    void *temp_4;
+    void *temp_5;
+
+    func_0026E330();
+    temp_2 = *arg1;
+    (*(void (**)(void *, int))(temp_2 + 0x7C))((char *)arg1 + *(short *)(temp_2 + 0x78), (arg0 + 0x60));
+    temp_3 = *arg1;
+    (*(void (**)(void *, int))(temp_3 + 0x7C))((char *)arg1 + *(short *)(temp_3 + 0x78), (arg0 + 0x62));
+    temp_4 = *arg1;
+    (*(void (**)(void *, int))(temp_4 + 0x7C))((char *)arg1 + *(short *)(temp_4 + 0x78), (arg0 + 0x64));
+    temp_5 = *arg1;
+    (*(void (**)(void *, int))(temp_5 + 0x7C))((char *)arg1 + *(short *)(temp_5 + 0x78), (arg0 + 0x66));
+}
 
 int func_002095A0(void) {
     return 7;

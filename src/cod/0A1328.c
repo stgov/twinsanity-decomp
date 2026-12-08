@@ -3656,7 +3656,18 @@ int func_001AC268(Arr_C268 *self, int key) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC360);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC368);
+int func_00203DC8();
+
+
+void *func_001AC368(void *arg0, int arg1, int arg2) {
+    func_00164F50(arg0);
+    func_0011BF10(arg0 + 0x10, 0xF);
+    (*(int *)((char *)(arg0) + (0x14))) = 0x11;
+    func_00203DC8(arg0 + 0x18, arg2);
+    (*(float *)((char *)(arg0) + (8))) = 1.0f;
+    (*(float *)((char *)(arg0) + (0xC))) = 1.0f;
+    return arg0;
+}
 
 void func_00203BA8();
 void func_00181590();
