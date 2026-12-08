@@ -4417,7 +4417,21 @@ void func_001BFB58(char *self, int flags) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001BFC10);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001BFC18);
+void func_001C1740();
+
+void func_001BFC18(char *a0, int a1) {
+    unsigned int i = 0;
+    while (i < *(unsigned int *)(a0 + 8)) {
+        func_001C1740((*(int **)(a0 + 0xC))[i]);
+        i++;
+    }
+    if (*(void **)(a0 + 0xC) != 0) {
+        func_001815F0(*(void **)(a0 + 0xC));
+    }
+    if (a1 & 1) {
+        func_00181590(a0);
+    }
+}
 
 struct H_001BFCB0 {
     unsigned short a;
@@ -4483,7 +4497,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C03A8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C03B0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C03C0);
+int func_001C03C0(unsigned int *a0) { unsigned int i; unsigned int n = *((unsigned int *)(((char *)(a0)) + 0x10)); unsigned int r = 0; for (i = 0; i < n; i++) { unsigned char *p = (unsigned char *)a0[i]; r |= p[0] & 1; } return r; }
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C0400);
 
@@ -4622,7 +4636,29 @@ int *func_001C1198(int *a) {
     return a;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C11A8);
+/* extern */
+
+
+void func_001C11A8(int a0, int a1) {
+    unsigned int i;
+    int v = (*(int *)(a0 + 4) == 0);
+    if (*(unsigned int *)(a0 + 4) != 0) {
+        for (i = 0; i < *(unsigned int *)(a0 + 4); i++) {
+            int p = ((*(int **)(a0)))[i];
+            if (p != 0) {
+                func_001C1410(p, 3);
+            }
+        }
+        if (*(int *)(a0) != 0) {
+            func_001815F0(*(int *)(a0));
+        }
+    }
+    *(int *)(a0) = 0;
+    *(int *)(a0 + 4) = 0;
+    if (a1 & 1) {
+        func_00181590(a0);
+    }
+}
 
 int func_001815C0();
 void func_001C1250(void *arg0, int arg1) {

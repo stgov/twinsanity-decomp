@@ -352,9 +352,26 @@ int func_002A7C60(int arg0) {
 void func_002A7CA8(void) {
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7CB0);
+void func_002A7CB0(char *a0, int a1) {
+    unsigned int i = 0;
+    while (i < *(unsigned int *)(a0 + 0x2C)) {
+        char **arr = *(char ***)(a0 + 0x30);
+        char *obj = arr[i];
+        char *vt = *(char **)(obj + 0x14);
+        ((void (*)(char *, int))*(void **)(vt + 0x2C))(obj + *(short *)(vt + 0x28), a1);
+        i++;
+    }
+}
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7D30);
+void func_002A7D30(char *a0, int a1) {
+    unsigned int i = 0;
+    while (i < *(unsigned int *)(a0 + 0x2C)) {
+        char *obj = ((char **)*(int **)(a0 + 0x30))[i];
+        char *vt = *(char **)(obj + 0x14);
+        ((void (*)(char *, int))*(void **)(vt + 0x34))(obj + *(short *)(vt + 0x30), a1);
+        i++;
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A7DB0);
 
@@ -375,7 +392,25 @@ int func_002A7FD0(int arg0, int arg1, int arg2) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A8020);
+extern void Base_Dtor(void *, int);
+
+void func_002A8020(char *self, int flags) {
+    unsigned int i = 0;
+    for (; i < *(unsigned char *)(self + 0); i++) {
+        void **arr = *(void ***)(self + 8);
+        void *p = arr[i];
+        if (p) {
+            void *vt = *(void **)((char *)p + 0x28);
+            ((void (*)(void *, int))*(char **)(vt + 0x2C))(p + *(short *)(vt + 0x28), 3);
+        }
+    }
+    if (*(void **)(self + 8)) {
+        func_001815F0(*(void **)(self + 8));
+    }
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002A80D0);
 
@@ -1041,7 +1076,14 @@ void func_002AD258(char *arg0, s32 arg1) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD2E8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD340);
+void func_002AD340(char *a0) {
+    char *p = *(char **)(a0 + 0x14);
+    if (p != 0) {
+        int vt = *(int *)p;
+        ((void (*)(char *, int))*(void **)(vt + 0xC))(p + *(short *)(vt + 8), 3);
+    }
+    *(char **)(a0 + 0x14) = 0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AD388);
 

@@ -4,7 +4,17 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00181C50);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00181C88);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00181C90);
+extern char D_0031AFB8[];
+
+void func_00204B60();
+
+void func_00204768();
+
+void func_00181C90(char *a0) {
+    char *p = D_0031AFB8;
+    func_00204B60(p + 0x40, 2);
+    func_00204768(p, 2);
+}
 
 
 extern char D_0031B138[];
@@ -2127,7 +2137,18 @@ void func_00191F38(a0, a1)
     } while (i < 0x18);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191FA8);
+int func_00191FA8(char *a0, int a1, int a2) {
+    char *arr = a0 + 4;
+    unsigned int i;
+    for (i = 0; i < 24; i++) {
+        char *obj = *(char **)arr;
+        arr += 4;
+        if (obj != 0) {
+            char *vt = *(char **)(obj + 0x14);
+            ((void (*)(char *, int, int))(*(int *)(vt + 0x3C)))(obj + *(short *)(vt + 0x38), a1, a2);
+        }
+    }
+}
 
 struct VE_00192028 { s16 delta; s16 pad; s32 (*fn)(void *); };
 struct Ob_00192028 { char pad[0x14]; struct VE_00192028 *vt; };
@@ -2183,7 +2204,12 @@ char *func_001923A8(char *a0) {
     return a0 + 0x60;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001923F0);
+float func_001923F0(void *arg0) {
+    if (!((*(long *)((char *)(arg0) + (0x18))) & ((0x8000UL) << 0x12))) {
+        func_00192130();
+    }
+    return (*(float *)((char *)(arg0) + (0x18)));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00192438);
 
@@ -2305,7 +2331,20 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00195398);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001954A8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00195708);
+int func_00195708(unsigned char *a0, int a1)
+{
+  unsigned int count;
+  unsigned int i;
+  for (i = 0; i < ((*((unsigned int *) (a0 + 0x18))) & 0x1F); i++)
+  {
+    if ((*((int *) ((a0 + 0x20) + (i * 4)))) == a1)
+    {
+      return i;
+    }
+  }
+
+  return -1;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00195748);
 
@@ -3536,7 +3575,19 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019FB08);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019FB18);
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019FC60);
+int func_001A0220();
+
+int func_001A5818();
+
+int func_0019FC60(int arg0, int arg1) {
+    int sp0;
+    int var_2;
+    int var_3;
+    var_2 = func_00181560((void *)0x68);
+    sp0 = func_001A0220(var_2, arg0, arg1);
+    var_3 = func_001A5818(arg0, &sp0);
+    return sp0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019FCB8);
 

@@ -3879,7 +3879,21 @@ float Cond634_HasAmmo_Check(void) {
         return (float)(u.bf.val & 0x7F);
     }
 }
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CBE8);
+float func_0012CBE8(void)
+{
+  float new_var;
+  float var_f0;
+  char *p = *((char **) (((char *) D_0030957C) + 0xA4));
+  if (p != 0)
+  {
+    var_f0 = (new_var = *((float *) (p + 0x18)));
+  }
+  else
+  {
+    var_f0 = -1.0f;
+  }
+  return var_f0;
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0012CC08);
 
@@ -5204,7 +5218,17 @@ void func_0013F438(void *arg0, s32 arg1)
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013F4B8);
 
-INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013F4C0);
+void func_0013F8C8();
+
+static inline float Add999_F4C0(float x) {
+    return x + 1.0f;
+}
+
+void func_0013F4C0(int a0, int a1, float *a2) {
+    func_0013F8C8(a0, a1);
+    *a2 = 0.9f;
+    *(float *)((char *)a1 + 4) = Add999_F4C0(*(float *)((char *)a1 + 4));
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/01F340", func_0013F518);
 
