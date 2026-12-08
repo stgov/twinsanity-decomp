@@ -717,7 +717,12 @@ void func_0018BFF8(void) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0018C018);
+int func_0018C018(int arg0) {
+    if (arg0 < 2) {
+        return 0;
+    }
+    return func_002C8230() % arg0;
+}
 
 int func_002C8230();
 

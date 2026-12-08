@@ -4300,7 +4300,18 @@ void func_001B99B8(f32 fp0) {
     func_001B7738(fp0, 1.0f);
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B99E0);
+int func_001B7AE0();
+extern int D_003A1120[16];
+
+void func_001B99E0(void) {
+    int i;
+    int *arr = D_003A1120;
+    for (i = 0; i < 16; i++) {
+        if (arr[i] != 0) {
+            func_001B7AE0((char)i);
+        }
+    }
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001B9A40);
 

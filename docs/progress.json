@@ -71,24 +71,24 @@
   "decompilation": {
     "text_total_bytes": 1939984,
     "total_functions": 9783,
-    "matched_functions": 4479,
-    "nonmatching_functions": 5304,
-    "matched_functions_percent": 45.7835,
-    "matched_bytes": 287452,
-    "nonmatching_bytes": 1632668,
-    "matched_bytes_percent": 14.8172,
+    "matched_functions": 4481,
+    "nonmatching_functions": 5302,
+    "matched_functions_percent": 45.8039,
+    "matched_bytes": 287612,
+    "nonmatching_bytes": 1632508,
+    "matched_bytes_percent": 14.8255,
     "code_subsegments": 31,
     "c_subsegments": 19,
     "asm_subsegments": 12,
     "c_source_files": 19,
     "fn_db": {
       "matched": {
-        "count": 4479,
-        "bytes": 287452
+        "count": 4481,
+        "bytes": 287612
       },
       "pending": {
-        "count": 5304,
-        "bytes": 1632668
+        "count": 5302,
+        "bytes": 1632508
       }
     }
   }
