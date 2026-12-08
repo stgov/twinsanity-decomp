@@ -143,7 +143,21 @@ void func_0015E1D8(char *a0) {
         a0 += 4;
     }
 }
-INCLUDE_ASM("asm/nonmatchings/cod/05DE60", func_0015E220);
+float func_002B3128(int, int, int);
+
+float func_002B32C0(int, int, int);
+
+void func_0015E220(char *self, int a1) {
+    char *p = self + 0x40;
+    *(float *)(self + 0x60) = func_002B32C0((int)p, a1, 0);
+    *(float *)(self + 0x64) = func_002B32C0((int)p, a1, 1);
+    *(float *)(self + 0x68) = func_002B32C0((int)p, a1, 2);
+    *(float *)(self + 0x6C) = func_002B32C0((int)p, a1, 3);
+    *(float *)(self + 0x70) = func_002B32C0((int)p, a1, 4);
+    *(float *)(self + 0x58) = func_002B3128((int)p, a1, 1);
+    *(float *)(self + 0x54) = func_002B3128((int)p, a1, 0);
+    *(float *)(self + 0x5C) = func_002B3128((int)p, a1, 2);
+}
 
 void func_0015E2F8(float *a, float *b, float *c) { *b = a[24]; *c = a[25]; }
 

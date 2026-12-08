@@ -4054,7 +4054,31 @@ INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00263108);
 
 INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00263110);
 
-INCLUDE_ASM("asm/nonmatchings/cod/151170", func_00263120);
+void func_00204260();
+
+void func_002633C0();
+
+
+void func_00263120(u8 *arg0, void **arg1) {
+    void *temp_2;
+    void *temp_3;
+    void *temp_4;
+    void *temp_5;
+    void *temp_6;
+    func_00204260();
+    temp_2 = *arg1;
+    (*(void (**)(void *, s32))(temp_2 + 0x7C))((char *)arg1 + *(s16 *)(temp_2 + 0x78), (arg0 + 0xE));
+    temp_3 = *arg1;
+    (*(void (**)(void *, s32))(temp_3 + 0x74))((char *)arg1 + *(s16 *)(temp_3 + 0x70), (arg0 + 0x10));
+    temp_4 = *arg1;
+    (*(void (**)(void *, s32))(temp_4 + 0x74))((char *)arg1 + *(s16 *)(temp_4 + 0x70), (arg0 + 0x11));
+    func_002633C0(arg0 + 0x14, arg1);
+    temp_5 = *arg1;
+    (*(void (**)(void *, s32))(temp_5 + 0x74))((char *)arg1 + *(s16 *)(temp_5 + 0x70), (arg0 + 0xC));
+    temp_6 = *arg1;
+    (*(void (**)(void *, s32))(temp_6 + 0x74))((char *)arg1 + *(s16 *)(temp_6 + 0x70), (arg0 + 0xD));
+    func_002609C0(arg0 + 0x24, arg1);
+}
 
 void func_002631E0(char *a0, char *a1) {
     char *obj = a1;

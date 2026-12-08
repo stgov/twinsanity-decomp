@@ -4057,7 +4057,24 @@ int func_001A1030(int a0) {
     return a0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A1088);
+void func_001A1088(char *arg0, int arg1) {
+    int temp_16;
+    int temp_4;
+    temp_16 = *(int *)(arg0 + 0x24);
+    *(int **)(arg0 + 0x14) = D_002F6438;
+    if (temp_16 != 0) {
+        func_00297AA0(temp_16 + 0x30, 2);
+        func_00297A08(temp_16 + 0x20, 2);
+        func_00294F50(temp_16, 2);
+        func_00181590(temp_16);
+    }
+    temp_4 = *(int *)(arg0 + 0x2C);
+    if (temp_4 != 0) {
+        int vt = *(int *)(temp_4 + 0x50);
+        (*(void (**)(int, int))(vt + 0xC))(temp_4 + *(short *)(vt + 8), 3);
+    }
+    func_00191DC8(arg0, arg1);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A1128);
 
