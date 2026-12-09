@@ -23,24 +23,24 @@
   "decompilation": {
     "text_total_bytes": 1939984,
     "total_functions": 9784,
-    "matched_functions": 4730,
-    "nonmatching_functions": 5054,
-    "matched_functions_percent": 48.3442,
-    "matched_bytes": 323236,
-    "nonmatching_bytes": 1596880,
-    "matched_bytes_percent": 16.6618,
+    "matched_functions": 4738,
+    "nonmatching_functions": 5046,
+    "matched_functions_percent": 48.426,
+    "matched_bytes": 324888,
+    "nonmatching_bytes": 1595228,
+    "matched_bytes_percent": 16.7469,
     "code_subsegments": 31,
     "c_subsegments": 19,
     "asm_subsegments": 12,
     "c_source_files": 19,
     "fn_db": {
       "matched": {
-        "count": 4730,
-        "bytes": 323236
+        "count": 4738,
+        "bytes": 324888
       },
       "pending": {
-        "count": 5051,
-        "bytes": 1595640
+        "count": 5043,
+        "bytes": 1593988
       },
       "stuck": {
         "count": 3,
@@ -50,20 +50,20 @@
     "objdiff": {
       "source": "objdiff-cli report",
       "overall": {
-        "matched_code": 323236,
+        "matched_code": 324888,
         "total_code": 1920116,
-        "matched_code_percent": 16.8342,
-        "fuzzy_match_percent": 16.8342,
-        "matched_functions": 4730,
+        "matched_code_percent": 16.9202,
+        "fuzzy_match_percent": 16.9202,
+        "matched_functions": 4738,
         "total_functions": 9784
       },
       "categories": {
         "game": {
-          "matched_code": 323236,
+          "matched_code": 324888,
           "total_code": 1747716,
-          "matched_code_percent": 18.4948,
-          "fuzzy_match_percent": 18.4948,
-          "matched_functions": 4730,
+          "matched_code_percent": 18.5893,
+          "fuzzy_match_percent": 18.5893,
+          "matched_functions": 4738,
           "total_functions": 8876
         },
         "sdk": {
@@ -85,6 +85,6 @@
       },
       "stale": false
     },
-    "game_code_percent": 18.4948
+    "game_code_percent": 18.5893
   }
 }

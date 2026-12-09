@@ -271,7 +271,25 @@ void func_001CB120(void) {
     D_003099E8 = 0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB128);
+extern void func_0011C098(void *, void *);
+extern u8 D_003234D0[];
+
+void func_001CB128(int arg0) {
+    float *var_16;
+    int var_17;
+    unsigned int var_18;
+    var_17 = arg0 + 0x440;
+    var_16 = (float *)(arg0 + 0x4A0);
+    var_18 = 0;
+    do {
+        *var_16 = -1.0f;
+        var_18 += 1;
+        func_0011C098((void *)var_17, D_003234D0);
+        var_17 += 0x10;
+        var_16 += 1;
+    } while (var_18 < 3U);
+    func_0011C098((void *)(arg0 + 0x4B0), D_003234D0);
+}
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001CB1C0);
 

@@ -2272,8 +2272,27 @@ s32 *func_00191E78(s32 *arg0) {
     return arg0;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191EA8);
+/* extern */
 
+struct Vt_func_00191EA8 { int pad[4]; short off; short pad2; void (*fn)(void *, int); };
+
+struct Obj_func_00191EA8 { int pad[5]; struct Vt_func_00191EA8 *vt; };
+
+void func_00191EA8(char *self, int flags) {
+    unsigned int i;
+    struct Obj_func_00191EA8 **pp = (struct Obj_func_00191EA8 **)(self + 4);
+    for (i = 0; i < 0x18; i++) {
+        if (*pp != 0) {
+            struct Obj_func_00191EA8 *p = *pp;
+            p->vt->fn((char *)p + p->vt->off, 0x3);
+        }
+        *pp = 0;
+        pp++;
+    }
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 void func_00191F38(a0, a1)
     char *a0;
     int a1;

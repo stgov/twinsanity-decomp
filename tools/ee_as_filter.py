@@ -112,6 +112,31 @@ def _pair_only_next(lines: list[str], idx: int, freg: str) -> str | None:
     return None
 
 
+def _aligned_label_reader(lines: list[str], idx: int, freg: str) -> str | None:
+    """Etiqueta de bucle alineada cuya primera instrucción lee `freg` justo tras `li.s`.
+
+    Patrón `li.s $fN` / `.p2align` / `$Lk:` / instrucción que lee `$fN`. `ee/bin/as` inserta
+    el `nop` de hazard antes de la etiqueta (y la mueve tras él); el binario original lo
+    tiene dentro del bucle, justo después de la etiqueta (func_001CB128). Devuelve la
+    etiqueta para que el filtro emita ese `nop` explícito tras ella.
+    """
+    j = idx + 1
+    if j >= len(lines) or not lines[j].strip().startswith(".p2align"):
+        return None
+    j += 1
+    if j >= len(lines):
+        return None
+    m = LABEL_DEF_RE.match(lines[j].strip())
+    if m is None:
+        return None
+    if j + 1 >= len(lines):
+        return None
+    nxt = lines[j + 1].split("#")[0]
+    if re.search(rf"{re.escape(freg)}\b", nxt) is None:
+        return None
+    return m.group(1)
+
+
 def process_s_file(s_path: Path) -> None:
     raw_text = s_path.read_text(encoding="utf-8").replace("\r\n", "\n")
     lines = raw_text.splitlines(keepends=True)
@@ -135,6 +160,7 @@ def process_s_file(s_path: Path) -> None:
             label_insn_count[k] += n
 
     skip_next = False
+    hazard_label: str | None = None
     for idx, line in enumerate(lines):
         if skip_next:
             skip_next = False
@@ -144,6 +170,10 @@ def process_s_file(s_path: Path) -> None:
         if m_lbl:
             label_insn_count[m_lbl.group(1)] = 0
             out.append(line)
+            if m_lbl.group(1) == hazard_label:
+                out.append("\t.set\tnoreorder\n\tnop\n\t.set\treorder\n")
+                add_insns(1)
+                hazard_label = None
             continue
 
         m_lis = LI_S_RE.match(line)
@@ -154,6 +184,7 @@ def process_s_file(s_path: Path) -> None:
             hi = u32_val >> 16
             lo = u32_val & 0xFFFF
             pair_next = _pair_only_next(lines, idx, freg)
+            hazard_label = _aligned_label_reader(lines, idx, freg)
             if pair_next is not None:
                 out.append("\t.set\tnoreorder\n")
             if lo == 0:

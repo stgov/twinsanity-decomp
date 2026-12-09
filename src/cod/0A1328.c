@@ -6082,8 +6082,57 @@ void func_001C6F80(float *p) {
     p[19] = 1.0f;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C6FE8);
+int func_0011C098();
 
+extern int D_003234D0[16];
+
+int func_001C6FE8(int arg0, int arg1) {
+    int *var_3;
+    int *base;
+    int var_2;
+    int var_2_2;
+    unsigned int var_4;
+    void *temp_18;
+    void *temp_19;
+    void *temp_20;
+
+    (*(int *)((char *)(arg0) + (0))) = arg1;
+    (*(int *)((char *)(arg0) + (4))) = 0;
+    (*(int *)((char *)(arg0) + (8))) = 0;
+    (*(int *)((char *)(arg0) + (0xC))) = 0;
+    (*(int *)((char *)(arg0) + (0x10))) = 0;
+    var_2 = 2;
+    do {
+        var_2 -= 1;
+    } while (var_2 != -1);
+    var_2_2 = 2;
+    base = arg0 + 0x4C0;
+    temp_18 = arg0 + 0x470;
+    temp_19 = arg0 + 0x480;
+    temp_20 = arg0 + 0x490;
+    do {
+        var_2_2 -= 1;
+    } while (var_2_2 != -1);
+    var_3 = base;
+    (*(int *)((char *)(arg0) + (0x414))) = 0;
+    (*(int *)((char *)(arg0) + (0x418))) = 0;
+    var_4 = 0;
+    (*(int *)((char *)(arg0) + (0x41C))) = 0;
+    (*(int *)((char *)(arg0) + (0x420))) = 0;
+    (*(int *)((char *)(arg0) + (0x424))) = 0;
+    do {
+        *var_3 = 0;
+        var_4 += 1;
+        var_3 += 1;
+    } while (var_4 < 0x10U);
+    func_0011C098(temp_18, &D_003234D0);
+    (*(float *)((char *)(temp_18) + (0xC))) = 1.0f;
+    func_0011C098(temp_19, &D_003234D0);
+    (*(float *)((char *)(temp_19) + (0xC))) = 1.0f;
+    func_0011C098(temp_20, &D_003234D0);
+    (*(float *)((char *)(temp_20) + (0xC))) = 1.0f;
+    return arg0;
+}
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C7120);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C7370);

@@ -1003,8 +1003,29 @@ void func_002AC060(char *a0, s32 a1) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/1A2200", func_002AC0D8);
+int memset();
 
+
+extern char D_003066F8[];
+
+int memset();
+
+int func_002AC0D8(int a0, int a1, int a2, int a3) {
+    int r2;
+    int p;
+    func_002AC5A0(a0, 0);
+    *(int *)((char *)(a0) + 12) = a1;
+    *(int *)((char *)(a0) + 16) = 0;
+    *(int *)((char *)(a0) + 4) = (int)D_003066F8;
+    p = a0 + 16;
+    *(int *)((char *)p + 4) = 0;
+    *(int *)((char *)p + 8) = 0;
+    *(int *)((char *)(a0) + 28) = a2;
+    *(int *)((char *)(a0) + 32) = a3;
+    *(int *)((char *)(a0) + 36) = 0;
+    r2 = memset((a0 + 8), 0, 4);
+    return a0;
+}
 int func_002AC168(void *arg0) {
     int temp_3;
     if (((*(int *)((char *)(arg0) + (8))) & 3) != 1) {

@@ -86,6 +86,23 @@ def test_process_s_file_li_s_expansion(tmp_path: Path) -> None:
     assert "\tlui\t$1, 0x3f19\n\tori\t$1, $1, 0x999a\n\tmtc1\t$1, $f1\n" in result
 
 
+def test_process_s_file_li_s_hazard_after_aligned_label(tmp_path: Path) -> None:
+    # func_001CB128: el nop de hazard de mtc1 va dentro del bucle, tras la etiqueta.
+    s_file = tmp_path / "test_lis_loop.s"
+    s_file.write_text(
+        "\tli.s\t$f20,-1.00000000000000000000e0\n\t.p2align 3\n$L6:\n\ts.s\t$f20,0($16)\n",
+        encoding="utf-8",
+    )
+
+    process_s_file(s_file)
+    result = s_file.read_text(encoding="utf-8")
+
+    assert (
+        "\tmtc1\t$1, $f20\n\t.p2align 3\n$L6:\n\t.set\tnoreorder\n\tnop\n\t.set\treorder\n"
+        "\ts.s\t$f20,0($16)\n"
+    ) in result
+
+
 def test_process_s_file_sym_offset_expansion(tmp_path: Path) -> None:
     s_file = tmp_path / "test_sym_off.s"
     s_file.write_text(

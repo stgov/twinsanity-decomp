@@ -2553,8 +2553,6 @@ void func_00214940(Cmd_214940 *cmd, int unused, Ctx_214CD0 *ctx) {
     }
 }
 
-#include "common.h"
-
 typedef struct {
     void *vt;
     char pad[0xC];
@@ -3304,8 +3302,47 @@ void func_0021CF58(struct Self_21CA58 *self) {
     *(void * volatile *)&iter.vtbl = D_002EFF00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021D030);
+struct ReaderVt_func_0021D030 {
+    int pad[8];
+    short off;
+    short pad2;
+    char *(*fn)(void *);
+};
 
+struct Reader_func_0021D030 {
+    struct ReaderVt_func_0021D030 *vt;
+    int pad[3];
+};
+
+
+void func_0021D030(char *arg0) {
+    struct Reader_func_0021D030 r;
+    func_00208008((void *)&r);
+    func_00208068((void *)&r);
+    while (func_00208088((void *)&r) == 0) {
+        char *c = r.vt->fn((char *)&r + r.vt->off);
+        unsigned short val = *(unsigned short *)c;
+        switch (val) {
+        case 0x122:
+            {
+                int v = *(int *)(c + 4);
+                *(char *)(arg0 + 0xC) = v;
+            }
+            break;
+        case 0x123:
+            func_00207EF0(c, arg0 + 0x10);
+            break;
+        case 0x124:
+            func_00207EF0(c, arg0 + 0x14);
+            break;
+        case 0x125:
+            func_00207EF0(c, arg0 + 0x18);
+            break;
+        }
+        func_002080A0((void *)&r);
+    }
+    r.vt = (struct ReaderVt_func_0021D030 *)D_002EFF00;
+}
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021D120);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0021D2B0);
@@ -3914,8 +3951,32 @@ int func_002205A0(void) {
     return 16;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/104180", func_002205A8);
+struct ReaderVt_func_002205A8 { int pad[8]; short off; short pad2; char *(*fn)(void *); };
 
+struct Reader_func_002205A8 { struct ReaderVt_func_002205A8 *vt; int pad[3]; };
+
+void func_002205A8(char *arg0) {
+    struct Reader_func_002205A8 r;
+    func_00208008(&r);
+    func_00208068(&r);
+    while (func_00208088(&r) == 0) {
+        char *c = r.vt->fn((char *)&r + r.vt->off);
+        unsigned short t = *(unsigned short *)c;
+        switch (t) {
+        case 0x70:
+            {
+                int v = *(int *)(c + 4);
+                *(short *)(arg0 + 0xC) = v;
+            }
+            break;
+        case 0xCB:
+            *(int *)(arg0 + 0xC) = (*(int *)(arg0 + 0xC) & ~0x10000) | ((*((int *)c + 1) & 1) << 16);
+            break;
+        }
+        func_002080A0(&r);
+    }
+    r.vt = (struct ReaderVt_func_002205A8 *)D_002EFF00;
+}
 s32 func_00207EF0(u16 *, s32);
 
 void func_00220670(void *arg0) {

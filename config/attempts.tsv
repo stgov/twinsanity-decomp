@@ -14,6 +14,7 @@ addr	name	status	best_score	attempts	last_date	branch	note_slug	fuzzy_pct	scratc
 0x0018C060	func_0018C060	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x0018C3B0	func_0018C3B0	stuck	-	1	2026-12-07	agent/match-fam120-0018bd78	-	-	-
 0x00191240	func_00191240	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
+0x00191EA8	func_00191EA8	matched	0	2	2026-12-08	agent/match-opus-repair10	-	100	-
 0x00196948	func_00196948	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x00197428	func_00197428	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x00197480	func_00197480	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
@@ -25,6 +26,8 @@ addr	name	status	best_score	attempts	last_date	branch	note_slug	fuzzy_pct	scratc
 0x001AC730	func_001AC730	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x001B9668	func_001B9668	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x001C1410	func_001C1410	matched	0	1	2026-12-08	agent/match-subagent-pro-b12	-	-	-
+0x001C6FE8	func_001C6FE8	matched	0	2	2026-12-08	agent/match-opus-repair10	-	100	-
+0x001CB128	func_001CB128	matched	0	1	2026-12-08	agent/match-opus-repair10	-	100	-
 0x001CBC68	func_001CBC68	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x001CF110	func_001CF110	stuck	-	1	2026-12-07	agent/match-fam120-0018bd78	-	-	-
 0x001D95B0	func_001D95B0	matched	0	1	2026-12-08	agent/match-subagent-pro-b12	-	-	-
@@ -46,7 +49,10 @@ addr	name	status	best_score	attempts	last_date	branch	note_slug	fuzzy_pct	scratc
 0x00209148	func_00209148	matched	0	1	2026-12-08	agent/match-subagent-pro-b12	-	-	-
 0x0020E448	func_0020E448	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x0020F138	func_0020F138	matched	0	1	2026-12-08	agent/match-subagent-pro-b12	-	-	-
+0x00214BA0	func_00214BA0	matched	0	2	2026-12-08	agent/match-opus-repair10	-	100	-
+0x0021D030	func_0021D030	matched	0	2	2026-12-08	agent/match-opus-repair10	-	100	-
 0x0021D3F8	func_0021D3F8	matched	0	1	2026-12-08	agent/match-subagent-pro-b12	-	-	-
+0x002205A8	func_002205A8	matched	0	3	2026-12-08	agent/match-opus-repair10	-	100	-
 0x00220D48	func_00220D48	matched	0	1	2026-12-08	agent/match-subagent-pro-b12	-	-	-
 0x002215F0	func_002215F0	matched	0	1	2026-12-03	agent/finish-sonnet	-	-	-
 0x00222F90	func_00222F90	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
@@ -68,8 +74,10 @@ addr	name	status	best_score	attempts	last_date	branch	note_slug	fuzzy_pct	scratc
 0x0025AAA0	func_0025AAA0	matched	0	1	2026-12-03	agent/match-permuter-night1	-	-	-
 0x0025E780	func_0025E780	matched	0	1	2026-12-08	agent/match-subagent-pro-b12	-	-	-
 0x00262728	func_00262728	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
+0x0026BC50	func_0026BC50	matched	0	2	2026-12-08	agent/match-opus-repair10	-	100	-
 0x0027CD28	func_0027CD28	matched	0	1	2026-12-08	agent/match-subagent-pro-b12	-	-	-
 0x0027CE30	func_0027CE30	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
+0x0027EAB8	func_0027EAB8	matched	0	2	2026-12-08	agent/match-opus-repair10	-	100	-
 0x00281B70	func_00281B70	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x002820D0	func_002820D0	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x00287900	func_00287900	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
@@ -82,4 +90,5 @@ addr	name	status	best_score	attempts	last_date	branch	note_slug	fuzzy_pct	scratc
 0x002A7A70	func_002A7A70	matched	0	1	2026-12-03	agent/match-permuter-night1	-	-	-
 0x002A7B08	func_002A7B08	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
 0x002A7C60	func_002A7C60	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-
+0x002AC0D8	func_002AC0D8	matched	0	2	2026-12-08	agent/match-opus-repair10	-	100	-
 0x002AC3B8	func_002AC3B8	matched	0	1	2026-12-06	agent/match-rl-qwen3b-v2	-	-	-

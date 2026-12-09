@@ -620,8 +620,34 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027E930);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027E938);
 
-INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027EAB8);
+int func_00281BB0();
 
+extern int D_00309E6C;
+
+extern int D_003D9AE0[256];
+
+void func_0027EAB8(int arg0, void *arg1) {
+    int temp_16;
+    int temp_20;
+    void *temp_2;
+    D_00309E6C = 0;
+    temp_2 = (void *)func_00205528(func_001816C8(), (arg0 + 0x14));
+    temp_16 = (*(int *)((char *)(temp_2) + (0xC)));
+    temp_20 = (*(int *)((char *)(temp_2) + (0x1C)));
+    if (temp_16 < 0) {
+        if (D_00309E6C < 0x100) {
+            D_003D9AE0[D_00309E6C] = ~temp_16;
+            D_00309E6C += 1;
+        }
+    } else {
+        if (func_001F8620(arg1, (void *)((temp_16 << 5) + (int)temp_2))) {
+            func_00281BB0(arg0, temp_16, temp_2, arg1);
+        }
+        if (func_001F8620(arg1, (void *)((temp_20 << 5) + (int)temp_2))) {
+            func_00281BB0(arg0, temp_20, temp_2, arg1);
+        }
+    }
+}
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027EBA0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027EDF0);
