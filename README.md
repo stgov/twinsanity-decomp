@@ -1,147 +1,133 @@
 # Crash Twinsanity (PS2) Decompilation
 
-Decompilación *matching* (byte a byte) de **Crash Twinsanity** para PlayStation 2 (versión NTSC-U, ejecutable `SLUS_209.09`).
+A *matching* (byte-for-byte) decompilation of **Crash Twinsanity** for the PlayStation 2 (NTSC-U release, executable `SLUS_209.09`).
 
-El objetivo es reconstruir el código fuente en C (C89) que, al compilarse con el compilador original de la Emotion Engine (SN Systems ProDG `ee-gcc 2.95.3`, build 1.36), genere un binario idéntico al original de Sony.
-
----
-
-## Estado del Proyecto
-
-- **Ejecutable objetivo**: `SLUS_209.09` (PlayStation 2, NTSC-U)
-- **Hash SHA1 esperado**: `87610adfac9955e5987c611083e4db4a7d0a9738`
-- **Compilador**: SN Systems ProDG `ee-gcc 2.95.3` build 1.36 (`cc1` vía `wibo`), flags `-O2 -G8 -fopt-stack -mno-check-zero-division`; driver y ensamblador de `ee-gcc 2.9-991111`. Detalles en `docs/COMPILER.md`
-- **Build matching asm**: 100% OK (reensamblado y verificación continua con `make verify`)
-- **Progreso en C**: ~15 % de los bytes de `.text` y ~46 % de las funciones (2026-12-08). La métrica principal es el % de bytes: `make status` o `docs/progress.json`.
+The goal is to rebuild C (C89) source code that, when compiled with the original Emotion Engine compiler (SN Systems ProDG `ee-gcc 2.95.3`, build 1.36), produces a binary identical to Sony's original.
 
 ---
 
-## Requisitos y Entorno
+## Project Status
 
-El proyecto está diseñado para ejecutarse dentro del **Devcontainer** incluido (`.devcontainer/Dockerfile`), que contiene todas las herramientas preinstaladas (Python 3.12, `uv`, toolchain MIPS little-endian, Ninja y el compilador EE GCC).
-
-### Requisitos del anfitrión
-- [Docker](https://www.docker.com/) y Docker Compose (o VS Code con extensión Dev Containers).
-- Una copia legal del juego Crash Twinsanity (PS2, NTSC-U) para extraer el archivo `SLUS_209.09`.
+- **Target executable**: `SLUS_209.09` (PlayStation 2, NTSC-U)
+- **Expected SHA1**: `87610adfac9955e5987c611083e4db4a7d0a9738` (rebuilt `SLUS_209.09.rom`)
+- **Compiler**: SN Systems ProDG `ee-gcc 2.95.3` build 1.36 (`cc1` through `wibo`), flags `-O2 -G8 -fopt-stack -mno-check-zero-division`; driver and assembler from `ee-gcc 2.9-991111`. Details in `docs/COMPILER.md`.
+- **Matching asm build**: 100% OK (reassembled and continuously verified with `make verify`)
+- **C progress**: ~15% of `.text` bytes and ~46% of functions (2026-12-08). The main metric is the byte percentage: `make status` or `docs/progress.json`.
 
 ---
 
-## Guía de Inicio Rápido
+## Requirements
 
-### 1. Clonar el repositorio
+The project is meant to run inside the included **Devcontainer** (`.devcontainer/Dockerfile`), which ships every tool preinstalled (Python 3.12, `uv`, little-endian MIPS toolchain, Ninja and the EE GCC compiler).
+
+### Host requirements
+- [Docker](https://www.docker.com/) and Docker Compose (or VS Code with the Dev Containers extension).
+- A legally owned copy of Crash Twinsanity (PS2, NTSC-U) to extract `SLUS_209.09` from.
+
+---
+
+## Quick Start
+
+### 1. Clone the repository
 ```bash
-git clone https://github.com/<usuario>/twinsanity-decomp.git
+git clone https://github.com/<user>/twinsanity-decomp.git
 cd twinsanity-decomp
 ```
 
-### 2. Iniciar el entorno (Devcontainer)
-Abre la carpeta en VS Code y selecciona **"Reopen in Container"**, o inicia el contenedor manualmente:
+### 2. Start the environment (Devcontainer)
+Open the folder in VS Code and choose **"Reopen in Container"**, or start the container manually:
 ```bash
 docker compose up -d
 docker exec -it twinsanity-decomp-dev-1 bash
 ```
 
-### 3. Configuración inicial
-Dentro del contenedor:
+### 3. Initial setup
+Inside the container:
 ```bash
 make setup
 ```
-Esto sincroniza las dependencias de Python con `uv` e instala los hooks de `pre-commit`.
+This syncs the Python dependencies with `uv` and installs the `pre-commit` hooks.
 
-### 4. Proporcionar el ejecutable original
-Copia tu ejecutable `SLUS_209.09` a la carpeta `extern/`:
+### 4. Provide the original executable
+Copy your `SLUS_209.09` executable into `extern/`:
 ```bash
-# Verifica que el hash coincida antes de continuar:
+# Check the hash before going on:
 sha1sum extern/SLUS_209.09
-# 87610adfac9955e5987c611083e4db4a7d0a9738  extern/SLUS_209.09
+# 9637769b520f137a2225eb1a24b35d602ca2c79d  extern/SLUS_209.09
 ```
-> **Nota legal**: Nunca compartas ni subas archivos procedentes del juego (`extern/`, `*.elf`, `*.rom`, `*.iso`). El repositorio incluye guardas de pre-commit para evitar que se agreguen por error.
+> **Legal note**: never share or upload files that come from the game (`extern/`, `*.elf`, `*.rom`, `*.iso`). The repository has pre-commit guards to keep them from being added by mistake.
 
-### 5. Desensamblar y dividir binario (`split`)
+### 5. Disassemble and split the binary (`split`)
 ```bash
 make split
 ```
-Utiliza [splat](https://github.com/ethteck/splat) y la configuración `config/SLUS_209.09.yaml` para generar los archivos de ensamblador en `asm/` y la base de funciones.
+Uses [splat](https://github.com/ethteck/splat) with `config/SLUS_209.09.yaml` to generate the assembly files in `asm/` and the function database.
 
-### 6. Compilar y reconstruir el binario
+### 6. Build
 ```bash
 make build
 ```
-Genera `build/SLUS_209.09.elf` y el binario ejecutable `build/SLUS_209.09.rom`.
+Produces `build/SLUS_209.09.elf` and the raw image `build/SLUS_209.09.rom`.
 
-### 7. Verificar coincidencia exacta (byte a byte)
+### 7. Verify the byte-exact match
 ```bash
 make verify
 ```
-Debe imprimir:
+It must print:
 ```text
 OK: 87610adfac9955e5987c611083e4db4a7d0a9738 (SLUS_209.09.rom)
 ```
 
-### 8. Consultar el estado del progreso
+### 8. Check progress
 ```bash
 make status
 ```
-Muestra el porcentaje de bytes y de funciones igualadas, el avance del plan y estadísticas de `build/functions.db`.
+Shows the percentage of matched bytes and functions, plan progress and `build/functions.db` statistics.
 
 ---
 
-## Comandos Disponibles
+## Make Targets
 
-| Comando | Descripción |
+| Command | Description |
 |---|---|
-| `make setup` | Instala dependencias con `uv`, hooks de git y sincroniza las skills de agentes |
-| `make split` | Desensambla el ejecutable `extern/SLUS_209.09` usando splat |
-| `make build` | Compila el código fuente en C y asm con Ninja |
-| `make nonmatching` | Build con `NON_MATCHING=1` (C de funciones aún no igualadas) |
-| `make verify` | Compara el SHA1 del binario generado contra el original y revisa el mapa |
-| `make status` | Reporte de avance (% de bytes) y actualiza `docs/progress.json` |
-| `make dashboard` | Dashboard web en vivo (historial de `main`, ramas `agent/*`, reclamos) |
-| `make doctor` | Diagnóstico del entorno |
-| `make info` | Inspecciona el ELF original |
-| `make test` | Ejecuta la suite de pruebas unitarias (`pytest`) |
-| `make lint` / `make fmt` | Validación / corrección de estilo con `ruff` |
-| `make check` | `lint`, pre-commit, `test`, skills sincronizadas y formato de símbolos |
-| `make clean` | Limpia `build/`, `asm/` y `build.ninja` |
-
----|---|
-| `make setup` | Instala dependencias con `uv` y configura hooks de git |
-| `make split` | Desensambla el ejecutable `extern/SLUS_209.09` usando splat |
-| `make build` | Compila el código fuente en C y asm con Ninja |
-| `make verify` | Compara el SHA1 del binario generado contra el original |
-| `make status` | Genera reporte de avance y actualiza `docs/progress.json` |
-| `make test` | Ejecuta la suite de pruebas unitarias (`pytest`) |
-| `make lint` | Ejecuta validación de estilo con `ruff` |
-| `make fmt` | Aplica corrección automática de formato con `ruff` |
-| `make check` | Ejecuta `lint`, `hooks` de pre-commit y `test` |
-| `make clean` | Limpia los directorios generados `build/` y `asm/` |
+| `make setup` | Installs dependencies with `uv`, git hooks, and syncs the agent skills |
+| `make split` | Disassembles `extern/SLUS_209.09` with splat |
+| `make build` | Builds the C and asm sources with Ninja |
+| `make nonmatching` | Build with `NON_MATCHING=1` (C for functions that do not match yet) |
+| `make verify` | Compares the rebuilt binary's SHA1 against the original and checks the map |
+| `make status` | Progress report (% of bytes); updates `docs/progress.json` |
+| `make dashboard` | Live web dashboard (`main` history, `agent/*` branches, claims) |
+| `make doctor` | Environment diagnostics |
+| `make info` | Inspects the original ELF |
+| `make test` | Runs the unit test suite (`pytest`) |
+| `make lint` / `make fmt` | Style check / auto-fix with `ruff` |
+| `make check` | `lint`, pre-commit, `test`, skill sync and symbol format checks |
+| `make clean` | Removes `build/`, `asm/` and `build.ninja` |
 
 ---
 
-## Estructura del Repositorio
+## Repository Layout
 
-- `config/`: splat (`SLUS_209.09.yaml`), símbolos (`symbol_addrs.txt`), pistas de nombres de la versión
-  PAL (`pal_names.tsv`) y registro de intentos por función compartido entre clones (`attempts.tsv`).
-- `src/`: código C reconstruido; las funciones aún no igualadas siguen como `INCLUDE_ASM`.
-- `include/`: cabeceras C (`common.h`, `include_asm.h`, `decls.h`...).
-- `tools/`: automatización (índice en [`tools/README.md`](tools/README.md)): build y verificación,
-  base de funciones (`fn_db.py`), ciclo por función (`fn_try.py`, `asm_index.py`, `m2c_fn.sh`,
-  `permute_fn.py`), flujo de ramas y reclamos entre agentes, notas (`notes.py`).
-- `docs/`:
-  - `PLAN.md`: fase activa y tareas pendientes (fases cerradas en `docs/history/`).
-  - `AGENT_LOOP.md`: el ciclo de trabajo del agente matcher (única fuente).
-  - `WORKFLOW.md`: ramas `agent/*`, reclamos y promoción a `main`.
-  - `COMPILER.md`: compilador, flags y evidencia.
-  - `notes/`: un archivo por hallazgo (`tools/notes.py search`); `NOTES.md` explica dónde va cada cosa.
-- `AGENTS.md` (cargado por `CLAUDE.md` y `GEMINI.md`) y `.agents/skills/` (copiadas a `.claude/skills/`):
-  reglas y skills para agentes de código.
+- `config/`: splat config (`SLUS_209.09.yaml`), symbols (`symbol_addrs.txt`), name hints from the PAL
+  release (`pal_names.tsv`) and a per-function attempt log shared across clones (`attempts.tsv`).
+- `src/`: reconstructed C code; functions that do not match yet stay as `INCLUDE_ASM`.
+- `include/`: C headers (`common.h`, `include_asm.h`, `decls.h`...).
+- `tools/`: automation (index in [`tools/README.md`](tools/README.md)): build and verification,
+  function database (`fn_db.py`), per-function loop (`fn_try.py`, `asm_index.py`, `m2c_fn.sh`,
+  `permute_fn.py`), agent branch/claim workflow, notes (`notes.py`).
+- `docs/` (in Spanish):
+  - `PLAN.md`: active phase and open tasks (closed phases in `docs/history/`).
+  - `AGENT_LOOP.md`: the matcher agent's work loop (single source of truth).
+  - `WORKFLOW.md`: `agent/*` branches, claims and promotion to `main`.
+  - `COMPILER.md`: compiler, flags and evidence.
+  - `notes/`: one file per finding (`tools/notes.py search`); `NOTES.md` explains where each kind of note goes.
+- `AGENTS.md` (loaded by `CLAUDE.md` and `GEMINI.md`) and `.agents/skills/` (copied to `.claude/skills/`):
+  rules and skills for coding agents.
 
 ---
 
-## Licencia
+## License
 
-El trabajo original de este repositorio (herramientas, scripts, configuración, documentación y código C reconstruido) se distribuye bajo la licencia **MIT** (ver [`LICENSE`](LICENSE)): puedes usarlo, modificarlo y redistribuirlo libremente siempre que conserves el aviso de copyright y cites este proyecto.
+The original work in this repository (tools, scripts, configuration, documentation and reconstructed C code) is released under the **MIT** license (see [`LICENSE`](LICENSE)): you may use, modify and redistribute it freely as long as you keep the copyright notice and credit this project.
 
-El proyecto tiene fines educativos y de preservación histórica. Crash Twinsanity es una marca registrada de sus respectivos titulares; la licencia no cubre el juego, su ejecutable ni sus activos, que no se incluyen en este repositorio.
-
-*English: original work in this repo is MIT-licensed (attribution required, see `LICENSE`); no game code or assets are included.*
+This project is for educational and historical preservation purposes. Crash Twinsanity is a trademark of its respective owners; the license does not cover the game, its executable or its assets, none of which are included in this repository.
