@@ -42,45 +42,6 @@
         "count": 5054,
         "bytes": 1596996
       }
-    },
-    "objdiff": {
-      "source": "objdiff-cli report",
-      "overall": {
-        "matched_code": 323124,
-        "total_code": 1920120,
-        "matched_code_percent": 16.8283,
-        "fuzzy_match_percent": 16.8283,
-        "matched_functions": 4729,
-        "total_functions": 9783
-      },
-      "categories": {
-        "game": {
-          "matched_code": 323124,
-          "total_code": 1747720,
-          "matched_code_percent": 18.4883,
-          "fuzzy_match_percent": 18.4883,
-          "matched_functions": 4729,
-          "total_functions": 8875
-        },
-        "sdk": {
-          "matched_code": 0,
-          "total_code": 172164,
-          "matched_code_percent": 0.0,
-          "fuzzy_match_percent": 0.0,
-          "matched_functions": 0,
-          "total_functions": 904
-        },
-        "crt0": {
-          "matched_code": 0,
-          "total_code": 236,
-          "matched_code_percent": 0.0,
-          "fuzzy_match_percent": 0.0,
-          "matched_functions": 0,
-          "total_functions": 4
-        }
-      },
-      "stale": false
-    },
-    "game_code_percent": 18.4883
+    }
   }
 }

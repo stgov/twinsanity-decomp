@@ -26,6 +26,9 @@
   objdiff (`make report`; objetos target en `build/target/`, generados por `configure.py`).
 - `bin/objdiff-cli`: copia local opcional de objdiff-cli (gitignored); la imagen lo trae en `/usr/local/bin`.
 - `dashboard.py`: dashboard web en vivo (historial de `main`, ramas `agent/*`, reclamos); `python tools/dashboard.py`.
+- `estado.py`: foto rápida sin build (progreso de `agent/main` y Δ, ramas sin promover vía trailer
+  `Agent-Tip`, clones `../twinsanity-*`, reclamos, contenedores y sus procesos, logs recientes).
+  Solo stdlib; corre en el host. La usa el slash command `/estado` (`.claude/commands/estado.md`).
 - `doctor.py`: diagnóstico de entorno (`make doctor`).
 - `docker_cleanup.sh`: limpieza selectiva de recursos Docker de `twinsanity-*` (dry-run por defecto).
 
