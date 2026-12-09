@@ -46,7 +46,6 @@ void func_00208008(struct Iter_00CB68 *);
 void func_00208068(struct Iter_00CB68 *);
 int func_00208088(struct Iter_00CB68 *);
 void func_002080A0(struct Iter_00CB68 *);
-unsigned char func_0013FEF0(int);
 
 void func_0010CB68(struct Self_00CB68 *self) {
     struct Iter_00CB68 iter;

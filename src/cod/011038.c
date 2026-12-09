@@ -630,7 +630,6 @@ struct Self_11B298 {
     float f18;
     float f1c;
 };
-int func_00208088();
 void func_0011B298(struct Self_11B298 *self) {
     struct Iter_11B298 iter;
     func_00208008(&iter);
@@ -826,7 +825,6 @@ void func_0011C278(int a0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C2A8);
 
-void func_00181590();
 void func_0011C2B0(void *self, int flags) {
     *(void **)self = D_002F0098;
     if (flags & 1) {
@@ -868,8 +866,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C430);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C438);
 
-void func_00209188();
-void func_00207C10();
 void func_0011C440(char *self, int a) {
     func_00209188(self + 0xc, 2);
     func_00207C10(self, a);
@@ -879,7 +875,6 @@ int func_0011C488(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C490(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -889,7 +884,6 @@ int func_0011C4B0(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C4B8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -899,8 +893,6 @@ int func_0011C4D8(void) {
     return 20;
 }
 
-void func_00209188();
-void func_00207C10();
 void func_0011C4E0(char *self, int a) {
     func_00209188(self + 0x2c, 2);
     func_00209188(self + 0x28, 2);
@@ -912,8 +904,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C530);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C538);
 
-void func_00209188();
-void func_00207C10();
 void func_0011C540(char *self, int a) {
     func_00209188(self + 0x34, 2);
     func_00209188(self + 0x2c, 2);
@@ -926,8 +916,6 @@ int func_0011C5A0(void) {
     return 64;
 }
 
-void func_00209188();
-void func_00207C10();
 void func_0011C5A8(int a0, int a1) {
     func_00209188((a0 + 56), 2);
     func_00209188((a0 + 52), 2);
@@ -941,7 +929,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C610);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C618);
 
-void func_00207C10();
 void func_0011C620(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -951,7 +938,6 @@ int func_0011C640(void) {
     return 24;
 }
 
-void func_00207C10();
 void func_0011C648(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -961,7 +947,6 @@ int func_0011C668(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C670(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -971,7 +956,6 @@ int func_0011C690(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C698(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -986,7 +970,6 @@ int func_0011C6E8(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011C6F0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1003,7 +986,6 @@ int func_0011C748(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C750(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1018,7 +1000,6 @@ int func_0011C7A0(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011C7A8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1035,7 +1016,6 @@ int func_0011C800(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011C808(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1052,7 +1032,6 @@ int func_0011C860(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C868(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1062,7 +1041,6 @@ int func_0011C888(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C890(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1074,7 +1052,6 @@ int func_0011C8B0(short *p) {
     return 20;
 }
 
-void func_00207C10();
 void func_0011C8C0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1086,7 +1063,6 @@ int func_0011C8E0(short *p) {
     return 20;
 }
 
-void func_00207C10();
 void func_0011C8F0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1098,7 +1074,6 @@ int func_0011C910(char *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C920(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1108,7 +1083,6 @@ int func_0011C940(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C948(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1118,7 +1092,6 @@ int func_0011C968(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011C970(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1130,7 +1103,6 @@ int func_0011C990(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C9A0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1140,7 +1112,6 @@ int func_0011C9C0(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011C9C8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1152,7 +1123,6 @@ int func_0011C9F8(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011CA00(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1164,7 +1134,6 @@ int func_0011CA30(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011CA38(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1176,7 +1145,6 @@ int func_0011CA68(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011CA70(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1188,7 +1156,6 @@ int func_0011CA90(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011CAA0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1200,7 +1167,6 @@ int func_0011CAC0(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011CAD0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1212,7 +1178,6 @@ int func_0011CB00(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011CB08(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1224,7 +1189,6 @@ int func_0011CB38(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011CB40(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1236,7 +1200,6 @@ int func_0011CB60(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011CB70(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1248,7 +1211,6 @@ int func_0011CBA0(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011CBA8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1260,7 +1222,6 @@ int func_0011CBD8(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011CBE0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1270,7 +1231,6 @@ int func_0011CC00(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011CC08(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1282,7 +1242,6 @@ int func_0011CC28(int *p) {
     return 20;
 }
 
-void func_00207C10();
 void func_0011CC38(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1292,7 +1251,6 @@ int func_0011CC58(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011CC60(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1304,7 +1262,6 @@ int func_0011CC80(int *p) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011CC90(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1314,7 +1271,6 @@ int func_0011CCB0(void) {
     return 24;
 }
 
-void func_00207C10();
 void func_0011CCB8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1324,8 +1280,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CCD8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CCE0);
 
-void func_00209188();
-void func_00207C10();
 void func_0011CCE8(int a0, int a1) {
     func_00209188((a0 + 56), 2);
     func_00209188((a0 + 52), 2);
@@ -1342,7 +1296,6 @@ int func_0011CF28(void) {
     return 80;
 }
 
-void func_00207C10();
 void func_0011CF30(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1352,7 +1305,6 @@ int func_0011CF50(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011CF58(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1362,8 +1314,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CF78);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CF80);
 
-void func_00209188();
-void func_00207C10();
 void func_0011CF88(char *self, int a) {
     func_00209188(self + 0x10, 2);
     func_00207C10(self, a);
@@ -1373,8 +1323,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CFD0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011CFD8);
 
-void func_00209188();
-void func_00207C10();
 void func_0011CFE0(char *self, int a) {
     func_00209188(self + 0x10, 2);
     func_00207C10(self, a);
@@ -1384,7 +1332,6 @@ int func_0011D028(void) {
     return 20;
 }
 
-void func_00207C10();
 void func_0011D030(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1394,7 +1341,6 @@ int func_0011D050(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D058(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1404,8 +1350,6 @@ int func_0011D078(void) {
     return 16;
 }
 
-void func_00209188();
-void func_00207C10();
 void func_0011D080(char *self, int a) {
     func_00209188(self + 0x10, 2);
     func_00207C10(self, a);
@@ -1415,7 +1359,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D0C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D0D0);
 
-void func_00207C10();
 void func_0011D0D8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1425,7 +1368,6 @@ int func_0011D0F8(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D100(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1435,8 +1377,6 @@ int func_0011D120(void) {
     return 12;
 }
 
-void func_00209188();
-void func_00207C10();
 void func_0011D128(char *self, int a) {
     func_00209188(self + 0x14, 2);
     func_00209188(self + 0x10, 2);
@@ -1448,7 +1388,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D178);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011D180);
 
-void func_00207C10();
 void func_0011D188(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1458,7 +1397,6 @@ int func_0011D1A8(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D1B0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1468,7 +1406,6 @@ int func_0011D1D0(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011D1D8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1478,7 +1415,6 @@ int func_0011D1F8(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011D200(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1488,7 +1424,6 @@ int func_0011D220(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011D228(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1498,7 +1433,6 @@ int func_0011D248(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D250(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1508,7 +1442,6 @@ int func_0011D270(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D278(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1518,7 +1451,6 @@ int func_0011D298(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011D2A0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1530,7 +1462,6 @@ int func_0011D2C0(int *p) {
     return 36;
 }
 
-void func_00207C10();
 void func_0011D2D0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1540,7 +1471,6 @@ int func_0011D2F0(void) {
     return 40;
 }
 
-void func_00207C10();
 void func_0011D2F8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1552,8 +1482,6 @@ int func_0011D328(void) {
     return 12;
 }
 
-void func_00209188();
-void func_00207C10();
 void func_0011D330(char *self, int a) {
     func_00209188(self + 0xc, 2);
     func_00207C10(self, a);
@@ -1563,7 +1491,6 @@ int func_0011D378(void) {
     return 20;
 }
 
-void func_00207C10();
 void func_0011D380(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1575,7 +1502,6 @@ int func_0011D3A0(int *p) {
     return 36;
 }
 
-void func_00207C10();
 void func_0011D3B0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1587,7 +1513,6 @@ int func_0011D3D0(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D3E0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1597,7 +1522,6 @@ int func_0011D400(void) {
     return 64;
 }
 
-void func_00207C10();
 void func_0011D408(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1607,7 +1531,6 @@ int func_0011D428(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011D430(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1617,7 +1540,6 @@ int func_0011D450(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011D458(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1627,7 +1549,6 @@ int func_0011D478(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011D480(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1639,7 +1560,6 @@ int func_0011D4A0(int *p) {
     return 16;
 }
 
-void func_00207C10();
 
 void func_0011D4B0(char *a0) {
     char *p, *q;
@@ -1663,7 +1583,6 @@ int func_0011D790(void) {
     return 64;
 }
 
-void func_00207C10();
 void func_0011D798(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1673,8 +1592,6 @@ int func_0011D7B8(void) {
     return 16;
 }
 
-void func_0023E618();
-void func_00207C10();
 void func_0011D7C0(char *self, int a) {
     func_0023E618(self + 0xc, 2);
     func_00207C10(self, a);
@@ -1684,7 +1601,6 @@ int func_0011D808(void) {
     return 84;
 }
 
-void func_00207C10();
 void func_0011D810(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1694,7 +1610,6 @@ int func_0011D830(void) {
     return 20;
 }
 
-void func_00207C10();
 void func_0011D838(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1704,7 +1619,6 @@ int func_0011D858(void) {
     return 48;
 }
 
-void func_00207C10();
 void func_0011D860(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1714,7 +1628,6 @@ int func_0011D880(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D888(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1724,7 +1637,6 @@ int func_0011D8A8(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D8B0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1734,7 +1646,6 @@ int func_0011D8D0(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D8D8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1746,7 +1657,6 @@ int func_0011D8F8(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D908(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1756,7 +1666,6 @@ int func_0011D928(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D930(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1768,7 +1677,6 @@ int func_0011D960(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011D968(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1778,7 +1686,6 @@ int func_0011D988(void) {
     return 32;
 }
 
-void func_00207C10();
 void func_0011D990(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1790,7 +1697,6 @@ int func_0011D9B0(int *p) {
     return 28;
 }
 
-void func_00207C10();
 void func_0011D9C0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1802,7 +1708,6 @@ int func_0011D9E0(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011D9F0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1814,7 +1719,6 @@ int func_0011DA10(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011DA20(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1826,7 +1730,6 @@ int func_0011DA40(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011DA50(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1838,8 +1741,6 @@ int func_0011DA70(int *p) {
     return 16;
 }
 
-void func_00209188();
-void func_00207C10();
 void func_0011DA80(char *self, int a) {
     func_00209188(self + 0x10, 2);
     func_00207C10(self, a);
@@ -1849,7 +1750,6 @@ int func_0011DAC8(void) {
     return 24;
 }
 
-void func_00207C10();
 void func_0011DAD0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1859,7 +1759,6 @@ int func_0011DAF0(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DAF8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1871,7 +1770,6 @@ int func_0011DB18(int *p) {
     return 84;
 }
 
-void func_00207C10();
 void func_0011DB28(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1881,7 +1779,6 @@ int func_0011DB48(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DB50(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1891,7 +1788,6 @@ int func_0011DB70(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DB78(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1903,7 +1799,6 @@ int func_0011DB98(int *p) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DBA8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1915,7 +1810,6 @@ int func_0011DBC8(int *p) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DBD8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1927,7 +1821,6 @@ int func_0011DBF8(int *p) {
     return 60;
 }
 
-void func_00207C10();
 void func_0011DC08(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1939,7 +1832,6 @@ int func_0011DC38(void) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011DC40(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1949,7 +1841,6 @@ int func_0011DC60(void) {
     return 20;
 }
 
-void func_00207C10();
 void func_0011DC68(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1959,7 +1850,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DC88);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DC90);
 
-void func_00207C10();
 void func_0011DC98(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1969,7 +1859,6 @@ int func_0011DCB8(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DCC0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1979,7 +1868,6 @@ int func_0011DCE0(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DCE8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -1991,7 +1879,6 @@ int func_0011DD08(int *p) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DD18(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2003,7 +1890,6 @@ int func_0011DD38(int *p) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DD48(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2015,7 +1901,6 @@ int func_0011DD68(int *p) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DD78(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2027,7 +1912,6 @@ int func_0011DD98(int *p) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DDA8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2037,7 +1921,6 @@ int func_0011DDC8(void) {
     return 20;
 }
 
-void func_00207C10();
 void func_0011DDD0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2049,7 +1932,6 @@ int func_0011DDF0(int *p) {
     return 24;
 }
 
-void func_00207C10();
 void func_0011DE00(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2061,7 +1943,6 @@ int func_0011DE20(int *p) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DE30(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2073,7 +1954,6 @@ int func_0011DE50(int *p) {
     return 16;
 }
 
-void func_00207C10();
 void func_0011DE60(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2083,7 +1963,6 @@ int func_0011DE80(void) {
     return 76;
 }
 
-void func_00207C10();
 void func_0011DE88(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2093,7 +1972,6 @@ int func_0011DEA8(void) {
     return 16;
 }
 
-void func_00181590();
 
 void func_0011DEB0(void *self, int flags) {
     *(void **)self = D_002F0030;
@@ -2122,7 +2000,6 @@ void func_0011DF48(void) {
 void func_0011DF50(void) {
 }
 
-void func_00121880();
 void func_0011DF58(char *self) {
     func_00121880(self + 0x10);
 }
@@ -2130,7 +2007,6 @@ void func_0011DF58(char *self) {
 void func_0011DF78(void) {
 }
 
-void func_00207C10();
 void func_0011DF80(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2140,7 +2016,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DFA0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DFA8);
 
-void func_00207C10();
 void func_0011DFB0(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2152,7 +2027,6 @@ int func_0011DFE0(void) {
     return 12;
 }
 
-void func_00207C10();
 void func_0011DFE8(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2234,7 +2108,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E228);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E230);
 
-void func_00207C10();
 void func_0011E238(void) {
     func_00207C10();
     __asm__ volatile ("");
@@ -2381,7 +2254,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E558);
 
 extern char D_002EDEB0[];
 void func_0011E648();
-void func_0023CB00();
 void func_0011E600(int a0, int a1) {
     *(int *)((char *)(a0) + 20) = (int)D_002EDEB0;
     func_0011E648();
@@ -2478,7 +2350,6 @@ void func_0011E838(char *a0) {
     (*(void (**)(char *))(*(char **)(a0 + 0x14) + 0x8C))(a0 + *(short *)(*(char **)(a0 + 0x14) + 0x88));
 }
 
-int func_00292638();
 extern int D_00309734;
 void func_0011E8D8(void *arg0) {
     int temp_5;
@@ -2551,8 +2422,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011EC00);
 
 extern char D_002EDD48[];
 void func_0011ED88();
-void func_0011C118();
-void func_0023CB00();
 void func_0011ED30(int a0, int a1) {
     *(int *)((char *)(a0) + 20) = (int)D_002EDD48;
     func_0011ED88();

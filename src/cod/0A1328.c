@@ -355,7 +355,6 @@ void func_001A1CA0(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-void func_0011BF10();
 void *func_001A1CC8(void *arg0, int arg1) {
     (*(int *)((char *)(arg0) + (0))) = arg1;
     (*(int *)((char *)(arg0) + (4))) = 0;
@@ -2850,7 +2849,6 @@ int *func_001A58E8(S_001A58E8 *self) {
     }
     return res;
 }
-void func_00181590();
 
 void func_001A5960(void *self, int flags) {
     *(void **)self = D_002F55D0;
@@ -2927,7 +2925,6 @@ void func_001A5AE0(void *self, int flags) {
 void func_002B5CB0();
 void func_001C0670();
 void func_001A0E58();
-void func_002B5D48();
 void LoadMaterial(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -2945,7 +2942,6 @@ void LoadMaterial(char *self, int b, int c) {
 void func_002B5CB0();
 void func_001BC920();
 void func_001A0CD8();
-void func_002B5D48();
 void LoadTexture(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -2963,7 +2959,6 @@ void LoadTexture(char *self, int b, int c) {
 void func_002B5CB0();
 void func_001BCB58();
 void func_001A3128();
-void func_002B5D48();
 void LoadGameModel(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -2981,7 +2976,6 @@ void LoadGameModel(char *self, int b, int c) {
 void func_002B5CB0();
 void func_001BCD78();
 void func_001A34A0();
-void func_002B5D48();
 void LoadRigidModel(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -2999,7 +2993,6 @@ void LoadRigidModel(char *self, int b, int c) {
 void func_002B5CB0();
 void func_001BDD88();
 void func_001A3818();
-void func_002B5D48();
 void LoadGameSkin(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -3017,7 +3010,6 @@ void LoadGameSkin(char *self, int b, int c) {
 void func_002B5CB0();
 void func_001BD208();
 void func_001A3B90();
-void func_002B5D48();
 void LoadBlendSkin(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -3035,7 +3027,6 @@ void LoadBlendSkin(char *self, int b, int c) {
 void func_002B5CB0();
 void func_001BFFA8();
 void func_001A3F08();
-void func_002B5D48();
 void LoadSkydome(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -3053,7 +3044,6 @@ void LoadSkydome(char *self, int b, int c) {
 void func_002B5CB0();
 void func_001BE570();
 void func_001A4280();
-void func_002B5D48();
 void LoadRigidModel2(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -3071,7 +3061,6 @@ void LoadRigidModel2(char *self, int b, int c) {
 void func_002B5CB0();
 void func_001BEE58();
 void func_001A45F8();
-void func_002B5D48();
 void LoadLOD(char *self, int b, int c) {
     char buf[0x20];
     void *tmp;
@@ -3236,7 +3225,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AB108);
 
 extern char D_002F6BA8[];
 void func_001AB218();
-void func_00181590();
 void func_001AB110(int a0, int a1) {
     *(int *)((char *)(a0) + 12) = (int)D_002F6BA8;
     func_001AB218();
@@ -3322,7 +3310,6 @@ void func_001AB3D0(void *arg0, int arg1) {
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AB420);
 
 void func_001AB218();
-void func_00181590();
 void func_001AB4C8(int a0, int a1) {
     *(int *)((char *)(a0) + 12) = (int)D_002F6BA8;
     func_001AB218();
@@ -3353,7 +3340,6 @@ int func_001AB538(int a0) {
 }
 
 void func_001ACB18();
-void func_00181590();
 void func_001AB590(char *self, int flags) {
     *(void **)(self + 0x48) = D_002F6B20;
     func_001ACB18(self, 2);
@@ -3508,7 +3494,6 @@ char *func_001AB968(char *a) { return *(char **)(*(char **)(a + 8) + 0xc) + *(sh
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AB980);
 
 void func_001ACB18();
-void func_00181590();
 void func_001ABAD8(char *self, int flags) {
     *(void **)(self + 0x48) = D_002F6B20;
     func_001ACB18(self, 2);
@@ -3756,7 +3741,6 @@ int func_001AC268(Arr_C268 *self, int key) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC360);
 
-int func_00203DC8();
 
 
 void *func_001AC368(void *arg0, int arg1, int arg2) {
@@ -3769,8 +3753,6 @@ void *func_001AC368(void *arg0, int arg1, int arg2) {
     return arg0;
 }
 
-void func_00203BA8();
-void func_00181590();
 void func_001AC3D0(int a0, int a1) {
     func_00203BA8((a0 + 24));
     if ((a1 & 0x1) != 0) {
@@ -3794,7 +3776,6 @@ void *func_001AC420(void *arg0, s32 arg1) {
     return arg0;
 }
 
-void func_00181590();
 
 
 void func_001A9BA8();
@@ -3910,7 +3891,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001AC6C0);
 
 extern void func_00181590(void *);
 
-void func_00181590();
 
 void func_001AC0C0();
 
@@ -3928,7 +3908,6 @@ void func_001AC6C8(int a0, int a1) {
     }
 }
 
-int func_001C0A40();
 void func_001AC730(int a0)
 {
   char *new_var;
@@ -4064,7 +4043,6 @@ __asm__(".set noreorder\nnop\nnop\n.set reorder");
 
 
 void func_001AC0C0();
-void func_00181590();
 void func_001ACA70(char *self, int flags) {
     *(void **)(self + 0x14) = D_002F6C00;
     func_001AC0C0(self, 2);
@@ -4426,7 +4404,6 @@ void func_001B99B8(f32 fp0) {
     func_001B7738(fp0, 1.0f);
 }
 
-int func_001B7AE0();
 extern int D_003A1120[16];
 
 void func_001B99E0(void) {
@@ -4549,10 +4526,8 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001BF700);
 
 extern char D_002F8D78[];
 extern char D_002F9318[];
-void func_00203BA8();
 void func_001A4E88();
 void func_001815F0();
-void func_00181590();
 void func_001BFB58(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F8D78;
@@ -4786,7 +4761,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C0AD8);
 
 #include "common.h"
 
-void *func_001816C8();
 
 void func_00205488();
 
@@ -5070,7 +5044,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C32C8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C3520);
 
-void func_00203BA8();
 void func_001A4E88();
 void func_001815F0();
 void func_001C3778(char *self, s32 flags) {
@@ -5101,7 +5074,6 @@ void func_001C3778(char *self, s32 flags) {
 
 void func_001A4E88();
 void func_001815F0();
-void func_00181590();
 void func_001C3820(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9318;
@@ -5128,7 +5100,6 @@ void func_001C3820(char *self, int flags) {
 }
 
 extern char D_002F95C0[];
-void func_00203BA8();
 void func_001A4FF0();
 void func_001815F0();
 void func_001C38C0(char *self, s32 flags) {
@@ -5158,10 +5129,8 @@ void func_001C38C0(char *self, s32 flags) {
 }
 
 extern char D_002F9228[];
-void func_00203BA8();
 void func_001A4FF0();
 void func_001815F0();
-void func_00181590();
 void func_001C3968(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9228;
@@ -5192,7 +5161,6 @@ void func_001C3968(char *self, int flags) {
 INCLUDE_ASM("asm/nonmatchings/cod/0A1328", func_001C3A20);
 
 extern char D_002F9570[];
-void func_00203BA8();
 void func_001A4780();
 void func_001815F0();
 void func_001C3B20(char *self, s32 flags) {
@@ -5222,10 +5190,8 @@ void func_001C3B20(char *self, s32 flags) {
 }
 
 extern char D_002F9188[];
-void func_00203BA8();
 void func_001A4780();
 void func_001815F0();
-void func_00181590();
 void func_001C3BC8(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9188;
@@ -5254,7 +5220,6 @@ void func_001C3BC8(char *self, int flags) {
 }
 
 extern char D_002F9520[];
-void func_00203BA8();
 void func_001A48E8();
 void func_001815F0();
 void func_001C3C80(char *self, s32 flags) {
@@ -5284,10 +5249,8 @@ void func_001C3C80(char *self, s32 flags) {
 }
 
 extern char D_002F90E8[];
-void func_00203BA8();
 void func_001A48E8();
 void func_001815F0();
-void func_00181590();
 void func_001C3D28(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F90E8;
@@ -5316,7 +5279,6 @@ void func_001C3D28(char *self, int flags) {
 }
 
 extern char D_002F94D0[];
-void func_00203BA8();
 void func_001A4A50();
 void func_001815F0();
 void func_001C3DE0(char *self, s32 flags) {
@@ -5346,10 +5308,8 @@ void func_001C3DE0(char *self, s32 flags) {
 }
 
 extern char D_002F9048[];
-void func_00203BA8();
 void func_001A4A50();
 void func_001815F0();
-void func_00181590();
 void func_001C3E88(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9048;
@@ -5378,7 +5338,6 @@ void func_001C3E88(char *self, int flags) {
 }
 
 extern char D_002F9480[];
-void func_00203BA8();
 void func_001A4BB8();
 void func_001815F0();
 void func_001C3F40(char *self, s32 flags) {
@@ -5408,10 +5367,8 @@ void func_001C3F40(char *self, s32 flags) {
 }
 
 extern char D_002F8FA8[];
-void func_00203BA8();
 void func_001A4BB8();
 void func_001815F0();
-void func_00181590();
 void func_001C3FE8(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F8FA8;
@@ -5440,7 +5397,6 @@ void func_001C3FE8(char *self, int flags) {
 }
 
 extern char D_002F9430[];
-void func_00203BA8();
 void func_001A4D20();
 void func_001815F0();
 void func_001C40A0(char *self, s32 flags) {
@@ -5470,10 +5426,8 @@ void func_001C40A0(char *self, s32 flags) {
 }
 
 extern char D_002F8F08[];
-void func_00203BA8();
 void func_001A4D20();
 void func_001815F0();
-void func_00181590();
 void func_001C4148(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F8F08;
@@ -5502,7 +5456,6 @@ void func_001C4148(char *self, int flags) {
 }
 
 extern char D_002F93E0[];
-void func_00203BA8();
 void func_001A5158();
 void func_001815F0();
 void func_001C4200(char *self, s32 flags) {
@@ -5532,10 +5485,8 @@ void func_001C4200(char *self, s32 flags) {
 }
 
 extern char D_002F8E68[];
-void func_00203BA8();
 void func_001A5158();
 void func_001815F0();
-void func_00181590();
 void func_001C42A8(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F8E68;
@@ -5564,7 +5515,6 @@ void func_001C42A8(char *self, int flags) {
 }
 
 extern char D_002F9390[];
-void func_00203BA8();
 void func_001A52C0();
 void func_001815F0();
 void func_001C4360(char *self, s32 flags) {
@@ -5594,10 +5544,8 @@ void func_001C4360(char *self, s32 flags) {
 }
 
 extern char D_002F8DC8[];
-void func_00203BA8();
 void func_001A52C0();
 void func_001815F0();
-void func_00181590();
 void func_001C4408(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F8DC8;
@@ -5805,7 +5753,6 @@ void func_001C6728(void) {
 
 void func_001A4FF0();
 void func_001815F0();
-void func_00181590();
 void func_001C6730(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F95C0;
@@ -5836,7 +5783,6 @@ void func_001C67D0(void) {
 
 void func_001A4780();
 void func_001815F0();
-void func_00181590();
 void func_001C67D8(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9570;
@@ -5864,7 +5810,6 @@ void func_001C67D8(char *self, int flags) {
 
 void func_001A48E8();
 void func_001815F0();
-void func_00181590();
 void func_001C6878(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9520;
@@ -5892,7 +5837,6 @@ void func_001C6878(char *self, int flags) {
 
 void func_001A4A50();
 void func_001815F0();
-void func_00181590();
 void func_001C6918(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F94D0;
@@ -5920,7 +5864,6 @@ void func_001C6918(char *self, int flags) {
 
 void func_001A4BB8();
 void func_001815F0();
-void func_00181590();
 void func_001C69B8(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9480;
@@ -5948,7 +5891,6 @@ void func_001C69B8(char *self, int flags) {
 
 void func_001A4D20();
 void func_001815F0();
-void func_00181590();
 void func_001C6A58(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9430;
@@ -5976,7 +5918,6 @@ void func_001C6A58(char *self, int flags) {
 
 void func_001A5158();
 void func_001815F0();
-void func_00181590();
 void func_001C6AF8(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F93E0;
@@ -6004,7 +5945,6 @@ void func_001C6AF8(char *self, int flags) {
 
 void func_001A52C0();
 void func_001815F0();
-void func_00181590();
 void func_001C6B98(char *self, int flags) {
     char *p;
     *(void **)(self + 0x14) = D_002F9390;

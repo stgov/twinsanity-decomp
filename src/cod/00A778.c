@@ -118,7 +118,6 @@ struct Buf16_0010C120 {
     unsigned short val;
     char pad[14];
 };
-void func_0011C258(struct Buf16_0010C120 *, void *);
 int func_0011EED8(struct Buf16_0010C120 *);
 int func_00197618(int);
 void func_0010A778(struct Self_0010C120 *, int, int);

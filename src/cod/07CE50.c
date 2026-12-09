@@ -21,7 +21,6 @@ extern char D_00323530[];
 extern char *D_00309728;
 
 void func_0029E408();
-int func_001F0E68();
 void func_001EC350();
 void func_00290170();
 
@@ -81,9 +80,7 @@ INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00180FC0);
 
 #include "common.h"
 
-void func_0018B730();
 
-void func_0011BF10();
 
 extern char D_002F5770[];
 
@@ -109,7 +106,6 @@ Obj_00180FE8 *func_00180FE8(Obj_00180FE8 *self) {
     func_0018B730();
     return self;
 }
-int func_002C72D4();
 int func_002C9168();
 int func_00181048(int arg0, int arg1, int arg2) {
     return func_002C9168(arg1, arg2, func_002C72D4(arg2)) == 0;
@@ -204,29 +200,23 @@ INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00181490);
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_001814E0);
 
 
-void *func_00181620(void *);
 void func_002044F8(void *, void *);
 void func_00181560(void *arg) {
     func_002044F8(func_00181620(arg), arg);
 }
 
 
-void *func_00181620(void *);
-void func_002045A8(void *, void *);
 void func_00181590(void *arg) {
     func_002045A8(func_00181620(arg), arg);
 }
 
 
-void *func_00181620(void *);
 void func_002044F8(void *, void *);
 void func_001815C0(void *arg) {
     func_002044F8(func_00181620(arg), arg);
 }
 
 
-void *func_00181620(void *);
-void func_002045A8(void *, void *);
 void func_001815F0(void *arg) {
     func_002045A8(func_00181620(arg), arg);
 }

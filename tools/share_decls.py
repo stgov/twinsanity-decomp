@@ -136,12 +136,79 @@ def analyze() -> tuple[dict[str, str], dict[str, list[str]], dict[str, set[str]]
     return chosen, reasons, remove
 
 
+BASIC_RET = re.compile(
+    r"^(?:(?:void|int|unsigned|signed|char|short|long|float|double)\s*)+\**$|^void \*+$"
+)
+PROMO_RE = re.compile(r"\b(char|short|float)\b(?!\s*\*)")
+
+
+def ret_of(sym: str, k: str) -> str:
+    return k.split(sym)[0].strip()
+
+
+def analyze_unify(exclude: set[str]) -> tuple[dict[str, str], dict[str, set[str]]]:  # noqa: C901
+    """Fase 3 (no conservadora; validar con la ROM): firmas en conflicto -> `R f();`.
+
+    R es el retorno de la definición en C o, sin definición, el más frecuente. En los
+    segmentos se quitan las declaraciones con otro retorno; quedan los prototipos con R.
+    """
+    in_header: set[str] = set()
+    if HEADER.exists():
+        in_header = set(SYM_RE.findall(HEADER.read_text(encoding="utf-8")))
+    forms: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    files: dict[str, set[str]] = defaultdict(set)
+    defs: dict[str, str] = {}
+    for path in sorted(SRC.glob("*.c")):
+        for _, line, depth in top_level_lines(path.read_text(encoding="utf-8")):
+            if depth or "INCLUDE_ASM" in line or "__attribute__" in line or "__asm__" in line:
+                continue
+            m = DECL_RE.match(line)
+            if m and m.group(1).startswith("func_"):
+                forms[m.group(1)][key(line)].add(norm(line))
+                files[m.group(1)].add(path.name)
+                continue
+            d = DEF_RE.match(line)
+            if d:
+                defs.setdefault(d.group(1), norm(line))
+                files[d.group(1)].add(path.name)
+    chosen: dict[str, str] = {}
+    remove: dict[str, set[str]] = {}
+    for sym, fk in forms.items():
+        if sym in in_header or sym in exclude or len(files[sym]) < 2:
+            continue
+        if sym in defs:
+            dk = key(defs[sym].rstrip("{ ").strip() + ";")
+            if "static" in dk or "inline" in dk or PROMO_RE.search(dk.split(sym, 1)[1]):
+                continue
+            ret = ret_of(sym, dk)
+        else:
+            count: dict[str, int] = defaultdict(int)
+            for k, ts in fk.items():
+                count[ret_of(sym, k)] += len(ts)
+            ret = max(sorted(count), key=lambda r: count[r])
+        if not BASIC_RET.match(ret):
+            continue
+        same = [k for k in fk if ret_of(sym, k) == ret]
+        if any(PROMO_RE.search(k.split(sym, 1)[1]) for k in same):
+            continue
+        knr = f"{ret}{'' if ret.endswith('*') else ' '}{sym}();"
+        chosen[sym] = knr
+        remove[sym] = {
+            t for k, ts in fk.items() if ret_of(sym, k) != ret or k == key(knr) for t in ts
+        }
+    return chosen, remove
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["scan", "apply"])
+    ap.add_argument("cmd", choices=["scan", "apply", "unify"])
     ap.add_argument("--exclude", nargs="*", default=[])
     args = ap.parse_args()
-    chosen, reasons, remove = analyze()
+    if args.cmd == "unify":
+        chosen, remove = analyze_unify(set(args.exclude))
+        reasons: dict[str, list[str]] = {}
+    else:
+        chosen, reasons, remove = analyze()
     for s in args.exclude:
         chosen.pop(s, None)
     print(f"compartibles: {len(chosen)}; descartados: {len(reasons)}")
@@ -159,7 +226,7 @@ def main() -> None:
         "#ifndef DECLS_H\n#define DECLS_H\n\n"
         "/* Declaraciones compartidas entre segmentos de src/cod\n"
         " * (generado por tools/share_decls.py).\n"
-        " * Solo símbolos con la misma declaración en todos los archivos que la usan. */\n\n"
+        " * Prototipos K&R `R f();` donde las firmas de los segmentos difieren. */\n\n"
         "/* Datos */\n"
         + "\n".join(data)
         + "\n\n/* Funciones */\n"
