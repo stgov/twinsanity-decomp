@@ -44,7 +44,8 @@ objdiff (`make report` / `make status`, categoría `game`; el SDK va aparte).
    regístralo con `tools/notes.py add --kind hypothesis ...` y sigue con otra tarea.
 9. **Solo commiteas en `agent/*`** y solo haces push al remote `agent` (`tools/agent_push.sh`).
    A `main` promueve un humano con `tools/promote.sh`. Antes de empezar, reclama
-   (`tools/next_task.sh`, ver `docs/WORKFLOW.md`).
+   (`tools/next_task.sh`, ver `docs/WORKFLOW.md`). Los hooks, `agent_push.sh`, `fn_try.py` y
+   `apply_batch.py` rechazan tocar funciones sin reclamo vigente y commitear fuera del contenedor.
 
 ## Comandos
 

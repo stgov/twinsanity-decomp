@@ -39,6 +39,18 @@ repos:
         entry: python3 tools/guard_no_binaries.py
         language: system
         pass_filenames: true
+      - id: guard-container
+        name: commits solo dentro del devcontainer
+        entry: python3 tools/guard_container.py
+        language: system
+        pass_filenames: false
+        always_run: true
+      - id: guard-claims
+        name: funciones tocadas con reclamo vigente
+        entry: uv run python tools/guard_claims.py
+        language: system
+        pass_filenames: false
+        files: ^src/.*\.c$
       - id: guard-commit-msg
         name: bloquear commits en main y validar mensaje
         entry: python3 tools/guard_commit_msg.py

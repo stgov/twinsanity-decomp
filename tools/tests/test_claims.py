@@ -55,3 +55,35 @@ def test_expired_claims_do_not_block(tmp_path: Path) -> None:
     db = tmp_path / "claims.db"
     assert run(db, "agent/a", "add", "func_00101000", "--hours", "-1") == 0
     assert run(db, "agent/b", "add", "func_00101000") == 0
+
+
+def test_require_needs_a_live_claim(tmp_path: Path) -> None:
+    db = tmp_path / "claims.db"
+    assert run(db, "agent/a", "require", "func_00101000") == 1
+    assert run(db, "agent/a", "add", "0x100000-0x110000") == 0
+    assert run(db, "agent/a", "require", "func_00101000") == 0
+    assert run(db, "agent/a", "require", "func_00200000") == 1
+
+
+def test_require_rejects_functions_claimed_by_others(tmp_path: Path) -> None:
+    db = tmp_path / "claims.db"
+    assert run(db, "agent/a", "add", "family:dtor") == 0
+    assert run(db, "agent/b", "add", "func_00101000") == 0
+    assert run(db, "agent/a", "require", "func_00200000") == 0  # la familia cubre lo libre
+    assert run(db, "agent/a", "require", "func_00101000") == 1
+
+
+def test_require_resolves_named_symbols_and_renews(tmp_path: Path) -> None:
+    conn = claims.connect(tmp_path / "claims.db")
+    try:
+        assert (
+            run(tmp_path / "claims.db", "agent/a", "add", "0x100000-0x110000", "--hours", "0.01")
+            == 0
+        )
+        syms = {"Render": 0x101000}
+        assert claims.require(conn, "agent/a", ["Render"], syms=syms, renew_hours=6) == []
+        row = conn.fetchall("SELECT expires_at FROM claims WHERE owner = ?", ("agent/a",))[0]
+        assert row["expires_at"] > claims.iso(claims.now() + claims.timedelta(hours=5))
+        assert claims.require(conn, "agent/a", ["Desconocida"], syms=syms) != []
+    finally:
+        conn.close()

@@ -7,6 +7,7 @@ del asm original (ignorando los campos con reubicación: %hi/%lo/gp_rel y jal).
 Uso:
     tools/fn_try.py try   func_XXXXXXXX archivo.c   # compara y muestra el diff si no coincide
     tools/fn_try.py apply func_XXXXXXXX archivo.c   # reemplaza el INCLUDE_ASM por ese C
+        # (apply y keep exigen que tu rama tenga un reclamo vigente sobre la función)
     tools/fn_try.py keep  func_XXXXXXXX archivo.c [--scratch URL]
         # casi-match: lo guarda como #ifdef NON_MATCHING / #else INCLUDE_ASM / #endif
         # (el build normal no cambia; `make nonmatching` lo compila y da su fuzzy %)
@@ -171,6 +172,9 @@ def main() -> None:
     source = Path(path).read_text(encoding="utf-8")
     if mode == "try":
         raise SystemExit(0 if show(name, source) else 1)
+    from claims import enforce
+
+    enforce([name])  # apply/keep editan src/: exigen reclamo vigente (docs/WORKFLOW.md)
     if mode == "keep":
         keep(name, source, scratch)
         return

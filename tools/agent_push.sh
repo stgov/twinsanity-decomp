@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Uso: tools/agent_push.sh
 # Sube la rama actual (agent/*) al repo de servicio. Nunca toca main.
+# Exige estar en el devcontainer y reclamos vigentes para las funciones tocadas desde main.
 set -euo pipefail
 
 cd "$(git rev-parse --show-toplevel)"
@@ -12,4 +13,6 @@ agent/*) ;;
     exit 1
     ;;
 esac
+python3 tools/guard_container.py
+uv run python tools/guard_claims.py --since main
 git push -u agent "${branch}"

@@ -13,6 +13,9 @@ Uso:
   tools/claims.py add <objetivo> [--note TEXTO] [--hours 6]   # falla si choca con otro dueño
   tools/claims.py list [--all]
   tools/claims.py check <objetivo>                            # código 1 si choca con otro dueño
+  tools/claims.py require [func ...] [--renew]                # código 1 si no tienes reclamo
+      # vigente que cubra esas funciones (o si son de otro); --renew alarga tus reclamos.
+      # Lo usan los hooks (tools/guard_claims.py), fn_try.py apply/keep y apply_batch.py.
   tools/claims.py release <objetivo> | --mine
   tools/claims.py sweep                                       # borra los caducados
 """
@@ -210,6 +213,79 @@ def claim_next_atomic(
     return None
 
 
+def _resolve_addr(name: str, syms: dict[str, int]) -> int | None:
+    if m := FUNC.match(name):
+        return int(m.group(1), 16)
+    return syms.get(name)
+
+
+def load_symbols() -> dict[str, int]:
+    try:
+        from tools.check_symbols import DEFAULT_SYMS, load_symbol_names
+    except ModuleNotFoundError:
+        from check_symbols import DEFAULT_SYMS, load_symbol_names  # type: ignore[no-redef]
+    return load_symbol_names(DEFAULT_SYMS)
+
+
+def require(
+    conn: DBConnection,
+    owner: str,
+    names: list[str],
+    syms: dict[str, int] | None = None,
+    renew_hours: float | None = None,
+) -> list[str]:
+    """Errores si `owner` no tiene reclamo vigente que cubra `names` o si otro dueño los tiene.
+
+    Un reclamo de familia cubre cualquier función que no esté reclamada por otro dueño (las
+    familias no tienen direcciones). Sin errores y con `renew_hours`, alarga los reclamos del dueño.
+    """
+    stamp = iso(now())
+    mine = conn.fetchall("SELECT * FROM claims WHERE owner = ? AND expires_at >= ?", (owner, stamp))
+    if not mine:
+        return [
+            f"'{owner}' no tiene reclamos vigentes: reclama con tools/next_task.sh "
+            "(o tools/claims.py add) antes de tocar funciones."
+        ]
+    targets = [Target(r["kind"], r["target"], int(r["lo"]), int(r["hi"])) for r in mine]
+    has_family = any(t.kind == "family" for t in targets)
+    syms = (
+        syms if syms is not None else ({} if all(FUNC.match(n) for n in names) else load_symbols())
+    )
+    errors: list[str] = []
+    for name in names:
+        addr = _resolve_addr(name, syms)
+        if addr is None:
+            errors.append(f"{name}: dirección desconocida (no es func_ ni está en symbol_addrs)")
+            continue
+        target = Target("func", name, addr, addr + 1)
+        clash = conflicts(conn, target, owner)
+        if clash:
+            errors.append(f"{name} está reclamada por otro agente: {describe(clash[0])}")
+        elif not has_family and not any(target.overlaps(t) for t in targets):
+            errors.append(f"{name} (0x{addr:08X}) está fuera de tus reclamos ({owner})")
+    if not errors and renew_hours:
+        expires = iso(now() + timedelta(hours=renew_hours))
+        with conn.transaction():
+            conn.execute(
+                "UPDATE claims SET expires_at = ? WHERE owner = ? AND expires_at < ?",
+                (expires, owner, expires),
+            )
+    return errors
+
+
+def enforce(names: list[str], owner: str | None = None, db: Path | None = None) -> None:
+    """Corta con SystemExit si el agente actual no puede tocar `names` (fn_try, apply_batch)."""
+    if os.environ.get("CI"):
+        return
+    conn = connect(db)
+    try:
+        errors = require(conn, owner or current_owner(), names, renew_hours=DEFAULT_HOURS)
+    finally:
+        conn.close()
+    if errors:
+        raise SystemExit("RECLAMO REQUERIDO:\n  " + "\n  ".join(errors))
+
+
 def cmd_add(args: argparse.Namespace) -> int:
     target = parse_target(args.target)
     conn = connect(args.db)
@@ -242,6 +318,21 @@ def cmd_check(args: argparse.Namespace) -> int:
         return 1 if clash else 0
     finally:
         conn.close()
+
+
+def cmd_require(args: argparse.Namespace) -> int:
+    conn = connect(args.db)
+    try:
+        errors = require(
+            conn, args.owner, args.names, renew_hours=DEFAULT_HOURS if args.renew else None
+        )
+    finally:
+        conn.close()
+    for err in errors:
+        print(err)
+    if not errors:
+        print("ok")
+    return 1 if errors else 0
 
 
 def cmd_list(args: argparse.Namespace) -> int:
@@ -313,6 +404,10 @@ def build_parser() -> argparse.ArgumentParser:
     check = sub.add_parser("check")
     check.add_argument("target")
     check.set_defaults(func=cmd_check)
+    req = sub.add_parser("require")
+    req.add_argument("names", nargs="*")
+    req.add_argument("--renew", action="store_true")
+    req.set_defaults(func=cmd_require)
     lst = sub.add_parser("list")
     lst.add_argument("--all", action="store_true")
     lst.add_argument("--json", action="store_true")

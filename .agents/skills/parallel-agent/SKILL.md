@@ -20,6 +20,9 @@ agentes se gestionan con `tools/claims.py`:
   (`func_XXXXXXXX`, rango `0xLO-0xHI` o `family:NOMBRE`). Si choca, elige otro objetivo.
 - Los reclamos caducan a las 6 h; al terminar, `tools/claims.py release --mine`.
 - Dos agentes ya duplicaron 500 funciones por no ver esto: reclama familias y rangos completos.
+- Es obligatorio: el hook `pre-commit`, `agent_push.sh`, `fn_try.py apply|keep` y `apply_batch.py`
+  bloquean funciones sin reclamo tuyo vigente o reclamadas por otro, y commits fuera del
+  contenedor. Cada commit renueva tus reclamos 6 h. Si te bloquea, reclama; no lo esquives.
 
 ## Ciclo
 

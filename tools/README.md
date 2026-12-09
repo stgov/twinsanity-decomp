@@ -6,6 +6,8 @@
 - `claims.py`: reclamos compartidos entre clones (`func_XXXXXXXX`, `0xLO-0xHI`, `family:NOMBRE`).
 - `cleanup_branches.sh`: limpieza segura (dry-run por defecto) de ramas ya archivadas en `archive/*`.
 - `guard_commit_msg.py` / `guard_no_binaries.py` / `agent_guard.py`: hooks de validación.
+- `guard_claims.py` / `guard_container.py`: hooks de coordinación (funciones tocadas con reclamo
+  vigente; commits solo en el devcontainer). También los corre `agent_push.sh`.
 - `clang_format_hook.py`: hook de pre-commit; clang-format solo en `.c`/`.h` nuevos y en bloques `NON_MATCHING`.
 - `sync_skills.py`: sincroniza `.agents/skills/` → `.claude/skills/`.
 

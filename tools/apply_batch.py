@@ -317,6 +317,12 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     candidates = load_candidates(args.json_files)
     print(f"Cargados {len(candidates)} candidatos.")
+    try:
+        from tools.claims import enforce
+    except ModuleNotFoundError:
+        from claims import enforce  # type: ignore[no-redef]
+
+    enforce(sorted(name for name, _ in candidates))  # el lote entero, dentro de tus reclamos
     verified = apply_batch(candidates, verify=not args.no_verify)
     print(f"Total aplicadas y verificadas: {len(verified)} / {len(candidates)}")
     return 0

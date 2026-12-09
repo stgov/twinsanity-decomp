@@ -41,6 +41,15 @@ humano ──tools/promote.sh──▼
 - **Reclamos**: un solo archivo SQLite compartido, `/git-auxiliares/claims.db`
   (montado en todos los contenedores; la cola nocturna de permuter se descartó). No hay servidor de base de datos. **El agente NO debe
   continuar sin reclamo**; solo usa `tools/claims.py --db <ruta>` local si el humano lo autoriza.
+- **Coordinación obligatoria** (no depende de que el agente lea esto):
+  - `tools/guard_claims.py` (hook `pre-commit` y `agent_push.sh`): si el diff toca funciones de
+    `src/*.c` (`INCLUDE_ASM` o definiciones `func_`), la rama debe tener un reclamo vigente que las
+    cubra y ningún otro agente puede tenerlas. Un reclamo `family:` cubre cualquier función libre.
+    Cada commit o push que pasa renueva tus reclamos 6 h. Se omite en `main` y en CI.
+  - `fn_try.py apply|keep` y `apply_batch.py` hacen el mismo chequeo antes de editar `src/`.
+  - `tools/guard_container.py` (hook `pre-commit` y `agent_push.sh`): commits y push solo dentro
+    del devcontainer. Un humano puede usar `ALLOW_HOST=1`; un agente, nunca.
+  - Prueba manual: `tools/claims.py require func_XXXXXXXX`.
 
 ## Integrar lotes generados por modelos (harness `twinsanity_finetune`)
 

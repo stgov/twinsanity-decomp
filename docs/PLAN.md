@@ -40,6 +40,9 @@ pendiente está en funciones de 256 B a 4 KB. El ciclo está en `docs/AGENT_LOOP
 - [ ] 9.13 Formateo masivo de `src/` con clang-format en un único commit coordinado, cuando no haya
   ramas `agent/match-*` abiertas. CA: `make verify` idéntico antes y después (probado en
   `src/cod/000100.c`: la ROM no cambia).
+- [x] 9.14 Coordinación obligatoria: reclamos exigidos por hooks, `agent_push.sh`, `fn_try.py` y
+  `apply_batch.py` (`tools/guard_claims.py`, `claims.py require`); commits solo en el contenedor
+  (`tools/guard_container.py`).
 - [ ] 9.5 Hito: 20 % del código del juego igualado.
 - [ ] 9.6 Desbloqueo: `.rodata` por archivo para funciones con jumptable (adelanta 8.1).
   CA: una función con `switch` igualada y `make verify` OK.
