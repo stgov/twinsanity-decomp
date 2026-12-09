@@ -35,6 +35,11 @@ pendiente está en funciones de 256 B a 4 KB. El ciclo está en `docs/AGENT_LOOP
 - [x] 9.11 Casi-matches versionados: bloques `#ifdef NON_MATCHING` (`fn_try.py keep`),
   `make nonmatching` con fuzzy % por función y columnas `fuzzy_pct`/`scratch` en `attempts.tsv`.
   CA: un bloque NON_MATCHING deja `make verify` en OK y aparece con su fuzzy % en el reporte.
+- [x] 9.12 `docs/CONTRIBUTING.md` (inglés) y hook de clang-format solo en `.c`/`.h` nuevos y bloques
+  `NON_MATCHING` (`tools/clang_format_hook.py`, clang-format 19 desde uv).
+- [ ] 9.13 Formateo masivo de `src/` con clang-format en un único commit coordinado, cuando no haya
+  ramas `agent/match-*` abiertas. CA: `make verify` idéntico antes y después (probado en
+  `src/cod/000100.c`: la ROM no cambia).
 - [ ] 9.5 Hito: 20 % del código del juego igualado.
 - [ ] 9.6 Desbloqueo: `.rodata` por archivo para funciones con jumptable (adelanta 8.1).
   CA: una función con `switch` igualada y `make verify` OK.

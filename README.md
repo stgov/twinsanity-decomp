@@ -95,7 +95,7 @@ Generates the objdiff report and shows matched game code per category (`game`, `
 | `make setup` | Installs dependencies with `uv`, git hooks, and syncs the agent skills |
 | `make split` | Disassembles `extern/SLUS_209.09` with splat |
 | `make build` | Builds the C and asm sources with Ninja |
-| `make nonmatching` | Build with `NON_MATCHING=1` (C for functions that do not match yet) |
+| `make nonmatching` | Compiles the `#ifdef NON_MATCHING` blocks (near-matches) and writes their fuzzy % to `build/report-nonmatching.json` |
 | `make verify` | Compares the rebuilt binary's SHA1 against the original and checks the map |
 | `make report` | objdiff report (`build/report.json`): matched code per unit and category — the official metric |
 | `make status` | Runs `make report`, prints the summary and updates `docs/progress.json` |
@@ -106,6 +106,12 @@ Generates the objdiff report and shows matched game code per category (`game`, `
 | `make lint` / `make fmt` | Style check / auto-fix with `ruff` |
 | `make check` | `lint`, pre-commit, `test`, skill sync and symbol format checks |
 | `make clean` | Removes `build/`, `asm/` and `build.ninja` |
+
+---
+
+## Contributing
+
+See [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md): setup, the per-function matching loop, `NON_MATCHING` blocks, conventions and how progress is measured.
 
 ---
 

@@ -28,6 +28,12 @@ repos:
         entry: uv run ruff format
         language: system
         types_or: [python, pyi]
+      # clang-format solo en .c/.h nuevos y en bloques NON_MATCHING (sin formateo masivo de src/).
+      - id: clang-format-new
+        name: clang-format (archivos nuevos y bloques NON_MATCHING)
+        entry: uv run python tools/clang_format_hook.py
+        language: system
+        files: ^(src|include)/.*\.[ch]$
       - id: no-game-binaries
         name: bloquear binarios y datos del juego
         entry: python3 tools/guard_no_binaries.py
