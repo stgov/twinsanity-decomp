@@ -53,7 +53,10 @@ def compile_words(name: str, source: str, tag: str = "t") -> tuple[list[tuple[st
     src = Path(f"build/{tag}_{name}.c")
     obj = Path(f"build/{tag}_{name}.o")
     src.write_text(source)
-    cmd = ["tools/ee-gcc", "-c", "-O2", "-G" + os.environ.get("GN", "8"), "-Iinclude"]
+    cmd = ["tools/ee-gcc", "-c", "-O2", "-G" + os.environ.get("GN", "8")]
+    if os.environ.get("NO_SHARED_DECLS") == "1":
+        cmd.append("-DNO_SHARED_DECLS")
+    cmd.append("-Iinclude")
     res = subprocess.run([*cmd, "-o", str(obj), str(src)], capture_output=True, text=True)
     if res.returncode:
         return [], res.stderr

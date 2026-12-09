@@ -102,3 +102,22 @@ def test_replace_include_asm_swallows_nonmatching_block() -> None:
 def test_sanitize_ignores_decls_only_inside_nonmatching_blocks() -> None:
     clean = sanitize_snippet_for_file(NM_FILE, "extern int D_1;\nvoid func_2(void) {}", "func_2")
     assert "extern int D_1;" in clean  # en el build normal D_1 no está declarado
+
+
+def test_sanitize_snippet_strips_decls_h_symbols() -> None:
+    shared_decls = "extern char D_002F0008[];\nint func_0015D178();\n"
+    snippet = (
+        "extern char D_002F0008[];\n"
+        "int func_0015D178(int a);\n"
+        "extern int D_LOCAL_NEW;\n"
+        "void func_00200000(void) {\n"
+        "    D_LOCAL_NEW = func_0015D178(0);\n"
+        "}\n"
+    )
+    cleaned = sanitize_snippet_for_file(
+        '#include "common.h"\n', snippet, shared_decls_text=shared_decls
+    )
+    assert "extern char D_002F0008[];" not in cleaned
+    assert "int func_0015D178(int a);" not in cleaned
+    assert "extern int D_LOCAL_NEW;\n" in cleaned
+    assert "void func_00200000(void)" in cleaned

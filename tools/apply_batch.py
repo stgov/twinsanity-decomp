@@ -21,6 +21,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SRC_COD_DIR = ROOT / "src" / "cod"
 DB_PATH = ROOT / "build" / "functions.db"
+DECLS_H_PATH = ROOT / "include" / "decls.h"
 
 _EXTERN_DECL_RE = re.compile(
     r"^\s*extern\b[^;{}]*?\b([A-Za-z_][A-Za-z0-9_]*)\s*(?:\[[^\]]*\]|\([^;]*\))?\s*;\s*$"
@@ -103,8 +104,14 @@ def _symbol_declared_in_file(file_text: str, sym: str) -> bool:
     return False
 
 
-def sanitize_snippet_for_file(file_text: str, snippet: str, name: str | None = None) -> str:
-    """Omite declaraciones extern/prototipos top-level si el símbolo ya existe en `file_text`.
+def sanitize_snippet_for_file(
+    file_text: str,
+    snippet: str,
+    name: str | None = None,
+    shared_decls_text: str = "",
+) -> str:
+    """Omite declaraciones extern/prototipos top-level si el símbolo ya existe en `file_text`
+    o en `shared_decls_text` (include/decls.h).
 
     Con `name`, solo cuenta lo declarado ANTES del `INCLUDE_ASM` de esa función: una declaración
     posterior no sirve en ese punto (daba `undeclared` / `used prior to declaration`).
@@ -129,7 +136,10 @@ def sanitize_snippet_for_file(file_text: str, snippet: str, name: str | None = N
                 if m_proto:
                     sym = m_proto.group(1)
 
-            if sym is not None and _symbol_declared_in_file(file_text, sym):
+            if sym is not None and (
+                _symbol_declared_in_file(file_text, sym)
+                or (shared_decls_text and _symbol_declared_in_file(shared_decls_text, sym))
+            ):
                 continue
 
         if "{" in line or "}" in line:
@@ -210,8 +220,15 @@ def apply_batch(
     verify: bool = True,
     src_cod_dir: Path = SRC_COD_DIR,
     db_path: Path = DB_PATH,
+    decls_path: Path | None = None,
 ) -> list[str]:
     """Aplica candidatos por archivo C, compila objetos y verifica ROM completa."""
+    if decls_path is None and src_cod_dir == SRC_COD_DIR:
+        decls_path = DECLS_H_PATH
+    shared_decls = (
+        decls_path.read_text(encoding="utf-8") if (decls_path and decls_path.is_file()) else ""
+    )
+
     by_file: dict[Path, list[tuple[str, str]]] = {}
     missing: list[str] = []
 
@@ -234,8 +251,11 @@ def apply_batch(
     # 1. Aplicar y compilar por archivo (.o)
     for c_path, items in by_file.items():
         cur_text = orig_texts[c_path]
+        decls_for_file = shared_decls if '#include "common.h"' in cur_text else ""
         for name, code in items:
-            clean = sanitize_snippet_for_file(cur_text, code, name)
+            clean = sanitize_snippet_for_file(
+                cur_text, code, name, shared_decls_text=decls_for_file
+            )
             cur_text = _replace_include_asm(cur_text, name, clean)
         c_path.write_text(cur_text, encoding="utf-8")
 
@@ -252,7 +272,9 @@ def apply_batch(
         good_text = orig_texts[c_path]
         c_path.write_text(good_text, encoding="utf-8")
         for name, code in items:
-            clean = sanitize_snippet_for_file(good_text, code, name)
+            clean = sanitize_snippet_for_file(
+                good_text, code, name, shared_decls_text=decls_for_file
+            )
             cand_text = _replace_include_asm(good_text, name, clean)
             c_path.write_text(cand_text, encoding="utf-8")
             if _compile_object(c_path):
@@ -288,7 +310,8 @@ def apply_batch(
     verified = []
     for c_path, name, code in compiled_entries:
         prev_text = c_path.read_text(encoding="utf-8")
-        clean = sanitize_snippet_for_file(prev_text, code, name)
+        decls_for_file = shared_decls if '#include "common.h"' in prev_text else ""
+        clean = sanitize_snippet_for_file(prev_text, code, name, shared_decls_text=decls_for_file)
         c_path.write_text(_replace_include_asm(prev_text, name, clean), encoding="utf-8")
         if _make_build_verify():
             verified.append(name)
