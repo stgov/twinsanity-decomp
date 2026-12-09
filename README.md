@@ -12,7 +12,7 @@ El objetivo es reconstruir el código fuente en C (C89) que, al compilarse con e
 - **Hash SHA1 esperado**: `87610adfac9955e5987c611083e4db4a7d0a9738`
 - **Compilador**: SN Systems ProDG `ee-gcc 2.95.3` build 1.36 (`cc1` vía `wibo`), flags `-O2 -G8 -fopt-stack -mno-check-zero-division`; driver y ensamblador de `ee-gcc 2.9-991111`. Detalles en `docs/COMPILER.md`
 - **Build matching asm**: 100% OK (reensamblado y verificación continua con `make verify`)
-- **Progreso en C**: En progreso activo (`src/cod/000100.c` y siguientes). Consulta `make status` o `docs/progress.json`.
+- **Progreso en C**: ~15 % de los bytes de `.text` y ~46 % de las funciones (2026-12-08). La métrica principal es el % de bytes: `make status` o `docs/progress.json`.
 
 ---
 
@@ -82,7 +82,7 @@ OK: 87610adfac9955e5987c611083e4db4a7d0a9738 (SLUS_209.09.rom)
 ```bash
 make status
 ```
-Muestra el resumen del plan, porcentaje de funciones en C y estadísticas de `build/functions.db`.
+Muestra el porcentaje de bytes y de funciones igualadas, el avance del plan y estadísticas de `build/functions.db`.
 
 ---
 
@@ -90,6 +90,21 @@ Muestra el resumen del plan, porcentaje de funciones en C y estadísticas de `bu
 
 | Comando | Descripción |
 |---|---|
+| `make setup` | Instala dependencias con `uv`, hooks de git y sincroniza las skills de agentes |
+| `make split` | Desensambla el ejecutable `extern/SLUS_209.09` usando splat |
+| `make build` | Compila el código fuente en C y asm con Ninja |
+| `make nonmatching` | Build con `NON_MATCHING=1` (C de funciones aún no igualadas) |
+| `make verify` | Compara el SHA1 del binario generado contra el original y revisa el mapa |
+| `make status` | Reporte de avance (% de bytes) y actualiza `docs/progress.json` |
+| `make dashboard` | Dashboard web en vivo (historial de `main`, ramas `agent/*`, reclamos) |
+| `make doctor` | Diagnóstico del entorno |
+| `make info` | Inspecciona el ELF original |
+| `make test` | Ejecuta la suite de pruebas unitarias (`pytest`) |
+| `make lint` / `make fmt` | Validación / corrección de estilo con `ruff` |
+| `make check` | `lint`, pre-commit, `test`, skills sincronizadas y formato de símbolos |
+| `make clean` | Limpia `build/`, `asm/` y `build.ninja` |
+
+---|---|
 | `make setup` | Instala dependencias con `uv` y configura hooks de git |
 | `make split` | Desensambla el ejecutable `extern/SLUS_209.09` usando splat |
 | `make build` | Compila el código fuente en C y asm con Ninja |
@@ -105,21 +120,21 @@ Muestra el resumen del plan, porcentaje de funciones en C y estadísticas de `bu
 
 ## Estructura del Repositorio
 
-- `config/`: Configuración de splat (`SLUS_209.09.yaml`) y mapa de símbolos (`symbol_addrs.txt`).
-- `src/`: Código fuente descompilado en C (reemplaza progresivamente a los archivos de `asm/`).
-- `include/`: Cabeceras C (`types.h`, `include_asm.h`, macros de hardware PS2).
-- `tools/`: Herramientas de automatización:
-  - `fn_db.py`: Base de datos SQLite (`build/functions.db`) para coordinar la decompilación por función.
-  - `verify.py`: Verificador de integridad SHA1.
-  - `status.py`: Generador de reportes de avance y métricas.
-  - `diff_fn.sh`: Wrapper para comparación gráfica con `asm-differ`.
-  - `ee_as_filter.py`: Filtro para compatibilidad de ensamblador Sony y mitigación de riesgos de pipeline en R5900.
-  - `tests/`: Suite de pruebas unitarias ejecutada en CI.
-- `docs/`: Documentación del proyecto:
-  - `docs/PLAN.md`: Plan de trabajo dividido en fases.
-  - `docs/NOTES.md`: Notas técnicas de arquitectura, hardware R5900 y compilador.
-  - `docs/AGENT_LOOP.md`: Flujo y directrices para agentes autónomos de decompilación.
-  - `docs/WORKFLOW.md`: Convenciones de ramas, servicio y promoción en git.
+- `config/`: splat (`SLUS_209.09.yaml`), símbolos (`symbol_addrs.txt`), pistas de nombres de la versión
+  PAL (`pal_names.tsv`) y registro de intentos por función compartido entre clones (`attempts.tsv`).
+- `src/`: código C reconstruido; las funciones aún no igualadas siguen como `INCLUDE_ASM`.
+- `include/`: cabeceras C (`common.h`, `include_asm.h`, `decls.h`...).
+- `tools/`: automatización (índice en [`tools/README.md`](tools/README.md)): build y verificación,
+  base de funciones (`fn_db.py`), ciclo por función (`fn_try.py`, `asm_index.py`, `m2c_fn.sh`,
+  `permute_fn.py`), flujo de ramas y reclamos entre agentes, notas (`notes.py`).
+- `docs/`:
+  - `PLAN.md`: fase activa y tareas pendientes (fases cerradas en `docs/history/`).
+  - `AGENT_LOOP.md`: el ciclo de trabajo del agente matcher (única fuente).
+  - `WORKFLOW.md`: ramas `agent/*`, reclamos y promoción a `main`.
+  - `COMPILER.md`: compilador, flags y evidencia.
+  - `notes/`: un archivo por hallazgo (`tools/notes.py search`); `NOTES.md` explica dónde va cada cosa.
+- `AGENTS.md` (cargado por `CLAUDE.md` y `GEMINI.md`) y `.agents/skills/` (copiadas a `.claude/skills/`):
+  reglas y skills para agentes de código.
 
 ---
 

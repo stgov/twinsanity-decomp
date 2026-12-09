@@ -14,5 +14,17 @@ uv run python tools/notes.py list --topic compiler --limit 10
 uv run python tools/notes.py show <slug>
 ```
 
-El historial anterior al 2026-11-14 fue importado en `docs/notes/` (37 archivos).
 El índice FTS5 se regenera automáticamente en `build/notes.db` (no se commitea).
+
+## Dónde va cada cosa
+
+| Qué aprendiste                                   | Dónde                                                     |
+|--------------------------------------------------|-----------------------------------------------------------|
+| Intento fallido en una función concreta           | `tools/mark_stuck.sh func_X "<qué probaste>"` → `config/attempts.tsv` |
+| Hallazgo o trampa nueva (1 caso)                  | `tools/notes.py add --kind finding` (o `gotcha`)                |
+| Patrón que ya funcionó en 2+ funciones            | `.agents/skills/match-function/references/patrones.md` (y `tools/sync_skills.py`) |
+| Duda sin confirmar                                | `tools/notes.py add --kind hypothesis`                    |
+| Bitácora de la rama (qué probé hoy)               | `docs/agent-log/<slug>.md` (no llega a `main`)            |
+
+Los lotes de modelos del harness `twinsanity_finetune` también deben dejar sus hallazgos aquí
+(ver la nota `2026-12-09-candidatos-de-modelos-...`), no solo en el `docs/NOTES.md` de ese repo.

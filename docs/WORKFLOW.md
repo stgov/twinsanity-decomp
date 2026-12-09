@@ -19,12 +19,11 @@ humano ──tools/promote.sh──▼
 
 ## Ciclo
 
-1. Agente: `tools/agent_start.sh f1-verify-py`, trabaja, commitea cuantas veces quiera,
+1. Agente: `tools/next_task.sh --family|--target ... --slug <slug>` (matching; reclama y crea la rama)
+   o `tools/agent_start.sh <slug>` (docs/tooling), trabaja, commitea cuantas veces quiera,
    `tools/agent_push.sh`.
 2. Humano: revisa `git log main..agent/agent/f1-verify-py` y el diff.
 3. Aceptada: `tools/promote.sh f1-verify-py -m "feat(tools): verify.py"`.
-   Hasta cerrar la Fase 1 `make verify` no existe: usa `--skip-verify` (queda anotado en
-   el trailer `Verified:`).
 4. Rechazada: no se hace nada; la rama queda en `agent` como historial.
 
 ## Notas
@@ -36,8 +35,23 @@ humano ──tools/promote.sh──▼
 - `docs/agent-log/` nunca llega a `main`: `promote.sh` lo elimina del squash.
 - Instalar hooks tras clonar: `make setup`.
 - Ramas paralelas: un clon aparte por agente (los `git worktree` guardan rutas absolutas
-  y no funcionan entre host y contenedor). Se retoma en la tarea 6.4 del plan.
+  y no funcionan entre host y contenedor). Existen `D:	winsanity-w2` … `w5`, cada uno con su
+  contenedor; skill `parallel-agent`.
 - Un humano que deba commitear directo en `main` puede usar `ALLOW_MAIN=1 git commit ...`.
-- **Reclamos y cola de permuter**: un solo archivo SQLite compartido, `/git-auxiliares/claims.db`
-  (montado en todos los contenedores). No hay servidor de base de datos. **El agente NO debe
+- **Reclamos**: un solo archivo SQLite compartido, `/git-auxiliares/claims.db`
+  (montado en todos los contenedores; la cola nocturna de permuter se descartó). No hay servidor de base de datos. **El agente NO debe
   continuar sin reclamo**; solo usa `tools/claims.py --db <ruta>` local si el humano lo autoriza.
+
+## Integrar lotes generados por modelos (harness `twinsanity_finetune`)
+
+Los candidatos del harness (SFT/RL, Molab, `llama-server`) entran como cualquier lote:
+
+1. `tools/next_task.sh --target 0xLO-0xHI --slug match-<lote>` (o `family:<lote>`).
+2. Convierte los descubrimientos a `lote.json` (`{"func_X": "<C sin #include>"}`) y aplica con
+   `uv run python tools/apply_batch.py lote.json`: deduplica `extern`/prototipos, compila el `.o`,
+   corre `make verify`, revierte lo que falle y marca `done` en `fn_db`. No pegues a mano ni hace falta
+   `make clean && make split` por lote.
+3. Para los que no entraron, `tools/fn_db.py stuck func_X --score <instrucciones distintas> --notes "<lote> sim=0.NN"` (menor = mejor): así
+   `config/attempts.tsv` refleja el mejor intento y otros agentes no repiten a ciegas.
+4. Hallazgos generales del lote → `tools/notes.py add` (no solo en el `docs/NOTES.md` del harness).
+5. `make check`, commit `match(cod): ...`, `tools/agent_push.sh`, `tools/claims.py release --mine`.

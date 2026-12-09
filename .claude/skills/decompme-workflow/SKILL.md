@@ -1,10 +1,10 @@
 ---
 name: decompme-workflow
 description: >-
-  Use this skill when deciding whether to use decomp.me or decomp-permuter for
-  Crash Twinsanity (PS2, SLUS_209.09), when preparing a PS2 ee-gcc2.9 scratch on
-  decomp.me, or when exporting/running decomp-permuter on stubborn or high-impact
-  template functions that did not match within 5 manual cycles.
+  Decidir entre decomp.me y decomp-permuter para Crash Twinsanity (PS2, SLUS_209.09), preparar un
+  scratch PS2 ee-gcc en decomp.me o exportar/correr decomp-permuter sobre funciones atascadas o
+  plantillas de alto impacto que no igualaron en 5 ciclos manuales. El permuter se usa a mano; la cola
+  nocturna desatendida se descartó.
 ---
 
 # decomp.me & decomp-permuter Workflow (PS2 / SLUS_209.09)
@@ -21,7 +21,7 @@ description: >-
 
 ## Compiler & Context Setup for `decomp.me`
 
-- **Platform / Preset:** PS2 Emotion Engine (`ps2/ee-gcc2.9-991111b-r4` in `decompme/compilers`).
+- **Platform / Preset:** PS2 Emotion Engine (`ps2/ee-gcc2.9-991111b-r4` in `decompme/compilers`). The retail compiler is SN ProDG `ee-gcc 2.95.3` build 1.36 (`docs/COMPILER.md`); if decomp.me and the local `fn_try.py` disagree, trust the local one.
 - **Flags:** `-O2 -G8` (matching `tools/ee-gcc` in `build.ninja`).
 - **Context (`Context` tab):**
   - Include the minimal `common.h` typedefs (`s8`, `u8`, `s16`, `u16`, `s32`, `u32`, `f32`, `f64`).

@@ -4,7 +4,7 @@ kind: finding
 target: null
 author: legacy-import
 date: '2026-10-14'
-title: Notas heredadas sin fecha
+title: 'Notas heredadas: fn_try no detecta relleno de alineación'
 ---
 
 ## Aviso: fn_try no detecta relleno de alineacion

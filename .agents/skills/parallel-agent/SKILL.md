@@ -8,7 +8,8 @@ description: "Trabajar como segundo agente en paralelo en el repo de Crash Twins
 ## Aislamiento
 
 Un worktree de git no sirve entre host y contenedor. Cada agente necesita **su propio clon y su
-propio contenedor** (compose con otro nombre de proyecto). Reparte el trabajo por archivo/segmento:
+propio contenedor** (compose con otro nombre de proyecto). Ya existen `D:	winsanity-w2` … `w5`
+(contenedores `twinsanity-wN-dev-1`); mira `git status -sb` en cada uno antes de elegir. Reparte el trabajo por archivo/segmento:
 dos agentes nunca editan el mismo `src/cod/*.c`. Los archivos compartidos
 (`config/*.yaml`, `include/`, `docs/PLAN.md`) los toca solo uno por tanda.
 
@@ -22,7 +23,8 @@ agentes se gestionan con `tools/claims.py`:
 
 ## Ciclo
 
-1. `tools/agent_start.sh <slug>` → rama `agent/<slug>`; nunca commitees en `main`.
+1. `tools/next_task.sh --family|--target ... --slug <slug>` (reclamo + rama `agent/<slug>`);
+   `tools/agent_start.sh <slug>` solo para tareas sin reclamo (docs, tooling). Nunca commitees en `main`.
 2. Trabaja, `make verify` y `make check` en verde antes de cada commit.
 3. Commit atómico `tipo(ámbito): resumen` (hooks validan formato y bloquean `main`).
 4. `tools/agent_push.sh` (solo empuja `agent/*` al remoto `agent`).

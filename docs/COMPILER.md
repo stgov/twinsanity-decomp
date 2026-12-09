@@ -38,7 +38,7 @@ Este documento registra la versión del compilador, banderas de optimización y 
 
 ## 3. Evidencia Empírica: 5 Funciones Hoja Matcheadas al 100%
 
-Todas las siguientes funciones fueron probadas mediante `tools/test_candidates.py` comparando el bytecode extraído de la sección `.text` del `.o` compilado contra los bytes exactos de `extern/SLUS_209.09.rom`:
+Todas las siguientes funciones fueron probadas mediante un script temporal (`tools/test_candidates.py`, ya retirado; hoy el equivalente es `tools/fn_try.py try`) comparando el bytecode extraído de la sección `.text` del `.o` compilado contra los bytes exactos de `extern/SLUS_209.09.rom`:
 
 ### 1. `func_00101538` (VRAM `0x00101538`, tamaño 8 bytes)
 

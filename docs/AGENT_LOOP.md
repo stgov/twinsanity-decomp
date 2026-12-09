@@ -1,9 +1,10 @@
 # AGENT_LOOP.md — Guía y protocolo para agentes matcher
 
 Este documento es la **única** definición del ciclo y del prompt del agente matcher para
-Crash Twinsanity (C compatible byte a byte con `ee-gcc 2.9-ee-991111-01 -O2 -G8`).
-`AGENTS.md` fija las reglas y el flujo de ramas; `docs/PLAN.md` y la skill `match-function`
-enlazan aquí en vez de repetir el ciclo. Si cambias el ciclo, cámbialo solo en este archivo.
+Crash Twinsanity (C compatible byte a byte con SN ProDG `ee-gcc 2.95.3` build 1.36, `-O2 -G8`;
+ver `docs/COMPILER.md`).
+`AGENTS.md` fija las reglas; `docs/WORKFLOW.md`, ramas y reclamos; la skill `match-function` y su
+`references/patrones.md`, los trucos de C. Si cambias el ciclo, cámbialo solo en este archivo.
 
 ---
 
@@ -38,8 +39,10 @@ ensamblado original byte a byte, priorizando bytes (familias y funciones mediana
    `tools/apply_batch.py lote.json`).
 5. Al cerrar un lote (no después de cada función): `make build && make verify` (OK)
    y `make check`. Luego `tools/mark_done.sh` por función y commit `match(<archivo>): ...`.
-6. Si tras 5 ciclos no coincide: `git restore` del C y
-   `tools/mark_stuck.sh <func> "<qué probaste>"`; si aprendiste algo, `tools/notes.py add`.
+6. Si tras 5 ciclos no coincide: `git restore` del C y **siempre**
+   `tools/mark_stuck.sh <func> "<qué probaste>"` (queda en `config/attempts.tsv` para el resto
+   de agentes). Si aprendiste algo general, `tools/notes.py add`; si ya se repitió en 2+ funciones,
+   añádelo a `.agents/skills/match-function/references/patrones.md`.
 
 Reglas críticas:
 - "MATCH" de fn_try es una pista; la verdad es `make verify`. Nunca done sin verify OK.
@@ -87,46 +90,13 @@ flowchart TD
 
 ---
 
-## Patrones conocidos de la Emotion Engine y GCC 2.9
-
-### 1. Tail calls y destructores de C++
-- En C puro, GCC 2.9 optimiza llamadas terminales a funciones `void` (`f(); return;`) convirtiendo `jal f` en `j f`.
-- Si el código original tiene `jal f; ld ra, 0(sp); jr ra`, suele deberse a que era un método C++ con un destructor de clase en el ámbito o retorno void con cleanup.
-- **Solución:** Agregar `__asm__ volatile ("");` al final de la función para inhibir la optimización de tail call sin emitir instrucciones adicionales.
-
-### 2. Operaciones Coprocesador 1 (FPU / floats)
-- El compilador `ee-gcc 2.9` emite `#nop` tras instrucciones `li.s`, `mtc1`, `lwc1` debido al Haifa scheduler.
-- El filtro `tools/ee_as_filter.py` convierte automáticamente `#nop` a `nop` cuando la instrucción anterior involucra COP1.
-- Constantes flotantes comunes encontradas:
-  * `0x43000000` = `128.0f`
-  * `0x43400000` = `192.0f`
-
-### 3. Punteros y variables globales vs `.sdata` (`-G8`)
-- Con `-G8`, cualquier variable o puntero de tamaño $\le 8$ bytes se direcciona mediante `$gp_rel(sym)($28)`.
-- Si un símbolo está en `.rodata` o `.data` fuera del rango de GP (p. ej. arrays o vtables globales), debe declararse como array:
-  ```c
-  extern char D_002EC158[];  /* Correcto: emite lui/addiu (%hi/%lo) */
-  /* extern void *D_002EC158; -> Incorrecto: asume .sdata y causa error de enlace */
-  ```
-
-### 4. Estructuras de iterador
-- En el código del juego (`src/cod/000100.c`), los iteradores siguen un patrón de 3 campos:
-  * `self[0]`: puntero a vtable o tipo.
-  * `self[1]`: puntero a contenedor (`cont[1]` es la capacidad o longitud).
-  * `self[2]`: índice entero actual.
-- `func_00101538`: `ptr[2] = 0;` (begin).
-- `func_00101540`: `ptr[2] = self[1][1] - 1;` (end).
-- `func_00101558`: `ptr[2]--;`
-- `func_00101700`: `ptr[2]++;`
-- `func_001016D0`: `return (idx < 0 || (u32)idx >= (u32)self[1][1]);` (comprobación de fin).
-
 ---
 
-## Presupuesto y selección de modelos
+## Conocimiento acumulado
 
-- **Funciones pequeñas ($\le 64$ bytes, hojas, getters/setters, destructores simples):**
-  Modelo rápido/económico (`flash` o equivalente). Suelen resolverse en 1 o 2 iteraciones.
-- **Funciones medianas y complejas ($> 64$ bytes, loops, switches, llamadas múltiples):**
-  Modelo de razonamiento (`pro` o superior).
-- **Límite estricto de intentos:**
-  5 intentos máximo por función. Si no hay convergencia, registrar hallazgos y marcar `stuck`.
+- Trucos de C que cambian el asm y callejones sin salida: skill `match-function`,
+  `references/patrones.md` (léelo cuando el diff no cierre, no antes).
+- Hallazgos puntuales: `tools/notes.py search "<palabras>"`; intentos previos por función:
+  `grep func_X config/attempts.tsv`.
+- Candidatos generados por modelos (harness `twinsanity_finetune`): se integran con
+  `tools/apply_batch.py` como cualquier lote; ver `docs/WORKFLOW.md`.

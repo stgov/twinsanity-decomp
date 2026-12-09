@@ -2,58 +2,10 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 41,
-    "total_tasks": 51,
-    "percent": 80.39,
+    "completed_tasks": 3,
+    "total_tasks": 13,
+    "percent": 23.08,
     "phases": [
-      {
-        "name": "Fase 0 — Higiene del repo y andamiaje para agentes",
-        "completed": 10,
-        "total": 10,
-        "next_pending": null
-      },
-      {
-        "name": "Fase 1 — Build reproducible desde asm (HITO CRÍTICO)",
-        "completed": 6,
-        "total": 6,
-        "next_pending": null
-      },
-      {
-        "name": "Fase 2 — Identificar el compilador",
-        "completed": 4,
-        "total": 4,
-        "next_pending": null
-      },
-      {
-        "name": "Fase 3 — Herramientas de matching",
-        "completed": 4,
-        "total": 4,
-        "next_pending": null
-      },
-      {
-        "name": "Fase 4 — Segmentar `.text` en archivos fuente",
-        "completed": 4,
-        "total": 4,
-        "next_pending": null
-      },
-      {
-        "name": "Fase 5 — Base de datos de funciones",
-        "completed": 3,
-        "total": 3,
-        "next_pending": null
-      },
-      {
-        "name": "Fase 6 — Bucle de agente por función",
-        "completed": 4,
-        "total": 4,
-        "next_pending": null
-      },
-      {
-        "name": "Fase 7 — Calidad y automatización",
-        "completed": 3,
-        "total": 3,
-        "next_pending": null
-      },
       {
         "name": "Fase 8 — Después del matching",
         "completed": 0,

@@ -1,12 +1,14 @@
 ---
 name: bulk-trivial
-description: Convertir en lote a C las funciones triviales de Crash Twinsanity (return N, stubs vacíos, wrappers de una llamada, loads/stores sobre el primer argumento) reconociendo su patrón de asm. Úsala cuando el usuario pida avanzar rápido, "muchas funciones", subir el porcentaje de funciones igualadas o decompilar en masa.
+description: Convertir en lote a C las funciones triviales de Crash Twinsanity (return N, stubs vacíos, wrappers de una llamada, loads/stores sobre el primer argumento) con tools/gen_trivial.py. Úsala solo cuando el usuario pida explícitamente un lote de triviales o una regla nueva de gen_trivial; el filón está casi agotado y la prioridad del proyecto son los bytes (familias y funciones medianas, skill match-function).
 ---
 
 # Conversión masiva de funciones triviales
 
-Es la forma más barata de subir el número de funciones igualadas: cientos por tanda. No toca
-funciones con ramas ni lógica; para esas usa `match-function`.
+> **Estado (2026-12):** filón casi agotado (ver "límites" abajo). Las triviales que quedan suman poco:
+> la métrica es % de bytes. Úsala solo si te lo piden.
+
+Convierte cientos de funciones sin lógica por tanda. No toca funciones con ramas; para esas usa `match-function`.
 
 ## Flujo
 
