@@ -20,10 +20,12 @@ NTSC-U (`SLUS_209.09`) con matching byte a byte, así que lo usamos como **pista
 
 ## Cómo emparejar
 
-1. Descarga (o clona en un directorio temporal fuera del repo) y copia su `symbol_addrs.txt` a
-   `build/pal_syms.txt`.
-2. `uv run python tools/align_pal.py` → `build/pal_ntsc_align.json`. Empareja por la secuencia de
-   tamaños de función (difflib): ~3.600 de 8.300 funciones, ~1.100 con nombre. Las direcciones
+1. Clona el repo PAL en un directorio temporal fuera del repo y copia su `symbol_addrs.txt` a
+   `build/pal_syms.txt` y sus carpetas `src/` e `include/` a `build/pal_src/`.
+2. `uv run python tools/align_pal.py` → `build/pal_ntsc_align.json` y `config/pal_names.tsv`. Los
+   nombres salen de `symbol_addrs.txt` (~2.900) y de las declaraciones `RETAIL(FUN_xxx)` del C++
+   (~5.400 más; los métodos como `Clase_Metodo`, y los repetidos con `_<dir PAL>`). Empareja por la
+   secuencia de tamaños de función (difflib): ~3.700 de 8.500 funciones, casi todas con nombre. Las direcciones
    se desplazan (+0x10, +0x90…) pero las funciones grandes y de tamaño único son fiables; las
    pequeñas pueden dar falsos positivos.
 3. Para un nombre candidato, comprueba el tamaño exacto y que las llamadas vecinas también
@@ -31,11 +33,13 @@ NTSC-U (`SLUS_209.09`) con matching byte a byte, así que lo usamos como **pista
 
 ## Consultar las pistas ya generadas
 
-`config/pal_names.tsv` (commiteada) lista 681 pistas con confianza `alta` (bloque de >= 8 vecinas
+`config/pal_names.tsv` (commiteada) lista 1.784 pistas (alta 523, media 1.106, baja 155; regeneradas con el C++
+PAL e9f1a8a, v1.4.1) con confianza `alta` (bloque de >= 8 vecinas
 con el mismo tamaño y función >= 48 B), `media` o `baja` (función grande sin vecinas). Consulta:
 `tools/pal_name.py func_0010EC68`, `tools/pal_name.py 0x0010EC68` o `tools/pal_name.py --grep Cmd617`.
-Las 314 de confianza `alta` **ya están renombradas** (`tools/rename_pal.py`, en un solo commit
-coordinado): su nombre en `src/` y `config/symbol_addrs.txt` es el nombre PAL (hipótesis por tamaño,
+Las 314 de confianza `alta` de la primera tanda (solo `symbol_addrs.txt`) **ya están renombradas**
+(`tools/rename_pal.py`, en un solo commit coordinado); las ~210 `alta` nuevas que vienen del C++ todavía
+no (renombrarlas exige un commit coordinado sin ramas `agent/match-*` abiertas): su nombre en `src/` y `config/symbol_addrs.txt` es el nombre PAL (hipótesis por tamaño,
 sin verificar). Las `media` y `baja` siguen como `func_XXXXXXXX`; la tabla es solo consulta para ellas.
 `tools/pal_name.py` acepta el nombre nuevo, el antiguo `func_XXXXXXXX`, la dirección o `--grep`.
 Tras un renombrado hay que borrar `asm/nonmatchings` y ejecutar `make split` (el asm es generado).
