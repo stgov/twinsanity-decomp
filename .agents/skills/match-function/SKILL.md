@@ -13,7 +13,7 @@ El ciclo canónico (prioridades, verificación por lote) está en `docs/AGENT_LO
 ## Bucle
 
 1. Elige por **bytes**: familias (`tools/fn_db.py families`, `tools/asm_index.py twins`) y funciones de
-   256 B o más con vecina igualada parecida. Reclama con `tools/next_task.sh`. Las triviales, solo en lote (`bulk-trivial`).
+   256 B o más con vecina igualada parecida. Reclama con `tools/next_task.sh` (obligatorio: sin reclamo, `fn_try apply` y el commit fallan). Las triviales, solo en lote (`bulk-trivial`).
 2. Lee el asm con `grep -n`/`sed -n` en `asm/nonmatchings/cod/<seg>/<func>.s`. Nunca `cat` de `asm/`.
 3. **Antes de escribir C, busca vecinas ya igualadas**: `tools/asm_index.py query func_X`
    (requiere `tools/asm_index.py build` tras cada `make build` + `fn_db.py import`; ~5 s).

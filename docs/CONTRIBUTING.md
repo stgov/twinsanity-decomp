@@ -26,7 +26,10 @@ this file and the [README](../README.md) are the English entry points.
 
 ## Matching a function
 
-1. Pick a function and claim it so nobody else works on it: `tools/claims.py add func_XXXXXXXX`.
+1. Pick a function and claim it so nobody else works on it: `tools/claims.py add func_XXXXXXXX`
+   (or a range, `0xLO-0xHI`). Claims are enforced: `fn_try.py apply|keep`, `apply_batch.py`, the
+   pre-commit hook and `tools/agent_push.sh` refuse to touch functions your branch has not claimed
+   or that someone else holds. Each commit renews your claims for 6 hours.
    `tools/fn_db.py next` suggests one; `tools/asm_index.py query func_X` shows already-matched
    functions with similar asm and their C.
 2. Draft C, e.g. with m2c: `tools/m2c_fn.sh func_X > draft.c`.
@@ -63,6 +66,8 @@ this file and the [README](../README.md) are the English entry points.
 - **Formatting**: `.clang-format` (LLVM style, 4 spaces, 100 columns). The pre-commit hook formats
   new `.c`/`.h` files and `NON_MATCHING` blocks only; the existing `src/cod/*.c` will be formatted in
   a single coordinated commit later, so please don't reformat them by hand.
+- **Where to commit**: inside the devcontainer. A hook rejects commits made on the host
+  (`tools/guard_container.py`); maintainers can override it with `ALLOW_HOST=1`.
 - **Commits**: `type(scope): summary` with `feat`, `fix`, `build`, `docs`, `chore` or `match`
   (a function converted to C). Run `make check` and `make verify` before committing.
 

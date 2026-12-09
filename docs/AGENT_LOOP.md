@@ -31,7 +31,9 @@ Lee AGENTS.md y docs/AGENT_LOOP.md. Meta: convertir funciones a C que reproduzca
 ensamblado original byte a byte, priorizando bytes (familias y funciones medianas).
 
 1. Reclama el objetivo: `tools/next_task.sh --family <nombre>` o `--target <func|0xLO-0xHI>`
-   (crea la rama agent/<slug> y el reclamo compartido).
+   (crea la rama agent/<slug> y el reclamo compartido). Es obligatorio: `fn_try.py apply|keep`,
+   `apply_batch.py`, el hook `pre-commit` y `agent_push.sh` rechazan funciones fuera de tus
+   reclamos o reclamadas por otro (`tools/guard_claims.py`), y commits fuera del contenedor.
 2. Busca vecinas igualadas: `tools/asm_index.py query <func>`. Si hay `← MISMA FORMA`,
    copia su C y adáptalo. Si no, borrador con `tools/m2c_fn.sh <func> --valid-syntax`.
 3. Ciclo interno, sin build completo: `tools/fn_try.py try <func> borrador.c`
@@ -78,9 +80,9 @@ flowchart TD
 | Script | Descripción | Ejemplo de uso |
 |---|---|---|
 | `tools/next_task.sh` | Punto de entrada: reclama en `claims.py`, crea rama `agent/<slug>` y bitácora | `tools/next_task.sh --family dtor --slug match-dtor` |
-| `tools/fn_try.py try/apply` | Ciclo interno: compila solo la función y compara palabras; `apply` reemplaza el `INCLUDE_ASM` | `tools/fn_try.py try func_001014B8 borrador.c` |
+| `tools/fn_try.py try/apply` | Ciclo interno: compila solo la función y compara palabras; `apply` reemplaza el `INCLUDE_ASM` (exige reclamo) | `tools/fn_try.py try func_001014B8 borrador.c` |
 | `tools/asm_index.py twins <func>` | Pendientes con la misma forma (familia por cerrar) | `tools/asm_index.py twins func_0011B298` |
-| `tools/next_function.sh` | Siguiente función pendiente de la DB local (no usa el reclamo compartido) | `tools/next_function.sh [--json]` |
+| `tools/next_function.sh` | Siguiente función pendiente de la DB local (no reclama: reclama tú antes de `apply`) | `tools/next_function.sh [--json]` |
 | `tools/asm_index.py query <func>` | Funciones ya igualadas con asm más parecido, con su C (`build` primero) | `tools/asm_index.py query func_0011B298` |
 | `tools/m2c_fn.sh <func>` | Genera borrador C usando `m2c` | `tools/m2c_fn.sh func_001014B8` |
 | `tools/diff_fn.sh <func>` | Muestra diff de ensamblado con resaltado | `tools/diff_fn.sh func_001014B8` |
