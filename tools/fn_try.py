@@ -7,6 +7,9 @@ del asm original (ignorando los campos con reubicación: %hi/%lo/gp_rel y jal).
 Uso:
     tools/fn_try.py try   func_XXXXXXXX archivo.c   # compara y muestra el diff si no coincide
     tools/fn_try.py apply func_XXXXXXXX archivo.c   # reemplaza el INCLUDE_ASM por ese C
+    tools/fn_try.py keep  func_XXXXXXXX archivo.c [--scratch URL]
+        # casi-match: lo guarda como #ifdef NON_MATCHING / #else INCLUDE_ASM / #endif
+        # (el build normal no cambia; `make nonmatching` lo compila y da su fuzzy %)
 
 Como librería (para búsquedas por permutaciones): `from fn_try import search`.
 Variable de entorno GN: umbral -G (por defecto 8, igual que build.ninja).
@@ -120,25 +123,57 @@ def show(name: str, source: str) -> bool:
     return ok
 
 
-def apply(name: str, source: str) -> None:
-    pattern = re.compile(r'INCLUDE_ASM\("asm/nonmatchings/cod/\w+", ' + name + r"\);\n")
-    for path in glob.glob("src/cod/*.c"):
-        text = Path(path).read_text()
-        m = pattern.search(text)
-        if m:
-            Path(path).write_text(text[: m.start()] + source.rstrip() + "\n" + text[m.end() :])
-            print("ok", path)
-            return
+def _locate(name: str) -> tuple[Path, str, tuple[int, int]]:
+    from apply_batch import include_asm_span
+
+    for path in sorted(glob.glob("src/cod/*.c")):
+        text = Path(path).read_text(encoding="utf-8")
+        span = include_asm_span(text, name)
+        if span:
+            return Path(path), text, span
     raise SystemExit(f"INCLUDE_ASM de {name} no encontrado")
 
 
+def apply(name: str, source: str) -> None:
+    """Sustituye el INCLUDE_ASM (o su bloque NON_MATCHING) por el C igualado."""
+    from apply_batch import _replace_include_asm, sanitize_snippet_for_file
+
+    path, text, _ = _locate(name)
+    clean = sanitize_snippet_for_file(text, source, name)
+    path.write_text(_replace_include_asm(text, name, clean), encoding="utf-8")
+    print("ok", path)
+
+
+def keep(name: str, source: str, scratch: str | None = None) -> None:
+    """Guarda un casi-match como bloque `#ifdef NON_MATCHING` (el build normal sigue con el asm)."""
+    from apply_batch import sanitize_snippet_for_file
+
+    path, text, (start, end) = _locate(name)
+    block = text[start:end]
+    asm_line = next(line for line in block.splitlines() if "INCLUDE_ASM" in line)
+    clean = sanitize_snippet_for_file(text, source, name).rstrip()
+    header = f"/* decomp.me: {scratch} */\n" if scratch else ""
+    new = f"#ifdef NON_MATCHING\n{header}{clean}\n#else\n{asm_line.strip()}\n#endif\n"
+    path.write_text(text[:start] + new + text[end:], encoding="utf-8")
+    print("ok (NON_MATCHING)", path)
+
+
 def main() -> None:
-    if len(sys.argv) != 4 or sys.argv[1] not in ("try", "apply"):
+    args = sys.argv[1:]
+    scratch = None
+    if "--scratch" in args:
+        i = args.index("--scratch")
+        scratch = args[i + 1]
+        del args[i : i + 2]
+    if len(args) != 3 or args[0] not in ("try", "apply", "keep"):
         raise SystemExit(__doc__)
-    mode, name, path = sys.argv[1:]
-    source = Path(path).read_text()
+    mode, name, path = args
+    source = Path(path).read_text(encoding="utf-8")
     if mode == "try":
         raise SystemExit(0 if show(name, source) else 1)
+    if mode == "keep":
+        keep(name, source, scratch)
+        return
     apply(name, source)
 
 

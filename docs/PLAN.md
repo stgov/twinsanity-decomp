@@ -32,6 +32,9 @@ pendiente está en funciones de 256 B a 4 KB. El ciclo está en `docs/AGENT_LOOP
 - [x] 9.10 Métrica oficial con objdiff: `objdiff.json` con objetos target y categorías
   (`game`, `sdk`, `crt0`), `make report`, `status.py` y dashboard la leen.
   CA: el % de `game` coincide con el cálculo por `nm` (323 124 / 1 747 720 B).
+- [x] 9.11 Casi-matches versionados: bloques `#ifdef NON_MATCHING` (`fn_try.py keep`),
+  `make nonmatching` con fuzzy % por función y columnas `fuzzy_pct`/`scratch` en `attempts.tsv`.
+  CA: un bloque NON_MATCHING deja `make verify` en OK y aparece con su fuzzy % en el reporte.
 - [ ] 9.5 Hito: 20 % del código del juego igualado.
 - [ ] 9.6 Desbloqueo: `.rodata` por archivo para funciones con jumptable (adelanta 8.1).
   CA: una función con `switch` igualada y `make verify` OK.

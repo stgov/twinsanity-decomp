@@ -21,6 +21,7 @@ El índice FTS5 se regenera automáticamente en `build/notes.db` (no se commitea
 | Qué aprendiste                                   | Dónde                                                     |
 |--------------------------------------------------|-----------------------------------------------------------|
 | Intento fallido en una función concreta           | `tools/mark_stuck.sh func_X "<qué probaste>"` → `config/attempts.tsv` |
+| C casi igualado de una función                    | `tools/fn_try.py keep func_X c.c` → bloque `#ifdef NON_MATCHING` en `src/` |
 | Hallazgo o trampa nueva (1 caso)                  | `tools/notes.py add --kind finding` (o `gotcha`)                |
 | Patrón que ya funcionó en 2+ funciones            | `.agents/skills/match-function/references/patrones.md` (y `tools/sync_skills.py`) |
 | Duda sin confirmar                                | `tools/notes.py add --kind hypothesis`                    |

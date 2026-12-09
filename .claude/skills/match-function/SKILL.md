@@ -29,6 +29,9 @@ El ciclo canónico (prioridades, verificación por lote) está en `docs/AGENT_LO
    el lote, `make build && make verify` (si falla, bisecta el lote); solo entonces `make check` y
    commit `match(cod): ...` en una rama `agent/*`.
 7. Tope de 5 ciclos por función; después **siempre** `tools/mark_stuck.sh func_X "<qué probaste>"`.
+   Casi-match: `tools/fn_try.py keep func_X archivo.c [--scratch URL]` (bloque `#ifdef NON_MATCHING`),
+   luego `make nonmatching && tools/fn_db.py fuzzy-sync`. Al retomar una función, parte de su bloque:
+   `apply` reemplaza el bloque entero cuando por fin coincide.
 
 ## Cuando el diff no cierra
 

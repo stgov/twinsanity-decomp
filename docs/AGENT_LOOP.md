@@ -40,9 +40,11 @@ ensamblado original byte a byte, priorizando bytes (familias y funciones mediana
    `tools/apply_batch.py lote.json`).
 5. Al cerrar un lote (no después de cada función): `make build && make verify` (OK)
    y `make check`. Luego `tools/mark_done.sh` por función y commit `match(<archivo>): ...`.
-6. Si tras 5 ciclos no coincide: `git restore` del C y **siempre**
-   `tools/mark_stuck.sh <func> "<qué probaste>"` (queda en `config/attempts.tsv` para el resto
-   de agentes). Si aprendiste algo general, `tools/notes.py add`; si ya se repitió en 2+ funciones,
+6. Si tras 5 ciclos no coincide: **siempre** `tools/mark_stuck.sh <func> "<qué probaste>"` (queda en
+   `config/attempts.tsv` para el resto de agentes). Si el C quedó cerca (diff de pocas instrucciones),
+   no lo tires: `tools/fn_try.py keep <func> borrador.c [--scratch URL]` lo guarda como bloque
+   `#ifdef NON_MATCHING` (el build normal sigue con el asm) y `make nonmatching` +
+   `tools/fn_db.py fuzzy-sync` registran su fuzzy % en el TSV. Si no, `git restore` del C. Si aprendiste algo general, `tools/notes.py add`; si ya se repitió en 2+ funciones,
    añádelo a `.agents/skills/match-function/references/patrones.md`.
 
 Reglas críticas:

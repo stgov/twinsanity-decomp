@@ -77,3 +77,28 @@ def test_apply_batch_no_verify_preserves_struct_and_strips_dups(tmp_path: Path) 
     assert out.count("extern char D_002EFF00[];") == 1
     assert "struct Foo" in out
     assert "INCLUDE_ASM" not in out
+
+
+NM_FILE = (
+    "int x;\n"
+    "#ifdef NON_MATCHING\n"
+    "extern int D_1;\n"
+    "void func_1(void) { D_1 = 0; }\n"
+    "#else\n"
+    'INCLUDE_ASM("asm/nonmatchings/cod/a", func_1);\n'
+    "#endif\n"
+    'INCLUDE_ASM("asm/nonmatchings/cod/a", func_2);\n'
+)
+
+
+def test_replace_include_asm_swallows_nonmatching_block() -> None:
+    from tools.apply_batch import _replace_include_asm
+
+    out = _replace_include_asm(NM_FILE, "func_1", "void func_1(void) { }")
+    assert "#ifdef" not in out and "#endif" not in out
+    assert out.startswith("int x;\nvoid func_1(void) { }\nINCLUDE_ASM")
+
+
+def test_sanitize_ignores_decls_only_inside_nonmatching_blocks() -> None:
+    clean = sanitize_snippet_for_file(NM_FILE, "extern int D_1;\nvoid func_2(void) {}", "func_2")
+    assert "extern int D_1;" in clean  # en el build normal D_1 no está declarado

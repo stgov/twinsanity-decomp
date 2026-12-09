@@ -29,8 +29,12 @@ ATTEMPTS_COLUMNS = (
     "last_date",
     "branch",
     "note_slug",
+    "fuzzy_pct",
+    "scratch",
 )
 ATTEMPTS_STATUSES = ("stuck", "matched")
+SCRATCH_RE = re.compile(r"^(-|https://decomp\.me/scratch/\w+)$")
+FUZZY_RE = re.compile(r"^(-|\d{1,3}(\.\d+)?)$")
 TAB = chr(9)
 ADDR_RE = re.compile(r"^0x[0-9A-F]{8}$")
 FUNC_NAME_RE = re.compile(r"^func_([0-9A-Fa-f]{8})$")
@@ -126,7 +130,11 @@ def check_attempts(path: Path, syms: dict[str, int], src_names: set[str]) -> lis
         if len(fields) != len(ATTEMPTS_COLUMNS):
             errors.append(f"{where}: {len(fields)} columnas, se esperaban {len(ATTEMPTS_COLUMNS)}")
             continue
-        addr_s, name, status, best, attempts, date, branch, slug = fields
+        addr_s, name, status, best, attempts, date, branch, slug, fuzzy, scratch = fields
+        if not FUZZY_RE.match(fuzzy) or (fuzzy != "-" and float(fuzzy) > 100):
+            errors.append(f"{where}: fuzzy_pct '{fuzzy}' debe ser 0-100 o '-'")
+        if not SCRATCH_RE.match(scratch):
+            errors.append(f"{where}: scratch '{scratch}' debe ser una URL de decomp.me o '-'")
         if not ADDR_RE.match(addr_s):
             errors.append(f"{where}: addr '{addr_s}' no tiene formato 0xXXXXXXXX")
             continue

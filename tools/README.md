@@ -11,7 +11,9 @@
 ## Base de datos, notas y diagnóstico
 - `fn_db.py`: base local `build/functions.db` (`next`, `done`, `stuck`, `stats`, `sync`, `families`).
   `stuck` y `done` también escriben `config/attempts.tsv` (versionado: `addr name status best_score
-  attempts last_date branch note_slug`, ordenado por dirección; `--note-slug` enlaza `docs/notes/`);
+  attempts last_date branch note_slug fuzzy_pct scratch`, ordenado por dirección; `--note-slug` enlaza
+  `docs/notes/`, `--fuzzy`/`--scratch` guardan el % de objdiff y el scratch de decomp.me);
+  `fuzzy-sync` copia el fuzzy % de `build/report-nonmatching.json` (`make nonmatching`);
   `sync` lo reimporta, así `stuck`/`best_score` sobreviven a `make clean` y viajan entre clones.
   Commitea los cambios del TSV en tu rama `agent/*`; `check_symbols.py` valida su formato.
 - `notes.py`: notas por archivo en `docs/notes/` con búsqueda FTS5. Es el único camino para crear
@@ -28,7 +30,8 @@
 - `next_function.sh` / `mark_done.sh` / `mark_stuck.sh`: wrappers rápidos de `fn_db.py`.
 - `m2c_fn.py` / `m2c_fn.sh`: borrador inicial con `m2c`.
 - `diff_fn.py` / `diff_fn.sh`: diff por función con `asm-differ`.
-- `fn_try.py` / `apply_batch.py`: compilación aislada rápida y aplicación de lotes.
+- `fn_try.py` / `apply_batch.py`: compilación aislada rápida, aplicación de lotes y `fn_try.py keep`
+  para guardar casi-matches como bloques `#ifdef NON_MATCHING` (`apply` reemplaza el bloque entero).
 - `permute_fn.py` / `permute_fn.sh`: preparación y ejecución de `decomp-permuter`.
 - `asm_index.py` / `asm_patterns.py` / `gen_family.py` / `gen_trivial.py`: búsqueda de gemelas y generación masiva.
 

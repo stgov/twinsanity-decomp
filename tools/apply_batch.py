@@ -57,6 +57,41 @@ def load_candidates(paths: list[Path]) -> list[tuple[str, str]]:
     return [(name, seen[name]) for name in order]
 
 
+# Bloque de función casi igualada (convención NON_MATCHING de la comunidad):
+#   #ifdef NON_MATCHING
+#   <C>
+#   #else
+#   INCLUDE_ASM("asm/nonmatchings/cod/X", func_Y);
+#   #endif
+_NM_BLOCK_RE = re.compile(
+    r"^#ifdef NON_MATCHING[^\n]*\n"
+    r"(?:(?!^#ifdef NON_MATCHING).)*?"
+    r"^#else[^\n]*\n"
+    r"(?P<asm>[^\S\n]*INCLUDE_ASM\s*\([^)]*\)\s*;[^\n]*\n)"
+    r"^#endif[^\n]*(?:\n|\Z)",
+    re.MULTILINE | re.DOTALL,
+)
+
+
+def strip_nonmatching_blocks(file_text: str) -> str:
+    """Quita la rama C de los bloques NON_MATCHING (no existe en el build normal)."""
+    return _NM_BLOCK_RE.sub(lambda m: m.group("asm"), file_text)
+
+
+def include_asm_span(file_text: str, name: str) -> tuple[int, int] | None:
+    """Rango del INCLUDE_ASM de `name`, incluido su bloque NON_MATCHING si lo tiene."""
+    esc = re.escape(name)
+    for m in _NM_BLOCK_RE.finditer(file_text):
+        if re.search(rf'INCLUDE_ASM\s*\(\s*"[^"]+"\s*,\s*{esc}\s*\)', m.group("asm")):
+            return m.start(), m.end()
+    pat = re.compile(
+        rf'^[^\S\r\n]*INCLUDE_ASM\s*\(\s*"[^"]+"\s*,\s*{esc}\s*\)\s*;[^\S\r\n]*\r?\n?',
+        re.MULTILINE,
+    )
+    m2 = pat.search(file_text)
+    return (m2.start(), m2.end()) if m2 else None
+
+
 def _symbol_declared_in_file(file_text: str, sym: str) -> bool:
     esc = re.escape(sym)
     if re.search(rf"^\s*extern\b[^;{{}}]*\b{esc}\b", file_text, re.MULTILINE):
@@ -75,9 +110,10 @@ def sanitize_snippet_for_file(file_text: str, snippet: str, name: str | None = N
     posterior no sirve en ese punto (daba `undeclared` / `used prior to declaration`).
     """
     if name is not None:
-        m = re.search(rf"INCLUDE_ASM\s*\(\s*\"[^\"]+\"\s*,\s*{re.escape(name)}\s*\)", file_text)
-        if m:
-            file_text = file_text[: m.start()]
+        span = include_asm_span(file_text, name)
+        if span:
+            file_text = file_text[: span[0]]
+    file_text = strip_nonmatching_blocks(file_text)
     out_lines: list[str] = []
     brace_depth = 0
 
@@ -113,17 +149,15 @@ def _find_target_file(name: str, src_cod_dir: Path = SRC_COD_DIR) -> Path | None
 
 
 def _replace_include_asm(file_text: str, name: str, clean_snippet: str) -> str:
-    pat = re.compile(
-        rf'^[^\S\r\n]*INCLUDE_ASM\s*\(\s*"[^"]+"\s*,\s*{re.escape(name)}\s*\)\s*;\s*\r?\n?',
-        re.MULTILINE,
-    )
-    m = pat.search(file_text)
-    if not m:
+    """Sustituye el INCLUDE_ASM (o el bloque NON_MATCHING entero) de `name` por el C igualado."""
+    span = include_asm_span(file_text, name)
+    if span is None:
         raise RuntimeError(f"INCLUDE_ASM de {name} no encontrado")
+    start, end = span
     body = clean_snippet.rstrip() + "\n"
-    if not m.group(0).endswith("\n"):
+    if not file_text[start:end].endswith("\n"):
         body = body.rstrip("\n")
-    return file_text[: m.start()] + body + file_text[m.end() :]
+    return file_text[:start] + body + file_text[end:]
 
 
 def _ensure_build_ninja() -> None:

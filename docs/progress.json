@@ -2,9 +2,9 @@
   "target": "SLUS_209.09",
   "build_verify": "OK",
   "plan": {
-    "completed_tasks": 4,
-    "total_tasks": 14,
-    "percent": 28.57,
+    "completed_tasks": 5,
+    "total_tasks": 15,
+    "percent": 33.33,
     "phases": [
       {
         "name": "Fase 8 — Después del matching",
@@ -14,8 +14,8 @@
       },
       {
         "name": "Fase 9 — Matching por bytes (fase activa)",
-        "completed": 4,
-        "total": 10,
+        "completed": 5,
+        "total": 11,
         "next_pending": "9.3"
       }
     ]

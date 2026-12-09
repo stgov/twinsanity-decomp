@@ -166,6 +166,38 @@ def generate_objdiff_config(units: list[dict[str, Any]]) -> None:
     (ROOT / "objdiff.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
 
+NONMATCHING_DIR = BUILD_DIR / "nonmatching"
+
+
+def nonmatching_obj(unit: dict[str, Any]) -> Path:
+    return NONMATCHING_DIR / unit["base_obj"].relative_to(BUILD_DIR)
+
+
+def generate_nonmatching_objdiff_config(units: list[dict[str, Any]]) -> None:
+    """build/nonmatching/objdiff.json: base con -DNON_MATCHING (rutas relativas a ese dir)."""
+    NONMATCHING_DIR.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
+        "build_target": False,
+        "build_base": False,
+        "progress_categories": [c for c in PROGRESS_CATEGORIES if c["id"] == "game"],
+        "units": [
+            {
+                "name": u["name"],
+                "base_path": nonmatching_obj(u).relative_to(NONMATCHING_DIR).as_posix(),
+                "target_path": os.path.relpath(u["target_obj"], NONMATCHING_DIR).replace(
+                    os.sep, "/"
+                ),
+                "metadata": {"source_path": u["source"], "progress_categories": ["game"]},
+            }
+            for u in units
+        ],
+    }
+    (NONMATCHING_DIR / "objdiff.json").write_text(
+        json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+    )
+
+
 def main() -> int:
     objects = parse_splat_depfile(DEPFILE_PATH)
     if not objects:
@@ -306,9 +338,36 @@ def main() -> int:
             inputs=[rel(u["target_obj"]) for u in units] + [rel(u["base_obj"]) for u in units],
         )
         writer.newline()
+
+        # Unidades del juego compiladas con -DNON_MATCHING (bloques #ifdef NON_MATCHING con su C):
+        # no entran al ELF; `make nonmatching` las compara con objdiff para el fuzzy % por función.
+        game_units = [u for u in units if u["category"] == "game"]
+        for u in game_units:
+            c_src = ROOT / u["source"]
+            writer.build(
+                outputs=rel(nonmatching_obj(u)),
+                rule="cc",
+                inputs=rel(c_src),
+                implicit=[
+                    "include/common.h",
+                    "include/include_asm.h",
+                    "include/labels.inc",
+                    "include/macro.inc",
+                    *find_included_asms(c_src),
+                ],
+                variables={"cflags": "-O2 -G8 -Iinclude -DNON_MATCHING"},
+            )
+        writer.build(
+            outputs="nonmatching-objs",
+            rule="phony",
+            inputs=[rel(nonmatching_obj(u)) for u in game_units]
+            + [rel(u["target_obj"]) for u in game_units],
+        )
+        writer.newline()
         writer.default(rel(ROM_PATH))
 
     generate_objdiff_config(units)
+    generate_nonmatching_objdiff_config(game_units)
     print(
         f"Generado {rel(ninja_path)} ({len(obj_rel_paths)} objetos, {len(units)} unidades objdiff)."
     )

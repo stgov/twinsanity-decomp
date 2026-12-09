@@ -51,7 +51,9 @@ Los candidatos del harness (SFT/RL, Molab, `llama-server`) entran como cualquier
    `uv run python tools/apply_batch.py lote.json`: deduplica `extern`/prototipos, compila el `.o`,
    corre `make verify`, revierte lo que falle y marca `done` en `fn_db`. No pegues a mano ni hace falta
    `make clean && make split` por lote.
-3. Para los que no entraron, `tools/fn_db.py stuck func_X --score <instrucciones distintas> --notes "<lote> sim=0.NN"` (menor = mejor): así
-   `config/attempts.tsv` refleja el mejor intento y otros agentes no repiten a ciegas.
+3. Para los que no entraron: si son casi-matches (sim >= 0.9), guárdalos con
+   `tools/fn_try.py keep func_X cand.c` (bloque `#ifdef NON_MATCHING`, versionado y legible) y al final
+   `make nonmatching && tools/fn_db.py fuzzy-sync`; el resto, `tools/fn_db.py stuck func_X --fuzzy <sim*100>
+   --notes "<lote>"`. Así `config/attempts.tsv` refleja el mejor intento y otros agentes no repiten a ciegas.
 4. Hallazgos generales del lote → `tools/notes.py add` (no solo en el `docs/NOTES.md` del harness).
 5. `make check`, commit `match(cod): ...`, `tools/agent_push.sh`, `tools/claims.py release --mine`.

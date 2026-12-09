@@ -36,7 +36,11 @@ ATTEMPTS_COLUMNS = (
     "last_date",
     "branch",
     "note_slug",
+    "fuzzy_pct",  # % de parecido según objdiff (make nonmatching); mayor = mejor
+    "scratch",  # URL del scratch de decomp.me, si existe
 )
+# Formato anterior (sin fuzzy_pct ni scratch): se sigue leyendo; al escribir se migra.
+ATTEMPTS_LEGACY_COLUMNS = ATTEMPTS_COLUMNS[:8]
 ATTEMPTS_STATUSES = ("stuck", "matched")
 EMPTY = "-"
 
@@ -290,6 +294,11 @@ def _opt_int(value: str) -> int | None:
     return None if value in ("", EMPTY) else int(value)
 
 
+def _max_opt(*values: float | None) -> float | None:
+    present = [v for v in values if v is not None]
+    return max(present) if present else None
+
+
 def read_attempts(path: Path) -> dict[int, dict[str, Any]]:
     """Lee config/attempts.tsv → {addr: fila}. Ignora cabecera, vacías y `#`."""
     entries: dict[int, dict[str, Any]] = {}
@@ -299,8 +308,10 @@ def read_attempts(path: Path) -> dict[int, dict[str, Any]]:
         if not raw.strip() or raw.startswith("#"):
             continue
         fields = raw.split("\t")
-        if tuple(fields) == ATTEMPTS_COLUMNS:
+        if tuple(fields) in (ATTEMPTS_COLUMNS, ATTEMPTS_LEGACY_COLUMNS):
             continue
+        if len(fields) == len(ATTEMPTS_LEGACY_COLUMNS):
+            fields = [*fields, EMPTY, EMPTY]
         if len(fields) != len(ATTEMPTS_COLUMNS):
             raise ValueError(
                 f"{path.name}:{lineno}: se esperaban {len(ATTEMPTS_COLUMNS)} columnas, "
@@ -310,6 +321,7 @@ def read_attempts(path: Path) -> dict[int, dict[str, Any]]:
         row["addr"] = int(row["addr"], 16)
         row["best_score"] = _opt_int(row["best_score"])
         row["attempts"] = int(row["attempts"])
+        row["fuzzy_pct"] = None if row["fuzzy_pct"] == EMPTY else float(row["fuzzy_pct"])
         entries[row["addr"]] = row
     return entries
 
@@ -330,6 +342,8 @@ def write_attempts(path: Path, entries: dict[int, dict[str, Any]]) -> None:
                     e.get("last_date") or EMPTY,
                     e.get("branch") or EMPTY,
                     e.get("note_slug") or EMPTY,
+                    EMPTY if e.get("fuzzy_pct") is None else f"{e['fuzzy_pct']:.2f}",
+                    e.get("scratch") or EMPTY,
                 )
             )
         )
@@ -359,12 +373,15 @@ def record_attempt(
     score: int | None = None,
     notes: str | None = None,
     note_slug: str | None = None,
+    fuzzy: float | None = None,
+    scratch: str | None = None,
 ) -> dict[str, Any]:
     """Registra un intento (stuck o matched) en la DB y en el TSV versionado.
 
     `attempts` continúa desde el máximo entre DB y TSV, así una DB recién creada
     no reinicia el contador. `best_score` conserva el mínimo (menor = mejor);
-    una función matched queda con score 0.
+    una función matched queda con score 0 y fuzzy 100. `fuzzy_pct` (objdiff)
+    conserva el máximo.
     """
     entries = read_attempts(tsv_path)
     prev = entries.get(row["addr"], {})
@@ -399,6 +416,8 @@ def record_attempt(
         "last_date": datetime.now(UTC).date().isoformat(),
         "branch": current_branch(),
         "note_slug": note_slug or prev.get("note_slug") or EMPTY,
+        "fuzzy_pct": 100.0 if status == "matched" else _max_opt(fuzzy, prev.get("fuzzy_pct")),
+        "scratch": scratch or prev.get("scratch") or EMPTY,
     }
     entries[row["addr"]] = entry
     write_attempts(tsv_path, entries)
@@ -599,6 +618,72 @@ def cmd_done(args: argparse.Namespace) -> int:
     return 0
 
 
+_SCRATCH_RE = re.compile(r"/\*\s*decomp\.me:\s*(\S+)\s*\*/")
+_NM_FUNC_RE = re.compile(
+    r"^#ifdef NON_MATCHING\b(?P<body>(?:(?!^#ifdef NON_MATCHING).)*?)^#else[^\n]*\n"
+    r"[^\S\n]*INCLUDE_ASM\s*\(\s*\"[^\"]+\"\s*,\s*(?P<name>\w+)\s*\)",
+    re.MULTILINE | re.DOTALL,
+)
+
+
+def nonmatching_blocks(src_dir: Path | None = None) -> dict[str, str | None]:
+    """Funciones guardadas como `#ifdef NON_MATCHING` en src/ → URL de decomp.me (o None)."""
+    found: dict[str, str | None] = {}
+    for c_path in sorted((src_dir or SRC_DIR).rglob("*.c")):
+        for m in _NM_FUNC_RE.finditer(c_path.read_text(encoding="utf-8")):
+            sm = _SCRATCH_RE.search(m.group("body"))
+            found[m.group("name")] = sm.group(1) if sm else None
+    return found
+
+
+def read_fuzzy_report(path: Path) -> dict[str, float]:
+    """{función: fuzzy %} de un report.json de objdiff (las que faltan tienen 0 %)."""
+    report = json.loads(path.read_text(encoding="utf-8"))
+    return {
+        f["name"]: float(f.get("fuzzy_match_percent", 0.0))
+        for unit in report.get("units", [])
+        for f in unit.get("functions", [])
+    }
+
+
+def cmd_fuzzy_sync(args: argparse.Namespace) -> int:
+    if not args.report.is_file():
+        print(f"No existe {args.report}: corre `make nonmatching`.", file=sys.stderr)
+        return 1
+    fuzzy = read_fuzzy_report(args.report)
+    blocks = nonmatching_blocks()
+    conn = get_db(args.db)
+    init_db(conn)
+    tsv = attempts_path(args)
+    entries = read_attempts(tsv)
+    updated = 0
+    for name, scratch in blocks.items():
+        row = conn.execute("SELECT addr, name FROM functions WHERE name = ?", (name,)).fetchone()
+        if row is None or name not in fuzzy:
+            continue
+        prev = entries.get(row["addr"])
+        if prev is None:
+            prev = {
+                "addr": row["addr"],
+                "name": name,
+                "status": "stuck",
+                "best_score": None,
+                "attempts": 0,
+                "last_date": datetime.now(UTC).date().isoformat(),
+                "branch": current_branch(),
+                "note_slug": EMPTY,
+            }
+        if prev["status"] == "matched":
+            continue
+        prev["fuzzy_pct"] = fuzzy[name]
+        prev["scratch"] = scratch or prev.get("scratch") or EMPTY
+        entries[row["addr"]] = prev
+        updated += 1
+    write_attempts(tsv, entries)
+    print(f"fuzzy-sync: {updated} funciones NON_MATCHING actualizadas en {tsv.name}.")
+    return 0
+
+
 def cmd_stuck(args: argparse.Namespace) -> int:
     conn = get_db(args.db)
     init_db(conn)
@@ -612,6 +697,8 @@ def cmd_stuck(args: argparse.Namespace) -> int:
         score=args.score,
         notes=args.notes,
         note_slug=getattr(args, "note_slug", None),
+        fuzzy=getattr(args, "fuzzy", None),
+        scratch=getattr(args, "scratch", None),
     )
     print(
         f"Marcada como stuck: {row['name']} (0x{row['addr']:08X}), "
@@ -917,7 +1004,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_stuck.add_argument("--score", type=int, help="Mejor score obtenido (p. ej. de diff)")
     p_stuck.add_argument("--notes", help="Descripción de lo probado")
     p_stuck.add_argument("--note-slug", help="Slug de la nota en docs/notes/ (para el TSV)")
+    p_stuck.add_argument("--fuzzy", type=float, help="Fuzzy match %% de objdiff (mayor = mejor)")
+    p_stuck.add_argument("--scratch", help="URL del scratch de decomp.me")
     p_stuck.set_defaults(_handler=cmd_stuck)
+
+    # fuzzy-sync
+    p_fuzzy = subparsers.add_parser(
+        "fuzzy-sync",
+        help="Copia el fuzzy %% de build/report-nonmatching.json (make nonmatching) al TSV",
+    )
+    p_fuzzy.add_argument(
+        "report",
+        nargs="?",
+        type=Path,
+        default=ROOT / "build" / "report-nonmatching.json",
+    )
+    p_fuzzy.set_defaults(_handler=cmd_fuzzy_sync)
 
     # skip
     p_skip = subparsers.add_parser("skip", help="Marca una función como skipped")

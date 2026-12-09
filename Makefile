@@ -39,9 +39,10 @@ verify: build
 	uv run python tools/verify.py
 	uv run python tools/check_map.py
 
-nonmatching:
-	NON_MATCHING=1 uv run python configure.py
-	ninja
+# Compila los bloques #ifdef NON_MATCHING (sin tocar el build normal) y da su fuzzy % por función.
+nonmatching: build
+	ninja nonmatching-objs
+	$(OBJDIFF) report generate -p build/nonmatching -o build/report-nonmatching.json
 
 # Métrica oficial: reporte de objdiff (código igualado por unidad y categoría).
 report: build
@@ -68,6 +69,7 @@ help:
 	@echo "  build   - configure.py + ninja"
 	@echo "  verify  - verifica SHA1 del ROM"
 	@echo "  check   - ruff lint/format + pre-commit + pytest"
+	@echo "  nonmatching - compila los bloques NON_MATCHING y genera build/report-nonmatching.json"
 	@echo "  report  - reporte de objdiff (build/report.json, métrica oficial)"
 	@echo "  status  - make report + resumen de progreso y docs/progress.json"
 	@echo "  dashboard - progreso en vivo en http://localhost:8765"
