@@ -22,45 +22,49 @@
   },
   "decompilation": {
     "text_total_bytes": 1939984,
-    "total_functions": 9783,
-    "matched_functions": 4729,
+    "total_functions": 9784,
+    "matched_functions": 4730,
     "nonmatching_functions": 5054,
-    "matched_functions_percent": 48.339,
-    "matched_bytes": 323124,
-    "nonmatching_bytes": 1596996,
-    "matched_bytes_percent": 16.656,
+    "matched_functions_percent": 48.3442,
+    "matched_bytes": 323236,
+    "nonmatching_bytes": 1596880,
+    "matched_bytes_percent": 16.6618,
     "code_subsegments": 31,
     "c_subsegments": 19,
     "asm_subsegments": 12,
     "c_source_files": 19,
     "fn_db": {
       "matched": {
-        "count": 4729,
-        "bytes": 323124
+        "count": 4730,
+        "bytes": 323236
       },
       "pending": {
-        "count": 5054,
-        "bytes": 1596996
+        "count": 5051,
+        "bytes": 1595640
+      },
+      "stuck": {
+        "count": 3,
+        "bytes": 1240
       }
     },
     "objdiff": {
       "source": "objdiff-cli report",
       "overall": {
-        "matched_code": 323124,
-        "total_code": 1920120,
-        "matched_code_percent": 16.8283,
-        "fuzzy_match_percent": 16.8283,
-        "matched_functions": 4729,
-        "total_functions": 9783
+        "matched_code": 323236,
+        "total_code": 1920116,
+        "matched_code_percent": 16.8342,
+        "fuzzy_match_percent": 16.8342,
+        "matched_functions": 4730,
+        "total_functions": 9784
       },
       "categories": {
         "game": {
-          "matched_code": 323124,
-          "total_code": 1747720,
-          "matched_code_percent": 18.4883,
-          "fuzzy_match_percent": 18.4883,
-          "matched_functions": 4729,
-          "total_functions": 8875
+          "matched_code": 323236,
+          "total_code": 1747716,
+          "matched_code_percent": 18.4948,
+          "fuzzy_match_percent": 18.4948,
+          "matched_functions": 4730,
+          "total_functions": 8876
         },
         "sdk": {
           "matched_code": 0,
@@ -81,6 +85,6 @@
       },
       "stale": false
     },
-    "game_code_percent": 18.4883
+    "game_code_percent": 18.4948
   }
 }

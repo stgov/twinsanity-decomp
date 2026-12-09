@@ -656,6 +656,7 @@ func_0018B400 = 0x0018B400; // type:func
 func_0018B560 = 0x0018B560; // type:func
 func_0018B708 = 0x0018B708; // type:func
 func_0018BD78 = 0x0018BD78; // type:func
+func_0018BD80 = 0x0018BD80; // type:func
 func_0018BEB8 = 0x0018BEB8; // type:func
 func_0018BF18 = 0x0018BF18; // type:func
 func_0018C278 = 0x0018C278; // type:func
