@@ -10,8 +10,45 @@ INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_0017D130);
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_0017D298);
 
-INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_0017D478);
+#include "common.h"
 
+extern int D_00309718;
+extern int D_0030973C;
+extern int D_0030972C;
+extern int D_00309734;
+extern char *D_00309724;
+extern char D_00323530[];
+extern char *D_00309728;
+
+void func_0029E408();
+int func_001F0E68();
+void func_001EC350();
+void func_00290170();
+
+void func_0017D478(char *a0, int a1) {
+    int tf = D_00309718 == 3;
+    if (!a1) {
+        if (D_0030973C) {
+            func_0029E408(D_0030973C);
+        }
+        func_001EC350(func_001F0E68(), tf, D_0030972C);
+        if (!tf) {
+            func_00290170(D_00309734);
+        }
+    }
+    if (D_00309724) {
+        char *vt = *(char **)(D_00309724 + 0x18);
+        (*(void (**)(char *, char *))(vt + 0x44))(D_00309724 + *(short *)(vt + 0x40), D_00323530);
+    }
+    {
+        char *vt = *(char **)(a0 + 0x18);
+        (*(void (**)(char *, int))(vt + 0x24))(a0 + *(short *)(vt + 0x20), a1);
+    }
+    if (D_00309728) {
+        char *vt = *(char **)(D_00309728 + 0x1C);
+        (*(void (**)(char *, int))(vt + 0x24))(D_00309728 + *(short *)(vt + 0x20), D_0030972C + 8);
+    }
+}
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_0017D558);
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_0017D6B8);
@@ -42,8 +79,36 @@ INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00180FB8);
 
 INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00180FC0);
 
-INCLUDE_ASM("asm/nonmatchings/cod/07CE50", func_00180FE8);
+#include "common.h"
 
+void func_0018B730();
+
+void func_0011BF10();
+
+extern char D_002F5770[];
+
+typedef struct { int a, b, c; } Sub_00180FE8;
+typedef struct {
+    unsigned char b0;
+    float f4;
+    int x8;
+    Sub_00180FE8 s;
+    void *vt;
+} Obj_00180FE8;
+
+Obj_00180FE8 *func_00180FE8(Obj_00180FE8 *self) {
+    Sub_00180FE8 *s;
+    self->b0 = 0;
+    self->vt = D_002F5770;
+    self->f4 = 1.0f;
+    func_0011BF10(&self->x8, 8);
+    s = &self->s;
+    s->a = 0;
+    s->b = 0;
+    s->c = 0;
+    func_0018B730();
+    return self;
+}
 int func_002C72D4();
 int func_002C9168();
 int func_00181048(int arg0, int arg1, int arg2) {

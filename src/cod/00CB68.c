@@ -103,8 +103,66 @@ void func_0010CC30(struct Self_00CB68 *self) {
     *(struct VtblEntry_00CB68 * volatile *)&iter.vtbl = D_002EFF00;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/00CB68", func_0010CD08);
+#include "common.h"
 
+void ItInit_10CD08(void *) __asm__("func_00208008");
+void ItBegin_10CD08(void *) __asm__("func_00208068");
+s32 ItDone_10CD08(void *) __asm__("func_00208088");
+void ItNext_10CD08(void *) __asm__("func_002080A0");
+
+extern u8 VtBase_10CD08[] __asm__("D_002EFF00");
+
+struct Obj_10CD08 {
+    char pad[0xC];
+    u32 flags;
+    float f10;
+    u16 f14;
+    u16 f16;
+    u32 f18;
+};
+
+void func_0010CD08(struct Obj_10CD08 *arg0) {
+    struct Iter_10CD08 { void *vt; char pad[0xC]; } sp;
+    s32 tmp;
+    ItInit_10CD08(&sp);
+    ItBegin_10CD08(&sp);
+    while (ItDone_10CD08(&sp) == 0) {
+        u16 *item = (*(u16 *(**)(void *))((char *)sp.vt + 0x24))((char *)&sp + *(s16 *)((char *)sp.vt + 0x20));
+        tmp = item[0];
+        switch (tmp) {
+            case 0xFFFF:
+                if (*((u8 *)item + 2) == 4) {
+                    switch (*(u32 *)(item + 2)) {
+                        case 0x20D:
+                            arg0->flags |= 0x2000;
+                            break;
+                        case 0x20E:
+                            arg0->flags |= 0x8000;
+                            break;
+                        case 0x20F:
+                            arg0->flags |= 0x1000;
+                            break;
+                        case 0x210:
+                            arg0->flags |= 0x10000;
+                            break;
+                    }
+                }
+                break;
+            case 0x23A:
+                arg0->f10 = *(float *)(item + 2);
+                break;
+            case 0x10:
+                tmp = *(s32 *)(item + 2);
+                arg0->f14 = tmp;
+                break;
+            case 0x6D:
+                arg0->f18 = *(u32 *)(item + 2);
+                break;
+        }
+        ItNext_10CD08(&sp);
+    }
+    *(void * volatile *)&sp.vt = (void *)VtBase_10CD08;
+}
 void func_0010CE60(struct Self_00CB68 *self) {
     struct Iter_00CB68 iter;
     func_00208008(&iter);

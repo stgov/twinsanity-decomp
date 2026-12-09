@@ -2172,8 +2172,27 @@ int func_0011E008(int *p) {
     return 40;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E018);
+#include "common.h"
 
+void func_0023E8B0(char *, int);
+
+void func_0011E018(char *self, int flags) {
+    char *p, *q;
+    p = self + 0x100;
+    if (p != 0) {
+        q = self + 0x640;
+        while ((self + 0x100) != q) {
+            q -= 0x70;
+            func_0023E8B0(q, 0);
+        }
+    }
+    func_0023E8B0(self + 0x90, 2);
+    func_0023E8B0(self + 0x20, 2);
+    *(void **)(self + 8) = D_002F0060;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E0C0);
 
 extern char D_002F0060[];
@@ -2202,8 +2221,24 @@ int func_0011E190(void) {
     return 40;
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E198);
+#include "common.h"
 
+
+void func_0011E198(char *self, int flags) {
+    char *p, *q;
+    p = self + 0x40;
+    if (p != 0) {
+        q = self + 0x3C0;
+        while ((self + 0x40) != q) {
+            q -= 0x70;
+            func_0023E8B0(q, 0);
+        }
+    }
+    *(void **)(self + 8) = D_002F0060;
+    if (flags & 1) {
+        func_00181590(self);
+    }
+}
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E228);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E230);
@@ -2364,8 +2399,20 @@ void func_0011E600(int a0, int a1) {
     __asm__ volatile ("");
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E648);
+#include "common.h"
 
+extern struct { unsigned char b; char pad[15]; } D_00309C53 __attribute__((section(".sbss")));
+
+
+void func_0011E648(char *arg0) {
+    char *t3;
+    if (D_00309C53.b != 0) {
+        return;
+    }
+    t3 = *(char **)(arg0 + 0x14);
+    (*(void (**)(void *))(t3 + 0xC4))(arg0 + *(short *)(t3 + 0xC0));
+    func_0011E8D8(arg0);
+}
 s32 func_0023CCD0();                            /* extern */
 s32 func_002619D8(s32, s32);                    /* extern */
 
@@ -2621,8 +2668,31 @@ void func_0011EFE0(void) {
     }
 }
 
-INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011F048);
+#include "common.h"
 
+int func_0010C7E8(void *);
+
+int func_0011F048(char *arg0, u16 *arg1) {
+    switch (*arg1) {
+    case 0x46:
+        func_00207EF0(arg1, arg0 + 0x2C);
+        *(int *)(arg0 + 0x28) |= 4;
+        return 1;
+    case 0x47:
+        func_00207EF0(arg1, arg0 + 0x30);
+        *(int *)(arg0 + 0x28) |= 4;
+        return 1;
+    case 0x48:
+        func_00207EF0(arg1, arg0 + 0x34);
+        *(int *)(arg0 + 0x28) |= 4;
+        return 1;
+    case 6:
+        *(int *)(arg0 + 0x38) = *(int *)((char *)arg1 + 4);
+        return 1;
+    default:
+        return func_0010C7E8(arg0);
+    }
+}
 void func_0011F0F8(void *self, int flags) {
     *(void **)self = D_002EFF00;
     if (flags & 1) {

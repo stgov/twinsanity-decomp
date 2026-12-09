@@ -68,8 +68,16 @@ def _symbol_declared_in_file(file_text: str, sym: str) -> bool:
     return False
 
 
-def sanitize_snippet_for_file(file_text: str, snippet: str) -> str:
-    """Omite declaraciones extern/prototipos top-level si el símbolo ya existe en `file_text`."""
+def sanitize_snippet_for_file(file_text: str, snippet: str, name: str | None = None) -> str:
+    """Omite declaraciones extern/prototipos top-level si el símbolo ya existe en `file_text`.
+
+    Con `name`, solo cuenta lo declarado ANTES del `INCLUDE_ASM` de esa función: una declaración
+    posterior no sirve en ese punto (daba `undeclared` / `used prior to declaration`).
+    """
+    if name is not None:
+        m = re.search(rf"INCLUDE_ASM\s*\(\s*\"[^\"]+\"\s*,\s*{re.escape(name)}\s*\)", file_text)
+        if m:
+            file_text = file_text[: m.start()]
     out_lines: list[str] = []
     brace_depth = 0
 
@@ -193,7 +201,7 @@ def apply_batch(
     for c_path, items in by_file.items():
         cur_text = orig_texts[c_path]
         for name, code in items:
-            clean = sanitize_snippet_for_file(cur_text, code)
+            clean = sanitize_snippet_for_file(cur_text, code, name)
             cur_text = _replace_include_asm(cur_text, name, clean)
         c_path.write_text(cur_text, encoding="utf-8")
 
@@ -210,7 +218,7 @@ def apply_batch(
         good_text = orig_texts[c_path]
         c_path.write_text(good_text, encoding="utf-8")
         for name, code in items:
-            clean = sanitize_snippet_for_file(good_text, code)
+            clean = sanitize_snippet_for_file(good_text, code, name)
             cand_text = _replace_include_asm(good_text, name, clean)
             c_path.write_text(cand_text, encoding="utf-8")
             if _compile_object(c_path):
@@ -246,7 +254,7 @@ def apply_batch(
     verified = []
     for c_path, name, code in compiled_entries:
         prev_text = c_path.read_text(encoding="utf-8")
-        clean = sanitize_snippet_for_file(prev_text, code)
+        clean = sanitize_snippet_for_file(prev_text, code, name)
         c_path.write_text(_replace_include_asm(prev_text, name, clean), encoding="utf-8")
         if _make_build_verify():
             verified.append(name)
