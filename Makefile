@@ -1,5 +1,6 @@
-.PHONY: setup split lint fmt hooks test check info build verify nonmatching status dashboard doctor clean help
+.PHONY: setup split lint fmt hooks test check info build verify nonmatching report status dashboard doctor clean help
 YAML := config/SLUS_209.09.yaml
+OBJDIFF ?= $(shell command -v objdiff-cli 2>/dev/null || echo tools/bin/objdiff-cli)
 
 setup:
 	uv sync
@@ -42,7 +43,13 @@ nonmatching:
 	NON_MATCHING=1 uv run python configure.py
 	ninja
 
+# Métrica oficial: reporte de objdiff (código igualado por unidad y categoría).
+report: build
+	ninja objdiff-targets
+	$(OBJDIFF) report generate -o build/report.json
+
 status:
+	-@$(MAKE) --no-print-directory report
 	uv run python tools/status.py
 
 dashboard:
@@ -61,7 +68,8 @@ help:
 	@echo "  build   - configure.py + ninja"
 	@echo "  verify  - verifica SHA1 del ROM"
 	@echo "  check   - ruff lint/format + pre-commit + pytest"
-	@echo "  status  - resumen de progreso y docs/progress.json"
+	@echo "  report  - reporte de objdiff (build/report.json, métrica oficial)"
+	@echo "  status  - make report + resumen de progreso y docs/progress.json"
 	@echo "  dashboard - progreso en vivo en http://localhost:8765"
 	@echo "  info    - inspecciona el ELF original"
 	@echo "Ver índice completo de scripts en tools/README.md"

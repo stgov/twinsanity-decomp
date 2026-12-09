@@ -10,7 +10,8 @@ ver `docs/COMPILER.md`).
 
 ## Prioridad: bytes, no número de funciones
 
-La métrica principal es `matched_bytes_percent` (`make status`). Las funciones pequeñas que
+La métrica principal es el % de código del juego igualado según objdiff (`make status`, categoría
+`game` de `build/report.json`). Las funciones pequeñas que
 quedan valen poco (las ~1.300 de menos de 64 B suman unos 29 KB); el grueso pendiente está
 en funciones de 256 B a 4 KB. Elige en este orden:
 

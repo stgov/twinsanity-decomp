@@ -92,11 +92,23 @@ def history(main_ref: str) -> list[dict[str, Any]]:
                 "subject": subject,
                 "matched_bytes": dec.get("matched_bytes", 0),
                 "bytes_pct": dec.get("matched_bytes_percent", 0.0),
+                "game_pct": game_percent(dec),
                 "matched_functions": dec.get("matched_functions", 0),
                 "total_functions": dec.get("total_functions", 0),
             }
         )
     return points
+
+
+# Código del juego (.text sin SDK ni crt0) según objdiff; los puntos anteriores al reporte de
+# objdiff solo guardan matched_bytes, y el SDK nunca contó como igualado.
+GAME_CODE_BYTES = 1_747_720
+
+
+def game_percent(dec: dict[str, Any]) -> float:
+    if "game_code_percent" in dec:
+        return float(dec["game_code_percent"])
+    return round(dec.get("matched_bytes", 0) / GAME_CODE_BYTES * 100, 4)
 
 
 def declared_bytes(subjects: list[str]) -> int:

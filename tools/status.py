@@ -25,6 +25,7 @@ ASM_DIR = ROOT / "asm"
 SRC_DIR = ROOT / "src"
 DB_PATH = ROOT / "build" / "functions.db"
 PROGRESS_JSON = ROOT / "docs" / "progress.json"
+REPORT_PATH = ROOT / "build" / "report.json"  # objdiff-cli report generate (make report)
 
 PHASE_RE = re.compile(r"^##\s+(Fase\s+\d+\s+—\s+.+)$")
 TASK_RE = re.compile(r"^-\s+\[([ xX])\]\s+(\d+\.\d+)\s+(.*)$")
@@ -192,16 +193,74 @@ def collect_decomp_metrics(config_path: Path) -> dict[str, Any]:
     return metrics
 
 
+def _num(value: Any) -> float:
+    """objdiff serializa los enteros de 64 bits como string."""
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _summarize_measures(m: dict[str, Any]) -> dict[str, Any]:
+    matched = int(_num(m.get("matched_code")))
+    total = int(_num(m.get("total_code")))
+    return {
+        "matched_code": matched,
+        "total_code": total,
+        "matched_code_percent": round(matched / total * 100, 4) if total else 0.0,
+        "fuzzy_match_percent": round(_num(m.get("fuzzy_match_percent")), 4),
+        "matched_functions": int(_num(m.get("matched_functions"))),
+        "total_functions": int(_num(m.get("total_functions"))),
+    }
+
+
+def load_objdiff_report(path: Path, rom_path: Path | None = None) -> dict[str, Any] | None:
+    """Resume build/report.json de objdiff (métrica oficial) por categoría."""
+    if not path.is_file():
+        return None
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return None
+    summary: dict[str, Any] = {
+        "source": "objdiff-cli report",
+        "overall": _summarize_measures(report.get("measures", {})),
+        "categories": {
+            cat["id"]: _summarize_measures(cat.get("measures", {}))
+            for cat in report.get("categories", [])
+            if "id" in cat
+        },
+    }
+    if rom_path is not None and rom_path.is_file():
+        summary["stale"] = path.stat().st_mtime < rom_path.stat().st_mtime
+    return summary
+
+
 def print_report(data: dict[str, Any]) -> None:
     plan = data["plan"]
     decomp = data["decompilation"]
     build_status = data["build_verify"]
 
     print("=== Estado del proyecto: Crash Twinsanity (SLUS_209.09) ===")
-    print(
-        f"PROGRESO     : {decomp['matched_bytes_percent']:.2f}% de bytes de .text igualados "
-        f"({decomp['matched_bytes']:,} / {decomp['text_total_bytes']:,} B)"
-    )
+    objdiff = decomp.get("objdiff")
+    game = (objdiff or {}).get("categories", {}).get("game")
+    if game:
+        stale = " [reporte desactualizado: make report]" if objdiff.get("stale") else ""
+        print(
+            f"PROGRESO     : {game['matched_code_percent']:.2f}% del código del juego igualado "
+            f"({game['matched_code']:,} / {game['total_code']:,} B, objdiff){stale}"
+        )
+        for cat_id, cat in objdiff["categories"].items():
+            print(
+                f"  {cat_id:<6}: {cat['matched_code_percent']:6.2f}% código | "
+                f"{cat['matched_functions']}/{cat['total_functions']} funciones"
+            )
+    else:
+        print(
+            f"PROGRESO     : {decomp['matched_bytes_percent']:.2f}% de bytes de .text igualados "
+            f"({decomp['matched_bytes']:,} / {decomp['text_total_bytes']:,} B; "
+            "sin build/report.json, corre make report)"
+        )
     print(f"Build verify : {build_status}")
     print(
         f"Plan (tareas): {plan['completed_tasks']}/{plan['total_tasks']} ({plan['percent']:.1f}%)"
@@ -255,6 +314,12 @@ def main(argv: list[str] | None = None) -> int:
     plan_data = parse_plan(PLAN_PATH)
     build_status = check_build_status(CONFIG_PATH, ROM_PATH)
     decomp_data = collect_decomp_metrics(CONFIG_PATH)
+    objdiff = load_objdiff_report(REPORT_PATH, ROM_PATH)
+    if objdiff is not None:
+        decomp_data["objdiff"] = objdiff
+        game = objdiff["categories"].get("game")
+        if game:
+            decomp_data["game_code_percent"] = game["matched_code_percent"]
 
     report = {
         "target": "SLUS_209.09",

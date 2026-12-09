@@ -16,7 +16,8 @@ antes de tocar nada. Lee **solo lo que tu tarea necesita** del resto:
 
 Decompilación *matching* de **Crash Twinsanity (PS2, NTSC-U, `SLUS_209.09`)**: C89 que, compilado
 con SN ProDG `ee-gcc 2.95.3` (`-O2 -G8`), reproduce el binario byte a byte. Las funciones no
-igualadas se mantienen como `INCLUDE_ASM`. Métrica principal: % de bytes (`make status`).
+igualadas se mantienen como `INCLUDE_ASM`. Métrica principal: % del código del juego igualado según
+objdiff (`make report` / `make status`, categoría `game`; el SDK va aparte).
 
 ## Entorno
 
@@ -54,7 +55,8 @@ igualadas se mantienen como `INCLUDE_ASM`. Métrica principal: % de bytes (`make
 | `make build`   | `configure.py` + `ninja`: reconstruye la ROM                      |
 | `make verify`  | `build` + SHA1 de la ROM + `check_map` (la única prueba de match) |
 | `make check`   | lint + pre-commit + pytest + skills/símbolos (antes de cada commit) |
-| `make status`  | Progreso (% de bytes) y `docs/progress.json`                      |
+| `make report`  | Reporte de objdiff (`build/report.json`), la métrica oficial      |
+| `make status`  | `make report` + resumen y `docs/progress.json`                    |
 | `make fmt`     | Corrige formato y lint                                            |
 
 Herramientas por función (`fn_try.py`, `asm_index.py`, `m2c_fn.sh`...): `docs/AGENT_LOOP.md`.

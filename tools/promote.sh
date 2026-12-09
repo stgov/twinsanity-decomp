@@ -66,7 +66,7 @@ if [ "${skip_verify}" -eq 0 ]; then
     make verify
     verified="make check, make clean+split+verify"
     uv run python tools/fn_db.py sync || true
-    uv run python tools/status.py >/dev/null || true
+    make --no-print-directory status >/dev/null || true
 else
     verified="make check (make verify OMITIDO)"
     echo "AVISO: --skip-verify; el criterio de match no fue comprobado." >&2

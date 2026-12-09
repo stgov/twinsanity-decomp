@@ -8,6 +8,7 @@ import os
 import re
 import sys
 from pathlib import Path
+from typing import Any
 
 import ninja_syntax
 
@@ -88,25 +89,58 @@ def find_included_asms(c_file: Path) -> list[str]:
     return asms
 
 
-def generate_objdiff_config(objects: list[Path]) -> None:
-    """Genera objdiff.json con las unidades de traducción del proyecto."""
-    units: list[dict[str, object]] = []
+TARGET_DIR = BUILD_DIR / "target"
+
+# Categorías de progreso (convención de objdiff/decomp.dev): el SDK de Sony y crt0 quedan fuera
+# del porcentaje del juego en vez de diluirlo.
+PROGRESS_CATEGORIES = [
+    {"id": "game", "name": "Juego"},
+    {"id": "sdk", "name": "SDK de Sony / libc"},
+    {"id": "crt0", "name": "crt0"},
+]
+
+
+def objdiff_units(objects: list[Path]) -> list[dict[str, Any]]:
+    """Unidades de código para objdiff: base (lo que compilamos) y target (asm original)."""
+    units: list[dict[str, Any]] = []
     for obj_path in objects:
         rel_from_build = obj_path.relative_to(BUILD_DIR)
-        c_src = (ROOT / rel_from_build).with_suffix(".c")
-        if c_src.is_file():
-            name = rel_from_build.with_suffix("").as_posix()
-            if name.startswith("src/"):
-                name = name[4:]
-            units.append(
-                {
-                    "name": name,
-                    "base_path": rel(obj_path),
-                    "metadata": {
-                        "source_path": rel(c_src),
-                    },
-                }
-            )
+        parts = rel_from_build.parts
+        # build/<ruta>.o o build/<ruta>.s.o / .c.o según o_as_suffix
+        stem = rel_from_build.with_suffix("")
+        if stem.suffix in (".c", ".s"):
+            stem = stem.with_suffix("")
+        c_src = ROOT / stem.with_suffix(".c")
+        if parts[0] == "src" and c_src.is_file():
+            # splat (make_full_disasm_for_code) escribe asm/<unidad>.s con la unidad completa.
+            unit = Path(*stem.parts[1:])
+            target_src = ASM_DIR / unit.with_suffix(".s")
+            category = "game"
+            source = rel(c_src)
+        elif parts[0] == "asm" and len(parts) >= 2 and (parts[1] == "sdk" or stem.name == "crt0"):
+            unit = Path(*stem.parts[1:])
+            target_src = ROOT / stem.with_suffix(".s")
+            category = "sdk" if parts[1] == "sdk" else "crt0"
+            source = rel(target_src)
+        else:
+            continue  # datos, rodata y VU: fuera del reporte de código por ahora
+        if not target_src.is_file():
+            continue
+        units.append(
+            {
+                "name": unit.as_posix(),
+                "base_obj": obj_path,
+                "target_src": target_src,
+                "target_obj": TARGET_DIR / rel_from_build,
+                "category": category,
+                "source": source,
+            }
+        )
+    return units
+
+
+def generate_objdiff_config(units: list[dict[str, Any]]) -> None:
+    """Genera objdiff.json (base + target por unidad, con categorías de progreso)."""
     payload = {
         "$schema": "https://raw.githubusercontent.com/encounter/objdiff/main/config.schema.json",
         "custom_make": "ninja",
@@ -114,7 +148,20 @@ def generate_objdiff_config(objects: list[Path]) -> None:
         "build_target": False,
         "build_base": True,
         "watch_patterns": ["src/**/*.c", "include/**/*.h"],
-        "units": units,
+        "progress_categories": PROGRESS_CATEGORIES,
+        "units": [
+            {
+                "name": u["name"],
+                "base_path": rel(u["base_obj"]),
+                "target_path": rel(u["target_obj"]),
+                "metadata": {
+                    "source_path": u["source"],
+                    "progress_categories": [u["category"]],
+                    "auto_generated": u["category"] != "game",
+                },
+            }
+            for u in units
+        ],
     }
     (ROOT / "objdiff.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
 
@@ -168,6 +215,13 @@ def main() -> int:
                 "--set-section-alignment .sdata=8 $out"
             ),
             description="AS $in",
+            depfile="$out.d",
+            deps="gcc",
+        )
+        writer.rule(
+            "as_target",
+            command="$as $asflags --defsym OBJDIFF_TARGET=1 -MD $out.d -o $out $in",
+            description="AS (objdiff target) $in",
             depfile="$out.d",
             deps="gcc",
         )
@@ -235,12 +289,29 @@ def main() -> int:
             inputs=rel(ELF_PATH),
         )
         writer.newline()
+
+        # Objetos target de objdiff: no entran al ELF; se construyen con `ninja objdiff-targets`
+        # (lo hace `make report`).
+        units = objdiff_units(objects)
+        for u in units:
+            writer.build(
+                outputs=rel(u["target_obj"]),
+                rule="as_target",
+                inputs=rel(u["target_src"]),
+                implicit=["include/macro.inc"],
+            )
+        writer.build(
+            outputs="objdiff-targets",
+            rule="phony",
+            inputs=[rel(u["target_obj"]) for u in units] + [rel(u["base_obj"]) for u in units],
+        )
+        writer.newline()
         writer.default(rel(ROM_PATH))
 
-    generate_objdiff_config(objects)
-    return 0
-
-    print(f"Generado {rel(ninja_path)} ({len(obj_rel_paths)} objetos).")
+    generate_objdiff_config(units)
+    print(
+        f"Generado {rel(ninja_path)} ({len(obj_rel_paths)} objetos, {len(units)} unidades objdiff)."
+    )
     return 0
 
 

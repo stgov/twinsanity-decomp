@@ -6,7 +6,7 @@ description: Convertir en lote a C las funciones triviales de Crash Twinsanity (
 # Conversión masiva de funciones triviales
 
 > **Estado (2026-12):** filón casi agotado (ver "límites" abajo). Las triviales que quedan suman poco:
-> la métrica es % de bytes. Úsala solo si te lo piden.
+> la métrica es el % de código del juego (objdiff). Úsala solo si te lo piden.
 
 Convierte cientos de funciones sin lógica por tanda. No toca funciones con ramas; para esas usa `match-function`.
 

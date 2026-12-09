@@ -17,7 +17,9 @@
 - `notes.py`: notas por archivo en `docs/notes/` con búsqueda FTS5. Es el único camino para crear
   notas (`notes.py add`, nombre `AAAA-MM-DD-slug.md`). Las notas antiguas con número
   (`AAAA-MM-DD-NN-...`) se dejan como están para no romper enlaces.
-- `status.py`: resumen de progreso (`make status`, `docs/progress.json`).
+- `status.py`: resumen de progreso (`make status`, `docs/progress.json`); lee `build/report.json` de
+  objdiff (`make report`; objetos target en `build/target/`, generados por `configure.py`).
+- `bin/objdiff-cli`: copia local opcional de objdiff-cli (gitignored); la imagen lo trae en `/usr/local/bin`.
 - `dashboard.py`: dashboard web en vivo (historial de `main`, ramas `agent/*`, reclamos); `python tools/dashboard.py`.
 - `doctor.py`: diagnóstico de entorno (`make doctor`).
 - `docker_cleanup.sh`: limpieza selectiva de recursos Docker de `twinsanity-*` (dry-run por defecto).

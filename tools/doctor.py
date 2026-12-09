@@ -186,6 +186,17 @@ def check_toolchain(root: Path = ROOT) -> CheckResult:
     return CheckResult("toolchain", "ok", "SHA256 del toolchain verificado")
 
 
+def check_objdiff(root: Path = ROOT) -> CheckResult:
+    """objdiff-cli es necesario para `make report` (métrica oficial)."""
+    if shutil.which("objdiff-cli") or (root / "tools" / "bin" / "objdiff-cli").is_file():
+        return CheckResult("objdiff", "ok", "objdiff-cli disponible (make report)")
+    return CheckResult(
+        "objdiff",
+        "warn",
+        "falta objdiff-cli: reconstruye la imagen (Dockerfile) o ponlo en tools/bin/",
+    )
+
+
 def run_all_checks(root: Path = ROOT) -> list[CheckResult]:
     return [
         check_environment(root),
@@ -193,6 +204,7 @@ def run_all_checks(root: Path = ROOT) -> list[CheckResult]:
         check_remotes(root),
         check_assets(root),
         check_toolchain(root),
+        check_objdiff(root),
         check_git_state(root),
         check_claims(root),
         check_skills(root),

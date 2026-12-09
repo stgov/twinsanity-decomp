@@ -26,6 +26,7 @@ parser.out
 # Herramientas clonadas aparte
 tools/decomp-permuter/
 tools/compilers/
+tools/bin/
 nonmatchings/
 mc0/
 mc1/

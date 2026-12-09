@@ -30,6 +30,11 @@ RUN dpkg --add-architecture i386 \
 # uv (gestor de dependencias de Python, versión fijada)
 COPY --from=ghcr.io/astral-sh/uv:0.13.1 /uv /uvx /usr/local/bin/
 
+# objdiff-cli (métrica oficial: make report), versión y SHA256 fijados
+ARG OBJDIFF_VERSION=v3.8.3
+ARG OBJDIFF_SHA256=e823ae932a56c68dcd86b68d12f2268c953e0c027402162c8a6dfa6a00d65008
+RUN curl -fsSL -o /usr/local/bin/objdiff-cli         "https://github.com/encounter/objdiff/releases/download/${OBJDIFF_VERSION}/objdiff-cli-linux-x86_64"     && echo "${OBJDIFF_SHA256}  /usr/local/bin/objdiff-cli" | sha256sum -c -     && chmod +x /usr/local/bin/objdiff-cli
+
 # Usuario no-root con tu UID para que los archivos del volumen no queden como root
 RUN (userdel -r ubuntu 2>/dev/null || true) \
     && groupadd -g ${GID} dev \

@@ -12,7 +12,9 @@ The goal is to rebuild C (C89) source code that, when compiled with the original
 - **Expected SHA1**: `87610adfac9955e5987c611083e4db4a7d0a9738` (rebuilt `SLUS_209.09.rom`)
 - **Compiler**: SN Systems ProDG `ee-gcc 2.95.3` build 1.36 (`cc1` through `wibo`), flags `-O2 -G8 -fopt-stack -mno-check-zero-division`; driver and assembler from `ee-gcc 2.9-991111`. Details in `docs/COMPILER.md`.
 - **Matching asm build**: 100% OK (reassembled and continuously verified with `make verify`)
-- **C progress**: ~15% of `.text` bytes and ~46% of functions (2026-12-08). The main metric is the byte percentage: `make status` or `docs/progress.json`.
+- **C progress**: 18.5% of the game's code and 4,729 / 8,875 game functions (2026-12-09), measured by
+  [objdiff](https://github.com/encounter/objdiff) (`make report`). Sony's SDK (172 KB) is tracked as a separate
+  category and does not dilute the game figure. Summary: `make status` or `docs/progress.json`.
 
 ---
 
@@ -82,7 +84,7 @@ OK: 87610adfac9955e5987c611083e4db4a7d0a9738 (SLUS_209.09.rom)
 ```bash
 make status
 ```
-Shows the percentage of matched bytes and functions, plan progress and `build/functions.db` statistics.
+Generates the objdiff report and shows matched game code per category (`game`, `sdk`, `crt0`), plan progress and `build/functions.db` statistics.
 
 ---
 
@@ -95,7 +97,8 @@ Shows the percentage of matched bytes and functions, plan progress and `build/fu
 | `make build` | Builds the C and asm sources with Ninja |
 | `make nonmatching` | Build with `NON_MATCHING=1` (C for functions that do not match yet) |
 | `make verify` | Compares the rebuilt binary's SHA1 against the original and checks the map |
-| `make status` | Progress report (% of bytes); updates `docs/progress.json` |
+| `make report` | objdiff report (`build/report.json`): matched code per unit and category — the official metric |
+| `make status` | Runs `make report`, prints the summary and updates `docs/progress.json` |
 | `make dashboard` | Live web dashboard (`main` history, `agent/*` branches, claims) |
 | `make doctor` | Environment diagnostics |
 | `make info` | Inspects the original ELF |

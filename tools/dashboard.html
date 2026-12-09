@@ -87,7 +87,7 @@ tr:last-child td { border-bottom: 0; }
 
   <section class="kpis">
     <div class="card kpi hero">
-      <div class="label">Bytes de .text igualados (main)</div>
+      <div class="label">Código del juego igualado (main, objdiff)</div>
       <div class="value" id="k-pct">—</div>
       <div class="sub" id="k-bytes">—</div>
       <div class="bar"><span id="k-bar" style="width:0"></span></div>
@@ -110,7 +110,7 @@ tr:last-child td { border-bottom: 0; }
   </section>
 
   <section class="card">
-    <h2>% de bytes igualados en main</h2>
+    <h2>% del código del juego igualado en main (objdiff)</h2>
     <div id="chart"><svg id="svg" role="img" aria-label="Porcentaje de bytes igualados en el tiempo"></svg><div class="tip" id="tip"></div></div>
   </section>
 
@@ -154,9 +154,11 @@ let lastHead = null, seen = new Set(), data = null;
 
 function kpis(d) {
   const dec = d.current.decompilation || {};
-  $("k-pct").textContent = (dec.matched_bytes_percent ?? 0).toFixed(2) + " %";
-  $("k-bytes").textContent = `${fmt(dec.matched_bytes)} de ${fmt(dec.text_total_bytes)} B`;
-  $("k-bar").style.width = Math.min(100, dec.matched_bytes_percent || 0) + "%";
+  const game = (dec.objdiff && dec.objdiff.categories && dec.objdiff.categories.game) || null;
+  const gamePct = game ? game.matched_code_percent : (dec.matched_bytes || 0) / 1747720 * 100;
+  $("k-pct").textContent = gamePct.toFixed(2) + " %";
+  $("k-bytes").textContent = `${fmt(dec.matched_bytes)} de ${fmt(game ? game.total_code : 1747720)} B (sin SDK)`;
+  $("k-bar").style.width = Math.min(100, gamePct) + "%";
   $("k-fn").textContent = fmt(dec.matched_functions);
   $("k-fn-sub").textContent = `de ${fmt(dec.total_functions)} · ${(dec.matched_functions_percent ?? 0).toFixed(1)} %`;
 
@@ -166,7 +168,7 @@ function kpis(d) {
   if (last && base) {
     const db = last.matched_bytes - base.matched_bytes, df = last.matched_functions - base.matched_functions;
     $("k-week").textContent = "+" + fmt(db) + " B";
-    $("k-week-sub").textContent = `+${fmt(df)} funciones · +${(last.bytes_pct - base.bytes_pct).toFixed(2)} pp`;
+    $("k-week-sub").textContent = `+${fmt(df)} funciones · +${(last.game_pct - base.game_pct).toFixed(2)} pp`;
   }
   const fl = d.branches.reduce((a, b) => a + b.declared_bytes, 0);
   $("k-flight").textContent = "+" + fmt(fl) + " B";
@@ -179,7 +181,7 @@ function chart(d) {
   const svg = $("svg"), tip = $("tip"), pts = d.history;
   const W = svg.clientWidth || 800, H = 280, m = { l: 44, r: 12, t: 12, b: 26 };
   if (!pts.length) { svg.innerHTML = ""; return; }
-  const xs = pts.map((p) => +new Date(p.date)), ys = pts.map((p) => p.bytes_pct);
+  const xs = pts.map((p) => +new Date(p.date)), ys = pts.map((p) => p.game_pct);
   const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1;
   const yMax = Math.max(1, Math.ceil(Math.max(...ys) / 2) * 2 + 2);
   const X = (t) => m.l + (x1 === x0 ? 0.5 : (t - x0) / (x1 - x0)) * (W - m.l - m.r);
@@ -220,7 +222,7 @@ function chart(d) {
     hov.setAttribute("cx", cx); hov.setAttribute("cy", cy); hov.setAttribute("visibility", "visible");
     const prev = pts[i - 1];
     const delta = prev ? ` <span class="muted">(+${fmt(p.matched_bytes - prev.matched_bytes)} B)</span>` : "";
-    tip.innerHTML = `<b>${p.bytes_pct.toFixed(3)} %</b> · ${fmt(p.matched_bytes)} B${delta}<br>` +
+    tip.innerHTML = `<b>${p.game_pct.toFixed(3)} %</b> juego · ${fmt(p.matched_bytes)} B${delta}<br>` +
       `<span class="muted">${fmt(p.matched_functions)} funciones · ${new Date(p.date).toLocaleString("es-CL")}</span>` +
       `<div class="s"><span class="mono">${p.sha}</span> ${esc(p.subject)}</div>`;
     tip.style.display = "block";

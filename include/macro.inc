@@ -62,11 +62,18 @@
 
 
 # Label to signal the symbol haven't been matched yet.
+# Los objetos "target" de objdiff (configure.py, regla as_target) se ensamblan con
+# --defsym OBJDIFF_TARGET=1: ahí la marca no aplica, el target es la referencia.
+.ifndef OBJDIFF_TARGET
 .macro nonmatching label, size=1
     .global "\label\().NON_MATCHING"
     .type "\label\().NON_MATCHING", @object
     .size "\label\().NON_MATCHING", \size
     "\label\().NON_MATCHING":
 .endm
+.else
+.macro nonmatching label, size=1
+.endm
+.endif
 
 .endif

@@ -16,8 +16,9 @@ funciones, bucle de agentes, CI) están cerradas y archivadas en
 
 ## Fase 9 — Matching por bytes (fase activa)
 
-Métrica: `matched_bytes_percent` de `make status` / `docs/progress.json`. Punto de partida
-(2026-12-02): 13,9 % de bytes (269 KB de 1,94 MB), 45 % de funciones; 2026-12-08: 15,02 %. El 77 % de lo
+Métrica (desde 2026-12-09): % de código del juego igualado según objdiff (`make report`, categoría
+`game`; el SDK se mide aparte). Antes se usaba el % de todo `.text`. Punto de partida
+(2026-12-02): 13,9 % de bytes (269 KB de 1,94 MB), 45 % de funciones; 2026-12-08: 15,02 % de `.text` = 18,49 % del juego. El 77 % de lo
 pendiente está en funciones de 256 B a 4 KB. El ciclo está en `docs/AGENT_LOOP.md`.
 
 - [x] 9.1 Flujo: documentación con una sola fuente (`docs/AGENT_LOOP.md`) y verificación
@@ -28,13 +29,16 @@ pendiente está en funciones de 256 B a 4 KB. El ciclo está en `docs/AGENT_LOOP
   `next_task.sh --auto`). CA: no propone stuck ni reclamadas.
 - [x] 9.4 ~~Cola de permuter desatendida~~: descartada (2026-12-07). En la práctica no rindió;
   el permuter se usa solo a mano con `tools/permute_fn.py`.
-- [ ] 9.5 Hito: 20 % de bytes igualados.
+- [x] 9.10 Métrica oficial con objdiff: `objdiff.json` con objetos target y categorías
+  (`game`, `sdk`, `crt0`), `make report`, `status.py` y dashboard la leen.
+  CA: el % de `game` coincide con el cálculo por `nm` (323 124 / 1 747 720 B).
+- [ ] 9.5 Hito: 20 % del código del juego igualado.
 - [ ] 9.6 Desbloqueo: `.rodata` por archivo para funciones con jumptable (adelanta 8.1).
   CA: una función con `switch` igualada y `make verify` OK.
 - [ ] 9.7 Desbloqueo: partir las unidades de compilación grandes en sus límites originales
   (empezar por `src/cod/151170.c`). CA: `make verify` OK y build incremental más rápido.
-- [ ] 9.8 Hito: 30 % de bytes igualados.
-- [ ] 9.9 Hito: 50 % de bytes igualados.
+- [ ] 9.8 Hito: 30 % del código del juego igualado.
+- [ ] 9.9 Hito: 50 % del código del juego igualado.
 
 ## Riesgos conocidos
 

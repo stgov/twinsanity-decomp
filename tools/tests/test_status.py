@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import hashlib
+import json
+import os
 from pathlib import Path
 
 import yaml
 
-from tools.status import check_build_status, parse_plan
+from tools.status import check_build_status, load_objdiff_report, parse_plan
 
 
 def test_parse_plan(tmp_path: Path) -> None:
@@ -58,3 +60,39 @@ def test_check_build_status(tmp_path: Path) -> None:
     # Mismatching SHA1
     cfg.write_text(yaml.safe_dump({"sha1": "badhash"}), encoding="utf-8")
     assert check_build_status(cfg, rom) == "FAIL"
+
+
+def test_load_objdiff_report(tmp_path: Path) -> None:
+    report = {
+        "measures": {"matched_code": "50", "total_code": "300", "total_functions": 6},
+        "categories": [
+            {
+                "id": "game",
+                "measures": {
+                    "matched_code": "50",
+                    "total_code": "200",
+                    "matched_functions": 2,
+                    "total_functions": 4,
+                    "fuzzy_match_percent": 30.5,
+                },
+            },
+            {"id": "sdk", "measures": {"total_code": "100", "total_functions": 2}},
+        ],
+    }
+    path = tmp_path / "report.json"
+    path.write_text(json.dumps(report), encoding="utf-8")
+    rom = tmp_path / "x.rom"
+    rom.write_bytes(b"x")
+    os.utime(path, (1, 1))
+
+    summary = load_objdiff_report(path, rom)
+    assert summary is not None
+    assert summary["categories"]["game"]["matched_code_percent"] == 25.0
+    assert summary["categories"]["game"]["matched_functions"] == 2
+    assert summary["categories"]["sdk"]["matched_code"] == 0
+    assert summary["overall"]["total_code"] == 300
+    assert summary["stale"] is True
+
+
+def test_load_objdiff_report_missing(tmp_path: Path) -> None:
+    assert load_objdiff_report(tmp_path / "nope.json") is None
