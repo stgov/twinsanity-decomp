@@ -6,7 +6,6 @@ s32 func_00208088(void *);
 void func_002080A0(void *);
 extern u8 D_002EFF00[];
 
-extern char D_002F0008[];
 void func_00181590();
 
 void func_00229480(void *self, int flags) {
@@ -2460,8 +2459,6 @@ void func_0023D8B0(char *arg0, unsigned int *arg1) {
 void func_0023D988(void) {
 }
 
-int func_0023FAB0();
-int func_0023FBC0();
 void func_0023D990(void *arg0, int arg1) {
     if ((*(int *)((char *)(arg0) + (0x104))) == 0) {
         (*(int *)((char *)(arg0) + (0x104))) = func_0023FAB0(func_00181560(0x6C));
@@ -2486,7 +2483,6 @@ void func_0023D9E8(void *arg0, s32 arg1) {
     func_0023F678((*(s32 *)((char *)(arg0) + (0x110))), arg1);
 }
 
-void func_0023FB28();
 void func_0023DA70(char *self) {
     void *p = *(void **)(self + 0x104);
     if (p != 0) {
@@ -2970,7 +2966,6 @@ void func_0023F3F0(int a0) {
     __asm__ volatile ("");
 }
 
-extern char D_002F0030[];
 
 void func_0023F438(void *self, int flags) {
     *(void **)self = D_002F0030;

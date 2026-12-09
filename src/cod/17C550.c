@@ -318,7 +318,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027D7E0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027D858);
 
-int func_001E9A60();
 static inline unsigned long get_b_27D8A8(void *p) {
     unsigned char c = (*(unsigned long *)p) >> 18;
     return c & 1;
@@ -460,7 +459,6 @@ char *func_0027E090(char *a);
 
 extern char D_00304838[];
 extern char D_00304940[];
-extern char D_00304D98[];
 extern char D_00304E90[];
 typedef struct { int v; int pad[3]; } S_0027DF48;
 extern S_0027DF48 D_0030A450 __attribute__((section(".sbss")));
@@ -536,7 +534,6 @@ void func_0027E0A8(void *self, int flags) {
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_0027E0D8);
 
 int func_0011C118();
-extern int D_002EFFF0[16];
 void func_0027E0E0(void *arg0, int arg1) {
     int *temp_2;
     (*(int **)((char *)(arg0) + (0x10))) = &D_002EFFF0;
@@ -551,7 +548,6 @@ void func_0027E0E0(void *arg0, int arg1) {
 }
 
 int func_0011C118();
-extern int D_002EFFF0[16];
 void func_0027E140(void *arg0, int arg1) {
     int *temp_2;
     (*(int **)((char *)(arg0) + (0x10))) = &D_002EFFF0;
@@ -754,7 +750,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00281C90);
 
 INCLUDE_ASM("asm/nonmatchings/cod/17C550", func_00281C98);
 
-extern char D_002F55D0[];
 void func_00281CB0(void *self, int flags) {
     *(void **)self = D_002F55D0;
     if (flags & 1) {
@@ -793,7 +788,6 @@ void func_00281DD8(void *self, int flags) {
     __asm__ volatile ("");
 }
 
-extern char D_003BD890[];
 void *func_00281E00(unsigned long *a0) {
     return D_003BD890 + (int)(*a0 >> 54) * 0x90;
 }
@@ -1486,7 +1480,6 @@ void func_002913E8(char *arg0) {
 
 #include "common.h"
 
-void func_00186900();
 void func_0018BDF8();
 
 typedef struct { float v[4]; } __attribute__((aligned(16))) Q_291460;
@@ -2133,7 +2126,6 @@ void func_00298860(char *self, int a1) {
 }
 __asm__(".set noreorder\nnop\n.set reorder");
 
-extern char D_002F55D0[];
 
 void func_002988B8(void *self, int flags) {
     *(void **)self = D_002F55D0;

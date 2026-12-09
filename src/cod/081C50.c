@@ -1954,7 +1954,6 @@ void func_00191098(Obj_1098 *self, int v) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_00191170);
 
-extern char D_002F0030[];
 
 extern void func_00181590(void *);
 
@@ -2230,7 +2229,6 @@ void func_00191DC8(self, flags)
     __asm__ volatile ("");
 }
 
-void func_0011E920();
 
 void func_00191DF8(void *a0, void *a1) {
     func_0011E920(a1);
@@ -3808,7 +3806,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019A080);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019A0B0);
 
-extern char D_002F2A90[];
 
 void func_0019A2B8(void *self, int flags) {
     *(void **)self = D_002F2A90;
@@ -3841,7 +3838,6 @@ void *func_0019A330(int **self) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_0019A348);
 
-extern char D_002F0098[];
 void func_0019A350(void *self, int flags) {
     *(void **)self = D_002F0098;
     if (flags & 1) {
@@ -4282,7 +4278,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A00D0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/081C50", func_001A0150);
 
-extern char D_002F55D0[];
 
 void func_001A01E8(void *self, int flags) {
     *(void **)self = D_002F55D0;

@@ -6,7 +6,6 @@ extern int D_00309BF4;
 extern short D_00309BD0;
 extern char D_00309BD8;
 extern int D_00309B30;
-extern short D_003B27E8[];
 void func_001E8268(void);
 void func_001E13B0(void);
 void func_001E8270(void);
@@ -4233,12 +4232,9 @@ INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E3BF0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E3D60);
 
-extern short D_002E7A08[];
-extern short D_002E7A68[];
 extern short D_00309BE0;
 extern short D_00309BE8;
 extern int D_0030A54C;
-int func_001E7E90(int, int);
 
 static __inline__ void set_volume(int ch, short l, short r) {
     short *p;
@@ -4402,7 +4398,6 @@ void func_001E4DF0(char *self, Obj_001E4DF0 *arg) {
 }
 INCLUDE_ASM("asm/nonmatchings/cod/0CAC90", func_001E4E70);
 
-extern char D_002F0098[];
 void func_001E4E78(void *self, int flags) {
     *(void **)self = D_002F0098;
     if (flags & 1) {
@@ -4996,9 +4991,6 @@ int func_001E6D30(unsigned int a) {
     return 0;
 }
 
-void func_001E8268();
-void func_001E13B0();
-void func_001E8270();
 void func_001E6DD0(void) {
     func_001E8268();
     if (D_00309BF4 == -1) {
@@ -5010,9 +5002,6 @@ void func_001E6DD0(void) {
     __asm__ volatile ("");
 }
 
-void func_001E8268();
-void func_001E13B0();
-void func_001E8270();
 void func_001E6E18(void) {
     func_001E8268();
     if (D_00309BF4 == -1) {
@@ -5024,9 +5013,6 @@ void func_001E6E18(void) {
     __asm__ volatile ("");
 }
 
-void func_001E8268();
-void func_001E13B0();
-void func_001E8270();
 void func_001E6E60(void) {
     func_001E8268();
     if (D_00309BF4 == -1) {
@@ -5214,9 +5200,6 @@ s8 func_001E7788(u32 arg0) {
     return -2;
 }
 
-void func_001E8268();
-void func_001E13B0();
-void func_001E8270();
 void func_001E77B8(void) {
     func_001E8268();
     if (D_00309BF4 == -1) {

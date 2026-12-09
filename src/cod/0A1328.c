@@ -24,7 +24,6 @@ struct Obj_func_001A1358 {
     struct Sub_func_001A1358 *sub;
 };
 extern char D_002F6370[];
-extern char D_002F5208[];
 extern void func_00181590(void *);
 void func_001A1358(struct Obj_func_001A1358 *this, int flags) {
     struct Sub_func_001A1358 *sub;
@@ -2851,7 +2850,6 @@ int *func_001A58E8(S_001A58E8 *self) {
     }
     return res;
 }
-extern char D_002F55D0[];
 void func_00181590();
 
 void func_001A5960(void *self, int flags) {
@@ -4332,9 +4330,7 @@ extern char D_00370380[]; int func_001B95A8(int i) { char *p = D_00370380 + i * 
 
 extern char D_002F6C58[];
 
-int func_002C75E8();
 void func_001A0FD8();
-void func_001B3A70();
 
 void func_001B95C8(int arg0, int arg1) {
     char buf[256];

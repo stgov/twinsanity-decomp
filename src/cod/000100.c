@@ -39,7 +39,6 @@ extern struct Vec4_000100 D_0030AB00;
 extern union Ptr4_000100 D_0030A100;
 extern struct Vec2_000100 D_0030A108;
 extern int D_0030A110[2];
-void func_00101218(void *, float, float, float, float);
 
 static __inline__ void init_vec4_000100(
     struct Vec4_000100 *v, float x, float y, float z, float w
@@ -65,10 +64,6 @@ void func_00101198(int arg0, int arg1) {
     __asm__ volatile ("");
 }
 
-void func_00101728(char *, float);
-void func_00101748(char *, float);
-void func_00101768(char *, float);
-void func_00101788(char *, float);
 
 void func_00101218(void *self, float r, float g, float b, float a) {
     func_00101748(self, r);

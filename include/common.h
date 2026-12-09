@@ -40,4 +40,6 @@ struct VEntry {
     ((void (*)(void *, ty))(*(struct VEntry *)(*(u8 **)(obj) + (off))).fn)( \
         (u8 *)(obj) + (*(struct VEntry *)(*(u8 **)(obj) + (off))).delta, (a1))
 
+#include "decls.h"
+
 #endif /* COMMON_H */

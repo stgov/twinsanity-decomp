@@ -233,7 +233,6 @@ void func_00204B60(int a0, int a1) {
 
 #include "common.h"
 
-void func_00204D48();
 
 void func_00204BB0(int *a0, int a1, unsigned int a2) {
     unsigned int n = a2 / 4130U;
@@ -293,7 +292,6 @@ void func_00204DF0(void *arg0, int *arg1) {
 }
 
 void func_002057E0();
-void func_00205670();
 void func_00204E18(int a0, int a1) {
     func_002057E0(a0, a1, 25, 29);
     func_00205670(a0, a1, 25, 29);
@@ -802,7 +800,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00208200);
 
 int func_00204180();
 
-int func_00205DF0();
 
 int func_002070A8();
 
@@ -1460,7 +1457,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E490);
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_0020E4D0);
 
-extern int D_002EFFF0[16];
 int func_0011C118();
 void func_0020E4D8(void *arg0, int arg1) {
     int *temp_2;
@@ -5902,7 +5898,6 @@ void func_00223AC8(int a0, int a1, int a2) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/104180", func_00223AF8);
 
-void func_0023DD80();
 
 void func_00223BD0(void *a0, void *a1, char *a2) {
     func_0023DD80(*(int *)(a2 + 0x4));
@@ -5939,14 +5934,12 @@ void func_00223C40(int arg0, int arg1, void *arg2) {
     }
 }
 
-void func_0023DAE0();
 
 void func_00223C70(void *a0, void *a1, char *a2) {
     func_0023DAE0(*(int *)(a2 + 0x4));
     __asm__ volatile ("");
 }
 
-void func_0023DAA8();
 
 void func_00223C90(void *a0, void *a1, char *a2) {
     func_0023DAA8(*(int *)(a2 + 0x4));
@@ -6964,7 +6957,6 @@ void func_002288D0(int arg0, int arg1) {
 }
 __asm__(".set noreorder\nnop\nnop\n.set reorder");
 
-extern char D_002F0008[];
 
 void func_002288F8(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;

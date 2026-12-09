@@ -711,7 +711,6 @@ extern int D_0030A138;
 extern struct Vec4_11BE48 D_0030AB10;
 extern char D_0030B720[];
 
-void func_00101218(void *, float, float, float, float);
 void func_0011BFA0(int *, int, float);
 void func_001FFDC0(void *);
 
@@ -747,10 +746,6 @@ void func_0011BE48(int arg0, int arg1) {
 
 extern int D_002E6FA8[]; void func_0011BF10(int *a, int i) { *a = D_002E6FA8[i]; }
 
-void func_00101728(char *, float);
-void func_00101748(char *, float);
-void func_00101768(char *, float);
-void func_00101788(char *, float);
 
 void func_0011BF30(void *self, float r, float g, float b) {
     func_00101748(self, r);
@@ -831,7 +826,6 @@ void func_0011C278(int a0) {
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011C2A8);
 
-extern char D_002F0098[];
 void func_00181590();
 void func_0011C2B0(void *self, int flags) {
     *(void **)self = D_002F0098;
@@ -2099,7 +2093,6 @@ int func_0011DEA8(void) {
     return 16;
 }
 
-extern char D_002F0030[];
 void func_00181590();
 
 void func_0011DEB0(void *self, int flags) {
@@ -2114,7 +2107,6 @@ INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DEE0);
 
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011DEE8);
 
-extern char D_002F0060[];
 void func_0011DF08(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0030;
     *(void **)((char *)self + 0x8) = D_002F0060;
@@ -2195,7 +2187,6 @@ void func_0011E018(char *self, int flags) {
 }
 INCLUDE_ASM("asm/nonmatchings/cod/011038", func_0011E0C0);
 
-extern char D_002F0060[];
 void func_0011E0C8(void *self, int flags) {
     *(void **)((char *)self + 0x8) = D_002F0060;
     if (flags & 1) {
@@ -2259,7 +2250,6 @@ int func_0011E268(void) {
     return 6151;
 }
 
-extern char D_002F0008[];
 
 void func_0011E270(void *self, int flags) {
     *(void **)((char *)self + 0x10) = D_002F0008;
@@ -2456,7 +2446,6 @@ s32 func_0011E728(char *arg0) {
     return 1;
 }
 
-void func_00195278();
 int func_00191E18();
 void func_0011E798(int a0, int a1) {
     func_00195278((a0 + 64), a1, 1);
@@ -2517,8 +2506,6 @@ int func_0011EA58(unsigned short *a0) {
 }
 
 int func_00181560();
-int func_0023FAB0();
-int func_0023FBC0();
 void func_0011EAA8(void *arg0, int arg1) {
     if ((*(int *)((char *)(arg0) + (0xA4))) == 0) {
         (*(int *)((char *)(arg0) + (0xA4))) = func_0023FAB0(func_00181560(0x6C));
@@ -2526,7 +2513,6 @@ void func_0011EAA8(void *arg0, int arg1) {
     func_0023FBC0((*(int *)((char *)(arg0) + (0xA4))), arg1);
 }
 
-void func_0023FB28();
 void func_0011EB00(int a0) {
     if (*(int *)((char *)(a0) + 164) != 0) {
         func_0023FB28(*(int *)((char *)(a0) + 164), 3);
@@ -2639,7 +2625,6 @@ void func_0011EF28(void *arg0, int arg1) {
     func_0023FBC0((*(int *)((char *)(arg0) + (0xD4))), arg1);
 }
 
-void func_0023FB28();
 void func_0011EF80(int a0) {
     if (*(int *)((char *)(a0) + 212) != 0) {
         func_0023FB28(*(int *)((char *)(a0) + 212), 3);
@@ -2647,7 +2632,6 @@ void func_0011EF80(int a0) {
     }
 }
 
-int func_001E9A60();
 int func_0011EFB8(int a0, int a1, int a2) {
     int ret = func_001E9A60(a2, (a0 + 160), 0);
     return 1;
